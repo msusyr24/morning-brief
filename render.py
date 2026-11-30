@@ -4,6 +4,7 @@ All text from sources and from Claude is HTML-escaped here.
 """
 
 import json
+import urllib.parse
 from html import escape as _esc
 
 # key, icon, label, accent (light), accent (dark)
@@ -220,15 +221,19 @@ def build_html(*, date_label, greeting, brief, anchor, spotlight, btc, weather,
 
     spot_html = ""
     if spotlight:
-        snippet = f'    "{spotlight["channel_name"]}": "{spotlight["channel_id"]}",'
+        add_url = (f"https://github.com/{feedback_repo}/issues/new?"
+                   + urllib.parse.urlencode({
+                       "title": f"Add channel: {spotlight['channel_name']}",
+                       "body": f"Tap Submit and this channel is added to your brief.\n\nid: {spotlight['channel_id']}",
+                   }))
         days = spotlight.get("days_left", 1)
         spot_html = f"""
 <section class="spot">
   <p class="kicker">Channel spotlight · {days} day{"s" if days != 1 else ""} left</p>
   <p class="mm"><a href="https://www.youtube.com/channel/{e(spotlight['channel_id'])}">{e(spotlight['channel_name'])}</a></p>
   <p class="ctx">{e(spotlight['pitch'])}</p>
-  <div class="snip"><code id="snip">{e(snippet)}</code><button type="button" id="copy">Copy</button></div>
-  <p class="hint">Paste into YOUTUBE_CHANNELS in brief.py to follow.</p>
+  <div class="snip"><a class="add" href="{e(add_url)}" target="_blank" rel="noopener">+ Add to my channels</a></div>
+  <p class="hint">Opens a pre-filled GitHub issue. Tap Submit and it's added automatically.</p>
 </section>"""
 
     return f"""<!DOCTYPE html>
@@ -364,7 +369,7 @@ blockquote::before {{ content:"“"; display:block; font:650 44px/0.6 var(--seri
 .spot {{ margin-top:12px; padding:20px 22px; border-radius:var(--r); border:1px dashed var(--rule); }}
 .snip {{ display:flex; gap:8px; align-items:center; margin-top:12px; }}
 .snip code {{ flex:1; min-width:0; overflow-x:auto; white-space:pre; font:12.5px/1.5 ui-monospace, Consolas, monospace; background:var(--acc-soft); padding:9px 10px; border-radius:8px; }}
-.snip button {{ font:650 13px var(--sans); border:0; border-radius:8px; padding:10px 14px; background:var(--acc); color:var(--bg); cursor:pointer; }}
+.snip .add {{ display:inline-block; font:650 14px var(--sans); text-decoration:none; border-radius:8px; padding:11px 16px; background:var(--acc); color:var(--bg); }}
 .hint {{ font:12px var(--sans); color:var(--mute); margin:8px 0 0; }}
 .quiet {{ font-style:italic; color:var(--mute); margin-top:30px; }}
 
@@ -422,13 +427,6 @@ blockquote::before {{ content:"“"; display:block; font:650 44px/0.6 var(--seri
 <script>
 (function () {{
   var REPO = {json.dumps(feedback_repo)}, DAY = {json.dumps(day)}, KEY = 'brief-votes';
-
-  // copy button (channel spotlight)
-  var b = document.getElementById('copy');
-  if (b) b.addEventListener('click', function () {{
-    navigator.clipboard.writeText(document.getElementById('snip').innerText.trim());
-    b.textContent = 'Copied'; setTimeout(function () {{ b.textContent = 'Copy'; }}, 1800);
-  }});
 
   // live BTC price
   var p = document.getElementById('btc-p');

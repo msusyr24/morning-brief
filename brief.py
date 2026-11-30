@@ -97,6 +97,7 @@ YOUTUBE_CHANNELS = {
     "Jeff Nippard": "UC68TLK0mAEzUyHx5x5k-S1Q",
     "What Bitcoin Did": "UCzv873y61SOt_70zJStsPJg",
     "Daily Stoic": "UCkUaT0T03TJvafYkfATM2Ag",
+    "Sam Harris (Making Sense)": "UCNAxrHudMfdzNi6NxruKPLw",
 }
 LONG_FORM_CHANNELS = {"Joe Rogan", "Lex Fridman"}  # longer transcript excerpts
 

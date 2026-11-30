@@ -1,0 +1,65 @@
+name: Add Channel
+
+# The "Add" button on the brief's Channel spotlight opens a pre-filled issue
+# titled "Add channel: <name>" whose body has a line "id: UC...".
+# This adds it to YOUTUBE_CHANNELS in brief.py and closes the issue.
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: daily-brief  # don't race the brief's own commit
+  cancel-in-progress: false
+
+jobs:
+  add:
+    # Public repo: only the owner's issues are acted on
+    if: startsWith(github.event.issue.title, 'Add channel:') && github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Add to brief.py
+        id: add
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          set +e
+          python3 add_channel.py; code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          [ $code -le 2 ]
+
+      - name: Commit and push
+        if: steps.add.outputs.code == '0'
+        env:
+          CHANNEL_NAME: ${{ steps.add.outputs.name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add brief.py
+          git commit -m "Add channel: $CHANNEL_NAME"
+          for attempt in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep 5
+          done
+          exit 1
+
+      - name: Reply and close issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CODE: ${{ steps.add.outputs.code }}
+          CHANNEL_NAME: ${{ steps.add.outputs.name }}
+          NUM: ${{ github.event.issue.number }}
+          JOB: ${{ job.status }}
+        run: |
+          if [ "$JOB" = "success" ] && [ "$CODE" = "0" ]; then msg="Added **$CHANNEL_NAME**. It shows up in tomorrow's brief."
+          elif [ "$CODE" = "2" ]; then msg="That channel is already in your list."
+          else msg="Couldn't add this channel. Check the Actions log."; fi
+          gh issue comment "$NUM" -R "$GITHUB_REPOSITORY" --body "$msg"
+          gh issue close "$NUM" -R "$GITHUB_REPOSITORY"
