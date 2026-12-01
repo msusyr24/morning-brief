@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15140f" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Brief">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<title>Morning Brief · Tuesday, December 1</title>
+<style>
+:root {
+  --bg:#f5f2ea; --card:#fffdf8; --ink:#1d1b17; --soft:#47433b; --mute:#837d71; --rule:#e6e0d3;
+  --acc:#2d5b4f; --acc-soft:#e6eee8; --warm:#b4691a; --up:#2e7d4f; --down:#b8402f;
+  --serif: "Iowan Old Style", "Charter", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, Roboto, sans-serif;
+  --shadow: 0 1px 2px rgba(40,30,10,.05), 0 8px 24px -14px rgba(40,30,10,.22);
+  --r: 18px; --pad: 20px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#13120e; --card:#1c1a15; --ink:#efeadd; --soft:#cdc6b6; --mute:#8f887a; --rule:#2f2c26;
+    --acc:#8fc2ad; --acc-soft:#1f2a25; --warm:#e0a15a; --up:#6cc28e; --down:#e57f6c;
+    --shadow: 0 1px 2px rgba(0,0,0,.35), 0 10px 28px -16px rgba(0,0,0,.7);
+  }
+  .sec, .nav a { --a: var(--ad) !important; }
+}
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--bg); color:var(--ink); font:18px/1.62 var(--serif);
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; overflow-x:hidden; }
+.wrap { max-width:680px; margin:0 auto;
+  padding:max(30px, calc(env(safe-area-inset-top) + 14px)) max(var(--pad), env(safe-area-inset-right))
+          calc(96px + env(safe-area-inset-bottom)) max(var(--pad), env(safe-area-inset-left)); }
+a { color:inherit; text-decoration-color:var(--rule); text-underline-offset:3px; text-decoration-thickness:1px; }
+.kicker { font:650 11px/1.2 var(--sans); letter-spacing:.13em; text-transform:uppercase; color:var(--mute); margin:0 0 10px; }
+.progress { position:fixed; inset:0 0 auto 0; height:3px; z-index:20; background:var(--warm); transform-origin:0 50%; transform:scaleX(0); }
+
+header .brand { display:flex; align-items:center; gap:8px; font:650 12px/1 var(--sans); letter-spacing:.16em; text-transform:uppercase; color:var(--acc); margin:0; }
+header .brand::before { content:""; width:18px; height:18px; border-radius:50%;
+  background:radial-gradient(circle at 50% 120%, var(--warm) 0 45%, transparent 46%), var(--acc-soft); box-shadow:inset 0 0 0 1px var(--rule); }
+header h1 { font-size:42px; line-height:1.06; margin:14px 0 10px; font-weight:650; letter-spacing:-.025em; }
+.greet { margin:0; color:var(--soft); font-size:18px; line-height:1.5; font-style:italic; }
+.bar { display:flex; flex-wrap:wrap; gap:6px; margin-top:14px; }
+.bar span { font:600 12px/1 var(--sans); color:var(--soft); background:var(--card); border:1px solid var(--rule); border-radius:99px; padding:7px 11px; }
+
+.cards { display:grid; gap:10px; margin:22px 0 0; }
+.cards.n2 { grid-template-columns:1fr 1fr; }
+.card { background:var(--card); border:1px solid var(--rule); border-radius:var(--r); padding:15px 16px 13px; box-shadow:var(--shadow); position:relative; overflow:hidden; }
+.card .big { font:650 28px/1.1 var(--sans); letter-spacing:-.02em; font-variant-numeric:tabular-nums; display:flex; align-items:center; gap:8px; }
+.card .wi { font-size:24px; }
+.card .cap { margin:6px 0 0; font:12.5px/1.4 var(--sans); color:var(--mute); }
+.up { color:var(--up); } .down { color:var(--down); }
+.spark { display:block; width:100%; height:30px; margin-top:8px; }
+.spark .ln { fill:none; stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round; vector-effect:non-scaling-stroke; }
+.spark.up .ln { stroke:var(--up); } .spark.down .ln { stroke:var(--down); }
+.spark .fill { opacity:.12; } .spark.up .fill { fill:var(--up); } .spark.down .fill { fill:var(--down); }
+.spark.up .dot { fill:var(--up); } .spark.down .dot { fill:var(--down); }
+
+.top { background:var(--card); border:1px solid var(--rule); border-radius:var(--r); padding:20px 20px 6px; margin:12px 0 0; box-shadow:var(--shadow); }
+.top ol { margin:0; padding:0; list-style:none; counter-reset:t; }
+.top li { counter-increment:t; position:relative; padding:0 0 14px 34px; font-size:17.5px; line-height:1.48; }
+.top li::before { content:counter(t); position:absolute; left:0; top:-1px; font:650 23px/1 var(--serif); color:var(--warm); }
+.top a { text-decoration:none; }
+
+.nav { position:sticky; top:0; z-index:10; display:flex; gap:7px; overflow-x:auto; scroll-snap-type:x proximity; scroll-padding-inline:var(--pad);
+  padding:calc(env(safe-area-inset-top) + 10px) var(--pad) 10px; margin:18px calc(-1 * var(--pad)) 0;
+  background:color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter:saturate(1.5) blur(14px); -webkit-backdrop-filter:saturate(1.5) blur(14px);
+  scrollbar-width:none; mask-image:linear-gradient(90deg, #000 88%, transparent); -webkit-mask-image:linear-gradient(90deg, #000 88%, transparent); }
+.nav::-webkit-scrollbar { display:none; }
+.nav a { flex:none; scroll-snap-align:start; display:flex; align-items:center; gap:6px; font:600 13.5px/1 var(--sans); padding:10px 13px; border-radius:99px; border:1px solid var(--rule);
+  text-decoration:none; color:var(--soft); background:var(--card); }
+.nav a span { color:var(--a); }
+.nav a em { font-style:normal; font-weight:500; color:var(--mute); font-size:12px; }
+.nav a.on { border-color:var(--a); color:var(--a); background:color-mix(in srgb, var(--a) 9%, var(--card)); }
+
+.sec { margin-top:30px; scroll-margin-top:70px; }
+.sec h2 { display:flex; align-items:center; gap:9px; font:700 13px/1 var(--sans); letter-spacing:.13em;
+  text-transform:uppercase; color:var(--a); margin:0 0 12px 4px; }
+.ic { font-size:15px; }
+.item { background:var(--card); border:1px solid var(--rule); border-radius:var(--r); padding:16px 18px 10px; margin-bottom:12px;
+  box-shadow:var(--shadow); scroll-margin-top:70px; border-top:3px solid var(--a); }
+.item .src { font:650 12px/1.3 var(--sans); color:var(--a); margin:0 0 8px; letter-spacing:.01em; }
+.item .src a { color:var(--mute); font-weight:500; }
+.item h3 { font-size:21.5px; line-height:1.27; margin:0 0 9px; font-weight:650; letter-spacing:-.012em; }
+.item h3 a { text-decoration:none; }
+.item .sum { margin:0 0 10px; color:var(--soft); }
+.thumb { float:right; position:relative; width:112px; margin:2px 0 8px 14px; border-radius:10px; overflow:hidden; aspect-ratio:16/9; background:var(--rule); }
+.thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+.thumb .play { position:absolute; inset:0; display:grid; place-items:center; color:#fff; font-size:15px; text-shadow:0 1px 6px rgba(0,0,0,.6); }
+.item:target { box-shadow:0 0 0 2px var(--a), var(--shadow); }
+.take { clear:both; margin:4px 0 12px; padding:12px 14px 12px 30px; background:color-mix(in srgb, var(--a) 7%, var(--card)); border-radius:12px; color:var(--soft); font-size:16px; line-height:1.52; }
+.take li { margin:4px 0; } .take li::marker { color:var(--a); }
+.orig { clear:both; margin:0 0 6px; font:italic 13px/1.45 var(--sans); color:var(--mute); }
+.row { clear:both; display:flex; align-items:center; justify-content:space-between; gap:10px; border-top:1px solid var(--rule); margin:6px -4px 0; padding-top:6px; }
+.open { font:650 14px/1 var(--sans); color:var(--a); text-decoration:none; padding:10px 4px; }
+
+.vote { display:inline-flex; gap:4px; flex:none; }
+.vote button { width:40px; height:36px; border-radius:10px; border:1px solid transparent; background:transparent; font-size:17px; line-height:1;
+  cursor:pointer; filter:grayscale(1); opacity:.5; transition:transform .12s, opacity .12s, filter .12s, background .12s; }
+.vote button:active { transform:scale(.9); }
+.vote button.on { filter:none; opacity:1; background:var(--acc-soft); border-color:var(--rule); }
+
+.also { margin-top:30px; background:var(--card); border:1px solid var(--rule); border-radius:var(--r); padding:0 16px 0 18px; box-shadow:var(--shadow); }
+.also summary { cursor:pointer; padding:18px 0; font:700 13px/1 var(--sans); letter-spacing:.13em; text-transform:uppercase; color:var(--acc); list-style:none; }
+.also summary::-webkit-details-marker { display:none; }
+.also summary::after { content:"＋"; float:right; color:var(--mute); }
+.also[open] summary::after { content:"－"; }
+.also summary span { color:var(--mute); margin-left:6px; }
+.also ul { margin:0 0 10px; padding:0; list-style:none; }
+.also li { display:flex; align-items:center; gap:6px; border-top:1px solid var(--rule); }
+.also li > a { flex:1; padding:12px 0; font-size:16px; line-height:1.48; color:var(--soft); text-decoration:none; }
+.also li b { display:block; font:650 12px/1.3 var(--sans); color:var(--ink); margin-bottom:2px; }
+.also .vote button { width:34px; }
+
+.passage { margin-top:36px; padding:24px 22px 22px; border-radius:var(--r); background:linear-gradient(160deg, color-mix(in srgb, #6b4b8a 10%, var(--card)), var(--card) 60%);
+  border:1px solid var(--rule); box-shadow:var(--shadow); }
+.ptext { margin:0; font-size:19px; line-height:1.6; }
+.ptext::first-letter { float:left; font:650 52px/.86 var(--serif); margin:6px 8px 0 0; color:var(--warm); }
+.anchor { display:grid; grid-template-columns:1fr 1fr; gap:26px; margin-top:12px; padding:22px; border-radius:var(--r); background:var(--card); border:1px solid var(--rule); box-shadow:var(--shadow); }
+blockquote { margin:0; font-size:20px; line-height:1.45; font-style:italic; }
+blockquote::before { content:"“"; display:block; font:650 44px/0.6 var(--serif); color:var(--warm); margin:10px 0 4px; }
+.by { margin:10px 0 8px; font:650 13px var(--sans); color:var(--soft); }
+.mm { font-size:20px; font-weight:650; margin:0 0 6px; line-height:1.3; }
+.ctx { margin:0; font-size:15.5px; line-height:1.58; color:var(--soft); }
+.spot { margin-top:12px; padding:20px 22px; border-radius:var(--r); border:1px dashed var(--rule); }
+.snip { display:flex; gap:8px; align-items:center; margin-top:12px; }
+.snip code { flex:1; min-width:0; overflow-x:auto; white-space:pre; font:12.5px/1.5 ui-monospace, Consolas, monospace; background:var(--acc-soft); padding:9px 10px; border-radius:8px; }
+.snip .add { display:inline-block; font:650 14px var(--sans); text-decoration:none; border-radius:8px; padding:11px 16px; background:var(--acc); color:var(--bg); }
+.hint { font:12px var(--sans); color:var(--mute); margin:8px 0 0; }
+.quiet { font-style:italic; color:var(--mute); margin-top:30px; }
+
+.send { position:fixed; left:50%; bottom:calc(16px + env(safe-area-inset-bottom)); z-index:30; transform:translate(-50%, 140%);
+  display:flex; align-items:center; gap:10px; padding:13px 20px; border-radius:99px; border:0; background:var(--ink); color:var(--bg);
+  font:650 15px/1 var(--sans); box-shadow:0 10px 30px -8px rgba(0,0,0,.45); cursor:pointer; transition:transform .25s cubic-bezier(.2,.9,.3,1.2); white-space:nowrap; }
+.send.show { transform:translate(-50%, 0); }
+.send b { background:var(--warm); color:#fff; border-radius:99px; min-width:22px; padding:4px 7px; font-size:12px; text-align:center; }
+
+.foot { margin-top:40px; padding-top:16px; border-top:1px solid var(--rule); font:13px/1.5 var(--sans); color:var(--mute); }
+.arch { display:flex; gap:10px; margin-bottom:14px; }
+.arch a { color:var(--acc); text-decoration:none; font-weight:650; padding:10px 14px; border:1px solid var(--rule); border-radius:99px; background:var(--card); }
+.foot details summary { cursor:pointer; list-style:none; }
+.foot details summary::-webkit-details-marker { display:none; }
+.foot ul { margin:6px 0; padding-left:18px; }
+.foot li.fail b { color:var(--down); } .foot li.warn b { color:var(--warm); }
+.hl { margin:0; font-weight:650; } .hl.ok { color:var(--up); } .hl.warn { color:var(--warm); }
+.stats { margin:6px 0 0; }
+@media (max-width:560px) {
+  :root { --pad:14px; --r:16px; }
+  body { font-size:17px; line-height:1.58; }
+  header h1 { font-size:36px; }
+  .greet { font-size:17px; }
+  .item { padding:15px 15px 8px; }
+  .item h3 { font-size:19.5px; }
+  .thumb { width:96px; margin-left:12px; }
+  .take { font-size:15.5px; }
+  .anchor { grid-template-columns:1fr; gap:22px; }
+  .card .big { font-size:24px; }
+  .ptext { font-size:18px; }
+}
+@media (max-width:360px) { .cards.n2 { grid-template-columns:1fr; } }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .send { transition:none; } }
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<div class="wrap">
+<header>
+  <p class="brand">Morning Brief</p>
+  <h1>Tuesday, December 1</h1>
+  <p class="greet">Anthropic&#x27;s lattice cryptography result and its limits lead today, followed by Mollick on AI inside companies, plus poker hero-call and tell-reading lessons and a few health and sleep items.</p>
+  <div class="bar"><span>7 min read</span><span>9 stories</span><span>7 quick hits</span></div>
+</header>
+<section class="cards n1">
+  <div class="card btc">
+    <p class="kicker">Bitcoin</p>
+    <div class="big" id="btc-p">$60,285</div>
+    <p class="cap"><span id="btc-c"><span class="down">▼ 0.1%</span></span> 24h · <span class="down">▼ 1.2%</span> 7d</p>
+    <svg class="spark down" viewBox="0 0 132 36" width="132" height="36" preserveAspectRatio="none" aria-hidden="true"><polygon points="2,36 2.0,8.4 5.0,12.3 8.1,17.5 11.1,17.2 14.2,16.5 17.2,18.2 20.3,23.2 23.3,24.3 26.4,25.1 29.4,33.0 32.5,20.5 35.5,15.3 38.6,10.4 41.6,10.8 44.7,9.8 47.7,10.3 50.8,13.1 53.8,10.6 56.9,11.5 59.9,3.0 63.0,4.0 66.0,5.2 69.0,18.3 72.1,18.8 75.1,15.7 78.2,19.4 81.2,20.6 84.3,24.5 87.3,22.0 90.4,22.5 93.4,23.3 96.5,20.6 99.5,28.3 102.6,19.8 105.6,16.7 108.7,21.2 111.7,17.7 114.8,16.4 117.8,23.1 120.9,24.0 123.9,26.0 127.0,25.4 130.0,21.4 130,36" class="fill"/><polyline points="2.0,8.4 5.0,12.3 8.1,17.5 11.1,17.2 14.2,16.5 17.2,18.2 20.3,23.2 23.3,24.3 26.4,25.1 29.4,33.0 32.5,20.5 35.5,15.3 38.6,10.4 41.6,10.8 44.7,9.8 47.7,10.3 50.8,13.1 53.8,10.6 56.9,11.5 59.9,3.0 63.0,4.0 66.0,5.2 69.0,18.3 72.1,18.8 75.1,15.7 78.2,19.4 81.2,20.6 84.3,24.5 87.3,22.0 90.4,22.5 93.4,23.3 96.5,20.6 99.5,28.3 102.6,19.8 105.6,16.7 108.7,21.2 111.7,17.7 114.8,16.4 117.8,23.1 120.9,24.0 123.9,26.0 127.0,25.4 130.0,21.4" class="ln"/><circle cx="130.0" cy="21.4" r="2.6" class="dot"/></svg>
+  </div></section>
+<section class="top"><p class="kicker">If you read nothing else</p><ol><li><a href="#h84">Cryptographers who reviewed it say the AI-found quantum attack is real in theory but far from practical, and they recommend continuing the move to post-quantum standards.</a></li><li><a href="#r32">AI capability is outrunning organizations: a few small teams are far more productive, but companies lack ways to share that gain.</a></li><li><a href="#v4">Restless legs can be an iron problem that a simple blood test (ferritin plus CRP) may reveal, and it disrupts sleep.</a></li></ol></section>
+<nav class="nav" aria-label="Sections"><a href="#s-poker" style="--a:#2d5b4f;--ad:#8fc2ad"><span>♠</span>Poker<em>3</em></a><a href="#s-health" style="--a:#a33c3c;--ad:#ec8f84"><span>✚</span>Health &amp; Sleep<em>3</em></a><a href="#s-mind" style="--a:#6b4b8a;--ad:#c6a4e6"><span>◎</span>Mind &amp; Philosophy<em>1</em></a><a href="#s-ai" style="--a:#4a4f9c;--ad:#a9adf0"><span>◆</span>AI Capability<em>2</em></a></nav>
+<section class="sec" id="s-poker" style="--a:#2d5b4f;--ad:#8fc2ad"><h2><span class="ic">♠</span>Poker</h2>
+<article class="item" id="v15">
+  <p class="src">▶ Upswing Poker</p>
+  <a class="thumb" href="https://www.youtube.com/watch?v=YwiKoYWWdI0" aria-hidden="true" tabindex="-1"><img src="https://i.ytimg.com/vi/YwiKoYWWdI0/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="play">▶</span></a><h3><a href="https://www.youtube.com/watch?v=YwiKoYWWdI0">Upswing: hero-call by naming the opponent&#x27;s obvious bluffs and the bottom of his value range</a></h3>
+  <p class="sum">Uri Peleg&#x27;s method is to build the opponent&#x27;s range from only the most transparent value hands and the bluffs most players really have, then check equity in Equilab against the pot odds. On a river pot bet you need 33% equity. In his examples Ace-King had 51%, 73% and 65% against such ranges, leaving large room for error even if the opponent value-bets thinner or bluffs less. The spots to look for are those where the opponent&#x27;s bluff region is large and visible while his value region is narrow. Examples are loose players on dry boards, and ranges full of offsuit trash and baby flushes that would not have raised or 3-bet in the first place. He cautions that most hero calls are only about making the opponent indifferent, and these profitable ones are the exception.</p><ul class="take"><li>On each street, ask what the bottom of his value range is, then count the bluffs you can name without stretching.</li><li>Blockers help, and a wide, floaty opponent makes the call better.</li></ul><p class="orig">“Hero Calling Is Costing You Money (Until You Do This)”</p>
+  <div class="row"><a class="open" href="https://www.youtube.com/watch?v=YwiKoYWWdI0">Watch →</a><span class="vote" data-src="Upswing Poker" data-title="Hero Calling Is Costing You Money (Until You Do This)"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article>
+<article class="item" id="r74">
+  <p class="src">PokerNews</p>
+  <h3><a href="https://www.pokernews.com/strategy/would-you-call-an-all-in-with-ten-high-for-80-000-52913.htm?utm_medium=feed&amp;utm_campaign=homefeed&amp;utm_source=rss">GTO Wizard checks Schulman&#x27;s ten-high call against Mateos&#x27; turn shove at the Poker Masters</a></h3>
+  <p class="sum">Heads-up for the title, Schulman (24bb) called a turn shove from Mateos (AA) with T9 of hearts, a double gutter plus flush draw, and had 34% equity. The solver agrees with Schulman&#x27;s preflop call, which is mostly calls (76.7%) with no folds because of the BB ante. It also agrees with his flop call. Against the exact 50% flop bet and turn shove, nodelocked, the draw is a call. Mateos&#x27; AA preflop raise and flop bet were solver-approved, but his turn shove was not: the solver prefers a 40% pot bet there, setting up a river shove. It would shove the turn with AA 77.6% of the time had he used the solver&#x27;s preferred 74% flop size, a geometric sizing.</p>
+  <div class="row"><a class="open" href="https://www.pokernews.com/strategy/would-you-call-an-all-in-with-ten-high-for-80-000-52913.htm?utm_medium=feed&amp;utm_campaign=homefeed&amp;utm_source=rss">Read →</a><span class="vote" data-src="PokerNews" data-title="Would You Call an All-In With Ten-High for $80,000?"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article>
+<article class="item" id="v14">
+  <p class="src">▶ Upswing Poker</p>
+  <a class="thumb" href="https://www.youtube.com/watch?v=1g2snA4MJRo" aria-hidden="true" tabindex="-1"><img src="https://i.ytimg.com/vi/1g2snA4MJRo/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="play">▶</span></a><h3><a href="https://www.youtube.com/watch?v=1g2snA4MJRo">Garrett Adelstein on live tells: build reads from long observation, and his own misreads</a></h3>
+  <p class="sum">Adelstein walks through high-stakes live hands. His reads came from bet-sizing patterns (Bertuchi bet two-thirds with strong hands and about a third when weak) plus hundreds of hours of tape on opponents. He says very demonstrative behavior from a typical opponent usually means very strong or very weak, so the read is to act on it. With players like Dan Smith the same behavior carries no information. He also shows misses: Jackie&#x27;s long nervous act was a double-reverse that worked, and he had too much confidence reading actress Jennifer Tilly. His rule is that if your physical reads are wrong more often than right, you should drop the ego and rely on other variables.</p><p class="orig">“What Garrett Adelstein Sees at the Table That You Don’t”</p>
+  <div class="row"><a class="open" href="https://www.youtube.com/watch?v=1g2snA4MJRo">Watch →</a><span class="vote" data-src="Upswing Poker" data-title="What Garrett Adelstein Sees at the Table That You Don’t"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article></section><section class="sec" id="s-health" style="--a:#a33c3c;--ad:#ec8f84"><h2><span class="ic">✚</span>Health &amp; Sleep</h2>
+<article class="item" id="v4">
+  <p class="src">▶ Thomas DeLauer</p>
+  <a class="thumb" href="https://www.youtube.com/watch?v=eMpqDC-Qd3g" aria-hidden="true" tabindex="-1"><img src="https://i.ytimg.com/vi/eMpqDC-Qd3g/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="play">▶</span></a><h3><a href="https://www.youtube.com/watch?v=eMpqDC-Qd3g">Sleep doctor: restless legs are common after 55 and are often an iron problem worth testing</a></h3>
+  <p class="sum">Dr. Bruce says roughly a third of people over 55 get restless legs, and many also have periodic limb movements in sleep that wake them. About a third of cases trace to iron. He recommends an iron panel with ferritin plus C-reactive protein, because inflammation can distort ferritin and mislead you. A quick distinction: if the sensation goes away when you stand and walk, it is restless legs. If it persists, it may be peripheral neuropathy. Drug options such as clonazepam and dopamine agonists are blunt tools. He says screens before bed matter because of engagement, not blue light, and that you need a wind-down runway to land the plane. He theorizes that pre-bed stimulation worsens mid-night waking, but admits there is no data.</p><ul class="take"><li>Fix an iron deficiency first. Iron infusions should be done in a hospital.</li><li>Sleep-onset trouble is usually anxiety. Sleep-maintenance insomnia is far more common.</li><li>Most deep sleep, and most physical recovery, happens in the first three hours.</li></ul><p class="orig">“Sleep Doctor: The Dopamine Problem Ruining Your Sleep”</p>
+  <div class="row"><a class="open" href="https://www.youtube.com/watch?v=eMpqDC-Qd3g">Watch →</a><span class="vote" data-src="Thomas DeLauer" data-title="Sleep Doctor: The Dopamine Problem Ruining Your Sleep"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article>
+<article class="item" id="v3">
+  <p class="src">▶ Nick Norwitz</p>
+  <a class="thumb" href="https://www.youtube.com/watch?v=6IOV7OfKB4A" aria-hidden="true" tabindex="-1"><img src="https://i.ytimg.com/vi/6IOV7OfKB4A/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="play">▶</span></a><h3><a href="https://www.youtube.com/watch?v=6IOV7OfKB4A">Norwitz: resistant starch, low-carb with green tea, and tesamorelin cut visceral fat in trials</a></h3>
+  <p class="sum">Norwitz cites a 2026 analysis of four RCTs finding that more lifetime visceral fat predicted faster brain shrinkage, independent of age, sex and BMI change. Subcutaneous fat showed no such link. His diet evidence: 40 g/day of type 2 resistant starch (HI-maize 260) cut visceral fat in a calorie-controlled RCT, by up to 100 cm2 in some people over 8 weeks, and microbiome transplants suggested the effect runs through gut bacteria. In another RCT, two ~80 g/day carb diets beat a standard healthy-eating diet. The one adding 3-4 cups of green tea daily plus the aquatic plant Wolffia globosa did better still over 18 months. A NEJM trial found tesamorelin, a growth-hormone-releasing analog, cut visceral fat 20% versus placebo over 26 weeks, but in people with HIV. The video also promotes his own probiotic sponsor, so treat that part as marketing.</p><ul class="take"><li>Responders vary: the microbiome seems to be a necessary middleman, so results may differ person to person.</li><li>Tesamorelin is approved only for HIV-associated visceral fat. Its use in others rests on extrapolation.</li></ul><p class="orig">“How To Destroy Visceral Fat (Proven in 4 RCTs)”</p>
+  <div class="row"><a class="open" href="https://www.youtube.com/watch?v=6IOV7OfKB4A">Watch →</a><span class="vote" data-src="Nick Norwitz" data-title="How To Destroy Visceral Fat (Proven in 4 RCTs)"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article>
+<article class="item" id="v6">
+  <p class="src">▶ Renaissance Periodization</p>
+  <a class="thumb" href="https://www.youtube.com/watch?v=rer1b1QXPJE" aria-hidden="true" tabindex="-1"><img src="https://i.ytimg.com/vi/rer1b1QXPJE/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="play">▶</span></a><h3><a href="https://www.youtube.com/watch?v=rer1b1QXPJE">RP taste test: swapping ingredients cut meals by 50-70% of calories while keeping volume</a></h3>
+  <p class="sum">Renaissance Periodization compared regular and low-calorie versions of a full day of meals. French toast dropped from 456 to 149 calories mainly through thick low-calorie bread and sugar-free syrup. A bagel sandwich fell from 614 to 217 with a low-calorie bagel, light mayo and fat-free cheese. Chicken Alfredo fell from 885 to 278 by using konjac noodles and a lighter sauce. His verdict: the French toast and bagel versions were clearly better per calorie and bigger, which helps fullness through stomach stretch. The konjac pasta was about even per calorie, tasting less than a third as good as real pasta.</p><ul class="take"><li>Calorie-density swaps work best where the substitute is nearly indistinguishable (bread, syrup, cheese, mayo).</li></ul><p class="orig">“We Engineered Meals With Shockingly Few Calories”</p>
+  <div class="row"><a class="open" href="https://www.youtube.com/watch?v=rer1b1QXPJE">Watch →</a><span class="vote" data-src="Renaissance Periodization" data-title="We Engineered Meals With Shockingly Few Calories"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article></section><section class="sec" id="s-mind" style="--a:#6b4b8a;--ad:#c6a4e6"><h2><span class="ic">◎</span>Mind &amp; Philosophy</h2>
+<article class="item" id="v12">
+  <p class="src">▶ Andrew Huberman</p>
+  <a class="thumb" href="https://www.youtube.com/watch?v=MqVTEJSLqr0" aria-hidden="true" tabindex="-1"><img src="https://i.ytimg.com/vi/MqVTEJSLqr0/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="play">▶</span></a><h3><a href="https://www.youtube.com/watch?v=MqVTEJSLqr0">Cahill: adrenaline after an event consolidates emotional memory, and beta blockers blunt it</a></h3>
+  <p class="sum">Neuroscientist Larry Cahill describes his 1994 study. People given a beta blocker before an emotional story reacted normally, but lost the memory boost for the emotional parts a week later compared with placebo. The mechanism is that stress hormones activate the amygdala, which strengthens memory consolidation. This works for positive and negative events, since it tracks arousal, though mild positive events are often calming rather than arousing. Because attention and arousal can confound results, researchers give the stress stimulus right after learning, such as an arm in ice water or an adrenaline or cortisol dose. This isolates consolidation. He stresses memory is a constructive process that sometimes builds wrongly.</p><p class="orig">“Male and Female Differences in Memory | Dr. Larry Cahill”</p>
+  <div class="row"><a class="open" href="https://www.youtube.com/watch?v=MqVTEJSLqr0">Watch →</a><span class="vote" data-src="Andrew Huberman" data-title="Male and Female Differences in Memory | Dr. Larry Cahill"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article></section><section class="sec" id="s-ai" style="--a:#4a4f9c;--ad:#a9adf0"><h2><span class="ic">◆</span>AI Capability</h2>
+<article class="item" id="h84">
+  <p class="src">Hacker News · <a href="https://news.ycombinator.com/item?id=50707834">220 comments</a></p>
+  <h3><a href="https://cirg.org/statements/1/?dedupe">Cryptographers assess Anthropic&#x27;s AI-found quantum attack on lattice cryptography: real in theory, far from practical</a></h3>
+  <p class="sum">A group of cryptographers who received Anthropic&#x27;s results on November 16 published an assessment. The headline claim is a quantum, quasi-polynomial-time algorithm against certain module-lattice problems, including some versions of Ring- and Module-LWE. Against the current NIST standards (ML-KEM and ML-DSA) it needs vastly more computation than the best earlier attacks, and it needs large-scale quantum computers. They call the scale &#x27;galactic&#x27;. The significance is asymptotic: if the standards were scaled up in a certain way, their quantum security would grow more slowly than believed. Anthropic found no improvement in classical attacks, and its other findings strengthen the case for unstructured-lattice systems.</p><ul class="take"><li>Advice: keep moving to post-quantum cryptography, choose the highest security level each application can support, and use hybrids of different mathematical foundations.</li><li>They expect the attack to be improved soon, and urge NIST to standardize more diverse alternatives and AI labs to share what they tried and what resisted.</li><li>AI models were used to help optimize the attack and estimate its cost.</li></ul>
+  <div class="row"><a class="open" href="https://cirg.org/statements/1/?dedupe">Read →</a><span class="vote" data-src="Hacker News" data-title="Initial Assessment of Anthropic&#x27;s Findings on Lattice Cryptography (CIRG)"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article>
+<article class="item" id="r32">
+  <p class="src">One Useful Thing (Ethan Mollick)</p>
+  <h3><a href="https://www.oneusefulthing.org/p/the-organizational-ai-gap">Mollick: tiny AI-powered teams are 10-100x more productive, but companies can&#x27;t absorb it</a></h3>
+  <p class="sum">Mollick says executives keep describing the same pattern: a few two- or three-person teams have become ten to a hundred times more productive with AI. They finish in weeks what teams of dozens spent months on, and they cause political strain across the company. His diagnosis is that AI is still single-player: 10,000 employees with AI means 10,000 private accounts and no organizational advantage. He sets out a 2x2 of multiplayer approaches: AI as teammate, shared skills, dark and twilight factories, and an organizational operating system. A Google study put an AI agent on 20+ real teams for five months. It got real work done, but it leaked an unfinished draft and bothered senior people with minor problems. A Stanford benchmark found that AI often sides with whoever pushes hardest at the team&#x27;s expense. He also says a mathematician working with Anthropic&#x27;s newest model proved the Riemann Hypothesis, years before forecasters expected.</p><ul class="take"><li>AI is jagged at social dynamics: hierarchy, not looking dumb in front of colleagues, and who gets to decide.</li><li>His better version of the teammate idea is an AI the team has agreed a role for, working quietly on the side as a shared memory of who knows what.</li></ul>
+  <div class="row"><a class="open" href="https://www.oneusefulthing.org/p/the-organizational-ai-gap">Read →</a><span class="vote" data-src="One Useful Thing (Ethan Mollick)" data-title="The Organizational AI Gap"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article></section>
+<details class="also"><summary>Quick hits <span>7</span></summary><ul><li><a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2"><b>Hacker News</b>Anthropic&#x27;s CEO outlines proposed frontier AI legislation based on risk assessment, testing and auditing, embedded evaluators, and speed limits to prevent full recursive self-improvement.</a><span class="vote" data-src="Hacker News" data-title="We Must Pace the Frontier, Part 2"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></li><li><a href="https://openai.com/index/people-must-remain-in-control-of-the-future"><b>OpenAI Blog</b>OpenAI proposes a starting point for shared AI safety standards so that people remain in control as AI becomes more capable.</a><span class="vote" data-src="OpenAI Blog" data-title="People must remain in control of the future"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></li><li><a href="https://bitcoinmagazine.com/news/trump-media-pays-off-debt-bitcoin-loan"><b>Bitcoin Magazine</b>Trump Media repaid all $883.5 million of its convertible notes using about $450 million in new bitcoin-backed financing plus cash.</a><span class="vote" data-src="Bitcoin Magazine" data-title="Trump Media Pays Off $883.5 Million Debt With Bitcoin-Backed Loan"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></li><li><a href="https://bitcoinmagazine.com/news/russia-bars-unfriendly-foreigners-bitcoin"><b>Bitcoin Magazine</b>From Dec. 1 the Bank of Russia bars non-residents from unfriendly countries from buying crypto via Russian intermediaries for six months, to stop capital flight.</a><span class="vote" data-src="Bitcoin Magazine" data-title="Russia Bars ‘Unfriendly’ Foreigners From Buying Bitcoin and Crypto for Six Months"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></li><li><a href="https://www.bbc.co.uk/news/articles/cmly52nyq0ldo?at_medium=RSS&amp;at_campaign=rss"><b>BBC World</b>Spain: People&#x27;s Party leader Feijóo can command a majority only with the anti-immigration Vox, as the PM resigns as party leader after an election loss.</a><span class="vote" data-src="BBC World" data-title="Spain&#x27;s right wing seeks coalition as PM resigns as party leader over election loss"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></li><li><a href="https://www.youtube.com/watch?v=2fCIs0Uwy7o"><b>Daily Stoic</b>Daily Stoic: when Edison&#x27;s factory burned, he told his son to fetch his mother because they would never see a fire like it again, then rebuilt, as an example of amor fati.</a><span class="vote" data-src="Daily Stoic" data-title="Thomas Edison&#x27;s Incredible Response to Losing Everything"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></li><li><a href="https://www.youtube.com/watch?v=WvZ7ef96xBM"><b>Daily Stoic</b>Matthew McConaughey on Daily Stoic calls cynicism one of the worst diseases, a trap that comes with age after skepticism.</a><span class="vote" data-src="Daily Stoic" data-title="Cynicism Is One of the Worst Diseases We Have With Matthew McConaughey"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></li></ul></details>
+
+<section class="passage">
+  <p class="kicker">Daily Stoic reading · Knowing when enough is enough</p>
+  <p class="ptext">The body is to everyone the proper measure of its possessions, as the foot is of the shoe. If, therefore, you stop at this, you will keep the measure; but if you move beyond it, you must necessarily be carried forward, as down a precipice; as in the case of a shoe, if you go beyond its fitness to the foot, it comes first to be gilded, then purple, and then studded with jewels. For to that which once exceeds the fit measure there is no bound.</p>
+  <p class="by">— Epictetus, Enchiridion</p>
+  <p class="ctx">Epictetus says your body sets the natural size for what you need, like a foot sets the size of a shoe, and once you grow past that size there is no natural stopping point, so each upgrade leads to the next. For a poker player and bettor, this is a warning about bankroll and bet sizing: the proper size is defined by your edge and your roll, and any step past it, such as chasing losses or moving up stakes for ego, tends to escalate without a natural limit.</p>
+</section>
+<section class="anchor">
+  <div>
+    <p class="kicker">Quote</p>
+    <blockquote>The successful warrior is the average man, with laser-like focus.</blockquote>
+    <p class="by">— Bruce Lee</p>
+    <p class="ctx">From his personal notes, published posthumously. Lee&#x27;s thesis: focus is a bigger differentiator than talent.</p>
+  </div>
+  <div>
+    <p class="kicker">Mental model · Math/Statistics</p>
+    <p class="mm">Law of Large Numbers</p>
+    <p class="ctx">Over many trials, averages converge to expected values — but in the short run, anything can happen. Casinos know this; gamblers forget it. Applied to life: don&#x27;t judge strategies by single outcomes. A good decision can have a bad result, and vice versa.</p>
+  </div>
+</section>
+
+<section class="spot">
+  <p class="kicker">Channel spotlight · 3 days left</p>
+  <p class="mm"><a href="https://www.youtube.com/channel/UC415bOPUcGSamy543abLmRA">Cleo Abram</a></p>
+  <p class="ctx">She runs the &quot;Huge Conversations&quot; interview series and makes solo explainers on what new science and technology can actually do. Most of your AI, health and science channels are either deep-dive podcasts or skeptic/optimizer commentary. Her videos are reported, visually explained, and focused on concrete capabilities, and she has interviewed people like Sam Altman and Jensen Huang. Each video runs 15-40 minutes, is carefully produced and avoids hype. It suits your &#x27;what can AI newly do&#x27; filter, and a few videos a month is a light load.</p>
+  <div class="snip"><a class="add" href="https://github.com/msusyr24/morning-brief/issues/new?title=Add+channel%3A+Cleo+Abram&amp;body=Tap+Submit+and+this+channel+is+added+to+your+brief.%0A%0Aid%3A+UC415bOPUcGSamy543abLmRA" target="_blank" rel="noopener">+ Add to my channels</a></div>
+  <p class="hint">Opens a pre-filled GitHub issue. Tap Submit and it's added automatically.</p>
+</section>
+
+<footer class="foot">
+  <nav class="arch"><a href="2026-11-30.html">← Yesterday</a><a href="./">All briefs</a></nav>
+  <details><summary class="hl warn">● 1 source issue · 59 OK</summary><ul><li class="fail"><b>r/poker (top today)</b> — proxy HTTP 404, direct HTTP 404</li></ul></details>
+  <p class="stats">94 new items scanned · 13 read in full · 62k in / 7k out tokens · 2m54s</p>
+</footer>
+</div>
+<button type="button" class="send" id="send">Send feedback <b id="send-n">0</b></button>
+<script>
+(function () {
+  var REPO = "msusyr24/morning-brief", DAY = "2026-12-01", KEY = 'brief-votes';
+
+  // live BTC price
+  var p = document.getElementById('btc-p');
+  if (p) fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true')
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var v = d.bitcoin.usd, c = d.bitcoin.usd_24h_change;
+      p.textContent = '$' + Math.round(v).toLocaleString('en-US');
+      document.getElementById('btc-c').innerHTML = '<span class="' + (c >= 0 ? 'up' : 'down') + '">' + (c >= 0 ? '▲ ' : '▼ ') + Math.abs(c).toFixed(1) + '%</span>';
+    }).catch(function () {});
+
+  // reading progress + active section pill
+  var prog = document.getElementById('prog'), pills = document.querySelectorAll('.nav a'), secs = document.querySelectorAll('.sec');
+  function onScroll() {
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    prog.style.transform = 'scaleX(' + (max > 0 ? h.scrollTop / max : 0) + ')';
+    var cur = null;
+    secs.forEach(function (s) { if (s.getBoundingClientRect().top < 120) cur = s.id; });
+    pills.forEach(function (a) {
+      var on = a.getAttribute('href') === '#' + cur;
+      if (on && !a.classList.contains('on')) a.scrollIntoView({inline: 'nearest', block: 'nearest'});
+      a.classList.toggle('on', on);
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive: true}); onScroll();
+
+  // thumbs up / down -> GitHub issue
+  var votes = {};
+  try { votes = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(votes)); } catch (e) {} }
+  function id(el) { return el.dataset.src + '|' + el.dataset.title; }
+  var send = document.getElementById('send'), sendN = document.getElementById('send-n');
+  function refresh() {
+    var n = Object.keys(votes).length;
+    sendN.textContent = n; send.classList.toggle('show', n > 0 && !!REPO);
+    document.querySelectorAll('.vote').forEach(function (el) {
+      var v = votes[id(el)];
+      el.querySelector('.up').classList.toggle('on', !!v && v.v > 0);
+      el.querySelector('.dn').classList.toggle('on', !!v && v.v < 0);
+    });
+  }
+  document.querySelectorAll('.vote button').forEach(function (btn) {
+    btn.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      var el = btn.parentNode, k = id(el), v = btn.classList.contains('up') ? 1 : -1;
+      if (votes[k] && votes[k].v === v) delete votes[k];
+      else votes[k] = {v: v, s: el.dataset.src, t: el.dataset.title};
+      if (navigator.vibrate) navigator.vibrate(8);
+      save(); refresh();
+    });
+  });
+  send.addEventListener('click', function () {
+    var lines = Object.keys(votes).map(function (k) {
+      var v = votes[k]; return (v.v > 0 ? '+' : '-') + ' | ' + v.s.replace(/\|/g, '/') + ' | ' + v.t.replace(/\|/g, '/');
+    });
+    var url = 'https://github.com/' + REPO + '/issues/new?title=' + encodeURIComponent('Brief feedback ' + DAY) +
+      '&body=' + encodeURIComponent(lines.join('\n') + '\n\n(Tap Submit. The next brief learns from these.)');
+    votes = {}; save(); refresh();
+    window.open(url, '_blank');
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>

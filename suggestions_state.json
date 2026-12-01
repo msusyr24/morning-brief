@@ -1,11 +1,11 @@
 {
   "current_suggestion": {
-    "channel_name": "Sam Harris (Making Sense)",
-    "channel_id": "UCNAxrHudMfdzNi6NxruKPLw",
-    "youtube_handle": "@samharris",
-    "pitch": "Your list is strong on tactics (poker, nutrition, training) and on Stoic practice, but light on the philosophy of mind behind the inner game. Harris covers attention, the nature of the thinking self, meditation, free will and how beliefs form. These are the foundations of tilt, emotional regulation and decision-making under pressure. The format is long-form, one-on-one interviews with scientists and philosophers (AI safety and neuroscience come up often) plus occasional solo talks. It's a different, more secular and introspective angle than Daily Stoic. Skip the episodes that drift into politics."
+    "channel_name": "Cleo Abram",
+    "channel_id": "UC415bOPUcGSamy543abLmRA",
+    "youtube_handle": "@CleoAbram",
+    "pitch": "She runs the \"Huge Conversations\" interview series and makes solo explainers on what new science and technology can actually do. Most of your AI, health and science channels are either deep-dive podcasts or skeptic/optimizer commentary. Her videos are reported, visually explained, and focused on concrete capabilities, and she has interviewed people like Sam Altman and Jensen Huang. Each video runs 15-40 minutes, is carefully produced and avoids hype. It suits your 'what can AI newly do' filter, and a few videos a month is a light load."
   },
-  "shown_count": 3,
+  "shown_count": 1,
   "history": [
     "Brad Kearns",
     "Dr. Layne Norton",
@@ -89,6 +89,7 @@
     "Tim Ferriss",
     "Academy of Ideas",
     "Patrick Boyle",
-    "Sam Harris (Making Sense)"
+    "Sam Harris (Making Sense)",
+    "Cleo Abram"
   ]
 }
