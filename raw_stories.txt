@@ -1,71 +1,195 @@
-Generated 2026-12-03 02:44 UTC
+Generated 2026-12-04 02:44 UTC
 score  section   source / title
 ----------------------------------------------------------------------
-   8   news      [rss] BBC World: Watch: How Warren Buffett became a billionaire through investing
-                 https://www.bbc.co.uk/news/videos/cj1dvzqxqqr0o?at_medium=RSS&at_campaign=rss
-   4   news      [rss] BBC World: China tested a new space-based weapon, Pentagon says
-                 https://www.bbc.co.uk/news/articles/cqzjr0mk9g1do?at_medium=RSS&at_campaign=rss
-   4   news      [rss] BBC Business: Inside billionaire Buffett's frugal lifestyle - from McDonald's breakfasts to modest cars
-                 https://www.bbc.co.uk/news/articles/c5y4jxy0lj0jo?at_medium=RSS&at_campaign=rss
-   4   news      [rss] NPR News: Supreme Court tackles its latest gun controversy in test of AR-15-style weapons bans
-                 https://www.npr.org/2026/12/02/nx-s1-6037796/supreme-court-ar-15-semi-automatic-weapon-ban
-   4   reading   [rss] Marginal Revolution: Henry Oliver on AI and writing styles
-                 https://marginalrevolution.com/marginalrevolution/2026/12/henry-oliver-on-ai-and-writing-styles.html?utm_source=rss&utm_medium=rss&utm_campaign=henry-oliver-on-ai-and-writing-styles
-   3   health    [video] Ken Berry MD: Are you actually hungry?
-                 https://www.youtube.com/watch?v=ABBSdm6pYVs
-   3   bitcoin   [rss] Bitcoin Magazine: White House and NSA Say AI Isn’t an Immediate Threat to Cryptography
-                 https://bitcoinmagazine.com/news/white-house-nsa-ai-cryptography-not-threat
-   3   bitcoin   [rss] Bitcoin Magazine: South Korea Starts Tracking Bitcoin Sent to Personal Wallets Thursday
-                 https://bitcoinmagazine.com/news/south-korea-bitcoin-transfers-personal
-   3   news      [rss] BBC US & Canada: From Omaha to ukuleles: What set Buffett apart from super-rich
-                 https://www.bbc.co.uk/news/articles/c5y4jxy0lj0jo?at_medium=RSS&at_campaign=rss
-   3   news      [rss] BBC US & Canada: 'Keep national security in mind'- Huang makes surprise appearance at Nvidia conference
-                 https://www.bbc.co.uk/news/videos/c30rk9yy0kwgo?at_medium=RSS&at_campaign=rss
-   3   news      [rss] BBC US & Canada: Warren Buffett: Not your average billionaire
-                 https://www.bbc.co.uk/news/videos/cj20qgwxv429o?at_medium=RSS&at_campaign=rss
-   3   reading   [rss] Marginal Revolution: Testing Greg Clark’s views on genetics and social status
-                 https://marginalrevolution.com/marginalrevolution/2026/12/testing-greg-clarks-views-on-genetics-and-social-status.html?utm_source=rss&utm_medium=rss&utm_campaign=testing-greg-clarks-views-on-genetics-and-social-status
-   3   reading   [rss] Marginal Revolution: Who Benefits from Remote Work?
-                 https://marginalrevolution.com/marginalrevolution/2026/12/who-benefits-from-remote-work.html?utm_source=rss&utm_medium=rss&utm_campaign=who-benefits-from-remote-work
-   2   bitcoin   [rss] Bitcoin Magazine: BitGo’s Ben Choy: Gulf Money “Very Serious” About Leading Bitcoin & Digital Assets
-                 https://bitcoinmagazine.com/videos/bitgos-ben-choy-gulf-money-very-serious-about-leading-bitcoin-digital-assets
-   2   skip      [rss] OpenAI Blog: Bringing dots to more people in ChatGPT
-                 https://openai.com/index/bringing-dots-to-more-people-in-chatgpt
-   2   news      [rss] BBC World: Several injured in fire at Central African Republic facility housing US-deported migrants
-                 https://www.bbc.co.uk/news/articles/cme8766k31l5o?at_medium=RSS&at_campaign=rss
-   2   news      [rss] BBC US & Canada: Watch: How Buffett became billionaire through investing
-                 https://www.bbc.co.uk/news/videos/cj1dvzqxqqr0o?at_medium=RSS&at_campaign=rss
-   1   skip      [rss] OpenAI Blog: How GoDaddy brings OpenAI Daybreak into everyday security work
-                 https://openai.com/business/customer-stories/godaddy
-   1   skip      [rss] OpenAI Blog: Momentic builds software tests that adapt as products change
-                 https://openai.com/business/customer-stories/momentic
-   1   skip      [rss] BBC World: UK to sanction 'Russia's answer' to Starlink satellite system
-                 https://www.bbc.co.uk/news/articles/cq2d9z7z4j81o?at_medium=RSS&at_campaign=rss
-   1   skip      [rss] BBC World: Chinese cuisine gains Unesco cultural heritage status
-                 https://www.bbc.co.uk/news/articles/cqd01k4znkpko?at_medium=RSS&at_campaign=rss
-   1   skip      [rss] BBC World: Chinese man to be charged with murder after pushing woman onto Tokyo train tracks
-                 https://www.bbc.co.uk/news/articles/c5n4edjzjx7jo?at_medium=RSS&at_campaign=rss
-   1   skip      [rss] BBC World: MLB lockout begins after failure to agree deal
-                 https://www.bbc.co.uk/sport/baseball/articles/cwp9dk7eyxkjo?at_medium=RSS&at_campaign=rss
-   1   skip      [rss] BBC World: Why a campaign for children to pray at dawn is dividing Algeria
-                 https://www.bbc.co.uk/news/articles/cq8j4w3xn3k2o?at_medium=RSS&at_campaign=rss
-   1   skip      [rss] BBC US & Canada: California officials vote to strip John Wayne's name from airport
-                 https://www.bbc.co.uk/news/articles/cqe85ngn8g7mo?at_medium=RSS&at_campaign=rss
-   1   romania   [rss] Romania Insider: Survey: Almost 1 in 5 Romanians plan to move abroad, but almost 40% of those abroad plan to return
-                 https://www.romania-insider.com/survey-almost-1-5-romanians-plan-move-abroad
-   1   romania   [rss] Romania Insider: Premier Energy completes acquisition of Evryo’s electricity distribution business in Romania
-                 https://www.romania-insider.com/premier-energy-completes-acquisition-evryos-electricity-distribution
-   1   romania   [rss] Romania Insider: German prosecutors charge Romanian citizen with spying for Russia
-                 https://www.romania-insider.com/german-prosecutors-charge-romanian-citizen-spying-russia
-   1   romania   [rss] Romania Insider: Romania ranks among EU countries least effective at turning GDP into prosperity
-                 https://www.romania-insider.com/romania-ranks-among-eu-countries-least-effective-turning
-   0   skip      [rss] BBC World: Ugandan music legend Jose Chameleone dies aged 47
-                 https://www.bbc.co.uk/news/articles/c6rrgk2vvgdpo?at_medium=RSS&at_campaign=rss
-   0   skip      [rss] BBC US & Canada: Start of 2027 MLB season in doubt over salary cap dispute
-                 https://www.bbc.co.uk/sport/baseball/articles/cwp9dk7eyxkjo?at_medium=RSS&at_campaign=rss
-   0   skip      [rss] BBC US & Canada: Spotify Wrapped: What this year's streaming stats tell us about the state of music
-                 https://www.bbc.co.uk/news/articles/c6jrej28x8xro?at_medium=RSS&at_campaign=rss
-   0   skip      [rss] Romania Insider: European robin named Bird of the Year 2027 in Romania
-                 https://www.romania-insider.com/european-robin-named-bird-year-2027-romania
-   0   skip      [rss] Romania Insider: Bucharest City Hall launches winter outreach campaign for people sheltering on public transit
-                 https://www.romania-insider.com/bucharest-city-hall-launches-winter-outreach-campaign-people
+   8   mind      [rss] Donald Robertson: Say: “It seemed right to him.”
+                 https://donaldrobertson.substack.com/p/say-it-seemed-right-to-him
+   7   health    [video] Andrew Huberman: Essentials: How to Build Physical Fitness & Endurance | Dr. Andy Galpin
+                 https://www.youtube.com/watch?v=69dViygYEyI
+   7   mind      [video] Daily Stoic: You're Going To Die. Start Living Like It.
+                 https://www.youtube.com/watch?v=jmNGYoDy-_s
+   7   news      [rss] BBC World: Jensen Huang says AI chips were smuggled into China in bruising Senate hearing
+                 https://www.bbc.co.uk/news/articles/cmrrgn7k29wdo?at_medium=RSS&at_campaign=rss
+   6   news      [rss] BBC World: Russia strikes shopping centre as wave of deadly attacks causes chaos in Kyiv
+                 https://www.bbc.co.uk/news/articles/ck879rx3ywxxo?at_medium=RSS&at_campaign=rss
+   6   poker     [rss] PokerNews: David Lappin Calls for ARRESTS & SHUTDOWNS of Unregulated Poker Sites | PokerNews Podcast #1019
+                 https://www.pokernews.com/video/david-lappin-calls-for-arrests-shutdowns-of-unregulated-poke-13518.htm?utm_medium=feed&utm_campaign=homefeed&utm_source=rss
+   5   health    [video] Renaissance Periodization: The Posture Myth Bad PTs Keep Selling
+                 https://www.youtube.com/watch?v=EdTT_lwDOVE
+   5   health    [video] Andrew Huberman: DELIBERATE COLD TO IMPROVE MEMORY (?!)
+                 https://www.youtube.com/watch?v=eUQrj0fTl8Y
+   5   health    [video] Physionic: New Research implicates Mitochondria in Insulin Resistance (and we can Reverse it!)
+                 https://www.youtube.com/watch?v=mkzyY-rS-jM
+   5   bitcoin   [rss] Bitcoin Magazine: Bitcoin Developers Make Post-Quantum Signatures Top Priority, Target January Proposals
+                 https://bitcoinmagazine.com/news/bitcoin-developers-post-quantum-signatures
+   5   ai        [rss] OpenAI Blog: How we measure alignment
+                 https://openai.com/index/how-we-measure-alignment
+   5   reading   [rss] Astral Codex Ten: The “Project Of Software” Has Always Been Complete
+                 https://www.astralcodexten.com/p/the-project-of-software-has-always
+   4   health    [video] Ken Berry MD: Stop blaming red meat for every abnormal lab result. Find out what's actually going on!
+                 https://www.youtube.com/watch?v=IqMCrvSe994
+   4   health    [video] Paul Saladino MD: How do you like your steak?
+                 https://www.youtube.com/watch?v=PfYthE73Ero
+   4   health    [video] Thomas DeLauer: Whey Protein is Dead: How to Build Muscle and Lose Fat With Whey Shortage
+                 https://www.youtube.com/watch?v=mfsPXk4Oy6Q
+   4   health    [video] Renaissance Periodization: The Gen Z Steroid Epidemic Doesn’t Add Up
+                 https://www.youtube.com/watch?v=MIe90P2JL40
+   4   bitcoin   [rss] Anthropic News: Joint statement on transition to post-quantum cryptography
+                 https://www.anthropic.com/news/joint-statement-post-quantum-cryptography
+   4   news      [rss] BBC World: Naval chief was killed during Saudi exercise, Syria says, as Houthis claim attack
+                 https://www.bbc.co.uk/news/articles/cmwy8161dg59o?at_medium=RSS&at_campaign=rss
+   4   news      [rss] BBC World: Tech companies issue urgent call for advanced security over AI threat
+                 https://www.bbc.co.uk/news/articles/cm9w9xrkqk5no?at_medium=RSS&at_campaign=rss
+   4   news      [rss] BBC World: Record-breaking El Niño pushes global temperatures to new heights
+                 https://www.bbc.co.uk/news/articles/cklyexwdev96o?at_medium=RSS&at_campaign=rss
+   4   poker     [rss] CardPlayer News: Former Global Poker CEO Pleads Guilty To Stealing And Handbag Destruction
+                 https://www.cardplayer.com/poker-news/1786998-former-global-poker-ceo-pleads-guilty-to-stealing-and-handbag-destruction
+   4   romania   [rss] Romania Insider: Romanian former presidential candidate Călin Georgescu had connections with Russia, president says
+                 https://www.romania-insider.com/romanian-former-presidential-candidate-calin-georgescu-had-connections
+   4   ai        [rss] Astral Codex Ten: Real Americans On AI
+                 https://www.astralcodexten.com/p/real-americans-on-ai
+   4   ai        [hn] Hacker News: MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model
+                 https://github.com/MiniMax-AI/MiniMax-M4
+   4   reading   [hn] Hacker News: I wish we’d stop talking about how we’re going to cure cancer
+                 https://www.science.org/content/blog-post/stop-it-just-stop-it
+   3   health    [video] Ken Berry MD: Your body needs real, nutrient-dense food, not another bowl of processed carbohydrates.
+                 https://www.youtube.com/watch?v=c9r8qoW7zgE
+   3   poker     [video] Upswing Poker: Another sick poker hand from Kevin Hart! His style is wild 😂
+                 https://www.youtube.com/watch?v=3FonsV_J0Io
+   3   health    [video] Nutrition Made Simple (Gil Carvalho): The Fastest Way to Lower Cholesterol Naturally (Without Pills)
+                 https://www.youtube.com/watch?v=nJmdOxpOOdE
+   3   bitcoin   [rss] Bitcoin Magazine: Elon Musk Says ‘Bitcoin’s Long-Term Future Is Good’ Despite Crash
+                 https://bitcoinmagazine.com/news/elon-musk-bitcoin-long-term-future
+   3   bitcoin   [rss] Bitcoin Magazine: Eric Yakes: Understanding Bitcoin’s Quantum Risk in the Age of AI
+                 https://bitcoinmagazine.com/videos/eric-yakes-understanding-bitcoins-quantum-risk-in-the-age-of-ai
+   3   news      [rss] BBC World: Carney abandons 2030 climate target as his major projects bill advances
+                 https://www.bbc.co.uk/news/articles/cmdx1jkl51wlo?at_medium=RSS&at_campaign=rss
+   3   news      [rss] BBC World: Race to form new Israeli governing coalition hit by ultimatum
+                 https://www.bbc.co.uk/news/articles/cxr5g723j55ro?at_medium=RSS&at_campaign=rss
+   3   news      [rss] NPR News: SCOTUS skeptical in gun case. And, Nolan Wells' parents discuss fight for answers
+                 https://www.npr.org/2026/12/03/g-s1-156758/up-first-newsletter-ar-15-scotus-faa-duffy-jensen-huang-nolan-wells
+   3   poker     [rss] CardPlayer News: Who Is The Best Poker Player Without A WSOP Bracelet?
+                 https://www.cardplayer.com/poker-news/1790331-who-is-the-best-poker-player-without-a-wsop-bracelet
+   3   poker     [rss] PokerNews: Phil Hellmuth Tells Opponent “Thanks for the Money” in Home Game Clash
+                 https://www.pokernews.com/news/2026/12/hellmuths-home-game-season-2-episode-7-recap-52921.htm?utm_medium=feed&utm_campaign=homefeed&utm_source=rss
+   3   romania   [rss] Romania Insider: CITR appointed judicial administration of ailing Romanian agricultural company Holde Agri
+                 https://www.romania-insider.com/citr-appointed-judicial-administration-ailing-romanian-agricultural
+   3   ai        [rss] Stratechery: An Interview With AWS CEO Matt Garman About AWS’s Past and Future
+                 https://stratechery.com/2026/an-interview-with-aws-ceo-matt-garman-about-awss-past-and-future/
+   3   bitcoin   [rss] Marginal Revolution: The cryptography rumors?
+                 https://marginalrevolution.com/marginalrevolution/2026/12/the-cryptography-rumors.html?utm_source=rss&utm_medium=rss&utm_campaign=the-cryptography-rumors
+   3   skip      [hn] Hacker News: How far behind are open-weight models?
+                 https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html
+   3   skip      [hn] Hacker News: Cloudflare will be fully post-quantum in 2027
+                 https://blog.cloudflare.com/project-quantum-leap/
+   3   ai        [hn] Hacker News: Prelude 9B open European model
+                 https://openeurollm.eu/blog/prelude-announcement
+   2   skip      [video] ModernWisdom: The Brutal Truth About Medieval Warfare - Dan Jones (4K)
+                 https://www.youtube.com/watch?v=G7buIXLXqMU
+   2   skip      [rss] OpenAI Blog: Intuit and OpenAI build NightFalcon to secure complex workflows
+                 https://openai.com/business/customer-stories/intuit
+   2   skip      [rss] OpenAI Blog: Pillsbury is rethinking access to its collective legal knowledge
+                 https://openai.com/business/customer-stories/pillsbury
+   2   news      [rss] BBC World: Number of billionaires hits record high, banking giant says
+                 https://www.bbc.co.uk/news/articles/cm742wxl49p1o?at_medium=RSS&at_campaign=rss
+   2   news      [rss] BBC World: China seeks to regulate relationships between humans and robots
+                 https://www.bbc.co.uk/news/articles/ckpdwyxg0nn7o?at_medium=RSS&at_campaign=rss
+   2   news      [rss] BBC World: New York City to ban fast e-bikes after fatal crashes
+                 https://www.bbc.co.uk/news/articles/c3rrgnj48p05o?at_medium=RSS&at_campaign=rss
+   2   news      [rss] BBC US & Canada: Jensen Huang says AI chips were smuggled into China in bruising Senate hearing
+                 https://www.bbc.co.uk/news/articles/cmrrgn7k29wdo?at_medium=RSS&at_campaign=rss
+   2   news      [rss] BBC US & Canada: What we learned from Jensen Huang's tense Senate hearing
+                 https://www.bbc.co.uk/news/videos/cmwy0w15jwe9o?at_medium=RSS&at_campaign=rss
+   2   news      [rss] BBC US & Canada: Tech companies issue urgent call for advanced security over AI threat
+                 https://www.bbc.co.uk/news/articles/cm9w9xrkqk5no?at_medium=RSS&at_campaign=rss
+   2   news      [rss] BBC US & Canada: Why are tech firms worried about our online security?
+                 https://www.bbc.co.uk/news/videos/c9rkgrxn0623o?at_medium=RSS&at_campaign=rss
+   2   news      [rss] BBC US & Canada: New York City to ban fast e-bikes after fatal crashes
+                 https://www.bbc.co.uk/news/articles/c3rrgnj48p05o?at_medium=RSS&at_campaign=rss
+   2   news      [rss] BBC Business: Jensen Huang says AI chips were smuggled into China in bruising Senate hearing
+                 https://www.bbc.co.uk/news/articles/cmrrgn7k29wdo?at_medium=RSS&at_campaign=rss
+   2   news      [rss] BBC Business: China seeks to regulate relationships between humans and robots
+                 https://www.bbc.co.uk/news/articles/ckpdwyxg0nn7o?at_medium=RSS&at_campaign=rss
+   2   news      [rss] BBC Business: Tech companies issue urgent call for advanced security over AI threat
+                 https://www.bbc.co.uk/news/articles/cm9w9xrkqk5no?at_medium=RSS&at_campaign=rss
+   2   news      [rss] BBC Business: Suspected China spy Alice Huang asked Jensen Huang for Nvidia job, says lawmaker
+                 https://www.bbc.co.uk/news/articles/ckqx5ywn9r5lo?at_medium=RSS&at_campaign=rss
+   2   news      [rss] NPR News: Supreme Court rules against parent challenging state vaccine laws on religious grounds
+                 https://www.npr.org/2026/12/03/nx-s1-6051056/supreme-court-vaccines-maine-childs
+   2   news      [rss] NPR News: What we learned from Nvidia CEO Jensen Huang's Senate testimony
+                 https://www.npr.org/2026/12/03/nx-s1-6062183/takeaways-nvidia-jensen-huang-senate-testimony
+   2   skip      [rss] NPR News: There's a better way to FaceTime with your grandkids
+                 https://www.npr.org/2026/12/03/g-s1-156611/theres-a-better-way-to-facetime-with-your-grandkids
+   2   news      [rss] NPR News: India's parliament expansion draws scrutiny over gerrymandering, Modi gains
+                 https://www.npr.org/2026/12/03/g-s1-156762/indias-parliament-expansion-draws-scrutiny-over-gerrymandering-modi-gains
+   2   skip      [rss] NPR News: Ready to find a new life purpose? Here's a tool to map your next chapter
+                 https://www.npr.org/2026/12/03/nx-s1-5996690/life-purpose-find-goals-midlife
+   2   news      [rss] NPR News: Nvidia CEO Jensen Huang testifies to Senate committee
+                 https://www.npr.org/2026/12/03/nx-s1-6058837/nvidia-jensen-huang-senate-hearing
+   2   poker     [rss] CardPlayer News: Peter Walsworth Wins MSPT Rock ‘N’ Roll Poker Open
+                 https://www.cardplayer.com/poker-news/1790428-peter-walsworth-wins-mspt-rock-n-roll-poker-open
+   2   poker     [rss] PokerNews: Player Misclicks and Hits Runner-Runner to Bust Pocket Aces at WSOP
+                 https://www.pokernews.com/news/2026/12/wsop-player-loses-bad-beat-with-aces-52943.htm?utm_medium=feed&utm_campaign=homefeed&utm_source=rss
+   2   poker     [rss] PokerNews: David Lappin Calls for ARRESTS & SHUTDOWNS of Unregulated Poker Sites | PokerNews Podcast #1019
+                 https://www.pokernews.com/podcast/pokernews-podcast/pokernews-podcast-1019-david-lappin-calls-arrests-shutdowns-52940.htm?utm_medium=feed&utm_campaign=homefeed&utm_source=rss
+   2   poker     [rss] PokerNews: Brian Winter Wins RGPS Dream Seat Invitational
+                 https://www.pokernews.com/news/2026/12/brian-winter-dream-seat-invitational-rgps-52934.htm?utm_medium=feed&utm_campaign=homefeed&utm_source=rss
+   2   romania   [rss] Romania Insider: Report: Bucharest ranks second among major EU office markets for growth in occupied space since pandemic low
+                 https://www.romania-insider.com/report-bucharest-ranks-second-among-major-eu-office
+   2   skip      [rss] Marginal Revolution: Thursday assorted links
+                 https://marginalrevolution.com/marginalrevolution/2026/12/thursday-assorted-links-580.html?utm_source=rss&utm_medium=rss&utm_campaign=thursday-assorted-links-580
+   2   skip      [rss] Marginal Revolution: Podcast with Shruti Rajagopalan
+                 https://marginalrevolution.com/marginalrevolution/2026/12/podcast-with-shruti-rajagopalan.html?utm_source=rss&utm_medium=rss&utm_campaign=podcast-with-shruti-rajagopalan
+   2   skip      [hn] Hacker News: Rex is now available to everyone
+                 https://www.superlogical.com/updates/rex-available-to-everyone
+   2   skip      [hn] Hacker News: Post-quantum key exchange in Tailscale v1.106
+                 https://tailscale.com/blog/pqc-key-exchange
+   2   skip      [hn] Hacker News: Bayer's 'Feed a Bee' campaign was used to fight bee protections
+                 https://www.grilled.media/feed-a-bee/
+   1   skip      [video] Joe Rogan: Joe Rogan Experience #2591 - Derek, More Plates More Dates
+                 https://www.youtube.com/watch?v=ffeQ-82vDyk
+   1   news      [rss] BBC World: Australian grocery giant Woolworths misled customers with fake discounts, court rules
+                 https://www.bbc.co.uk/news/articles/ckgj3wdp62glo?at_medium=RSS&at_campaign=rss
+   1   news      [rss] BBC World: 'Seven of my relatives secretly left on a boat from Senegal for Europe, they all died'
+                 https://www.bbc.co.uk/news/articles/c63egdj4p3wqo?at_medium=RSS&at_campaign=rss
+   1   news      [rss] BBC US & Canada: Carney abandons 2030 climate target as his major projects bill advances
+                 https://www.bbc.co.uk/news/articles/cmdx1jkl51wlo?at_medium=RSS&at_campaign=rss
+   1   skip      [rss] BBC US & Canada: Watch: World's largest wildlife crossing opens in California
+                 https://www.bbc.co.uk/news/videos/ckj05ny9en1go?at_medium=RSS&at_campaign=rss
+   1   news      [rss] BBC Business: Number of billionaires hits record high, banking giant says
+                 https://www.bbc.co.uk/news/articles/cm742wxl49p1o?at_medium=RSS&at_campaign=rss
+   1   news      [rss] BBC Business: Electricity grid operator boss resigns as government backs fresh leadership
+                 https://www.bbc.co.uk/news/articles/cr20vzlgq2z5o?at_medium=RSS&at_campaign=rss
+   1   skip      [rss] BBC Business: Why people see totally different social media comments
+                 https://www.bbc.co.uk/news/articles/cwn70dlxn31vo?at_medium=RSS&at_campaign=rss
+   1   skip      [rss] NPR News: Under scrutiny, Smithsonian announces new director of African American museum
+                 https://www.npr.org/2026/12/03/nx-s1-6063558/smithsonian-african-american-museum
+   1   skip      [rss] NPR News: Greetings from Bahrain, whose ancient fort stands as empires come and go
+                 https://www.npr.org/2026/12/03/nx-s1-6060476/bahrain-fort-qalat-al-bahrain
+   1   skip      [rss] NPR News: Adrienne Kennedy, a trailblazing playwright, has died at 95
+                 https://www.npr.org/2026/12/03/1186267326/adrienne-kennedy-obit
+   1   skip      [rss] PokerNews: Ready to Win Cash & Knock Out Celebrities at Tonight's Las Vegas Charity Poker Tournament?
+                 https://www.pokernews.com/news/2026/12/celebrity-bounty-poker-tournament-cheyanne-ivey-52938.htm?utm_medium=feed&utm_campaign=homefeed&utm_source=rss
+   1   skip      [rss] PokerNews: King's Resort Gets Into the Christmas Spirit With €1.8M in December GTD's
+                 https://www.pokernews.com/news/2026/12/kings-resort-december-2026-poker-schedule-52936.htm?utm_medium=feed&utm_campaign=homefeed&utm_source=rss
+   1   skip      [rss] PokerNews: PokerStars Brings Festive Cheer With More Than $1 Million in Rewards
+                 https://www.pokernews.com/news/2026/12/pokerstars-brings-festive-cheer-with-more-than-1-million-in-52935.htm?utm_medium=feed&utm_campaign=homefeed&utm_source=rss
+   1   skip      [rss] PokerNews: PokerStars Brings Festive Cheer to UK Players With More Than $1 Million in Rewards
+                 https://www.pokernews.com/news/2026/12/pokerstars-uk-brings-festive-season-with-more-than-1-million-52932.htm?utm_medium=feed&utm_campaign=homefeed&utm_source=rss
+   1   romania   [rss] Romania Insider: Romanian volunteering app Merittio reaches 23,000 hours of activity, unveils plans for future
+                 https://www.romania-insider.com/romanian-volunteering-app-merittio-reaches-23000-hours-activity
+   1   romania   [rss] Romania Insider: Iași turns former parking area and run-down playground into its first Urban Oasis
+                 https://www.romania-insider.com/iasi-turns-former-parking-area-run-down-playground-into
+   1   romania   [rss] Romania Insider: Cluj Business Campus earns top BREEAM rating after nearly EUR 1 mln in upgrades
+                 https://www.romania-insider.com/cluj-business-campus-earns-top-breeam-rating-nearly
+   1   skip      [hn] Hacker News: Laravel for COBOL
+                 https://github.com/pihedy/laravel-cobol
+   1   skip      [hn] Hacker News: NixOS 26.11
+                 https://nixos.org/blog/announcements/2026/nixos-2611/
+   0   skip      [video] Mind The Game: A spot on the floor forever associated with a legend. 🙌  Presented by our friends @geico.
+                 https://www.youtube.com/watch?v=NbiM-0Xwc5A
+   0   skip      [rss] BBC US & Canada: Taylor Swift addresses why she has not released photos of her wedding dress
+                 https://www.bbc.co.uk/news/articles/c69vwx1rdx18o?at_medium=RSS&at_campaign=rss
+   0   skip      [rss] BBC Business: Three pairs of scissors? How to win at Secret Santa gifting
+                 https://www.bbc.co.uk/news/articles/c8e39xwq0q35o?at_medium=RSS&at_campaign=rss
+   0   skip      [rss] PokerNews: Play in a $2K Freeroll Every Sunday in December at 888
+                 https://www.pokernews.com/news/promotions/2026/12/play-in-a-2k-freeroll-every-sunday-in-december-at-888-52933.htm?utm_medium=feed&utm_campaign=homefeed&utm_source=rss
