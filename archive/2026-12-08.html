@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15140f" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Brief">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<title>Morning Brief · Tuesday, December 8</title>
+<style>
+:root {
+  --bg:#f5f2ea; --card:#fffdf8; --ink:#1d1b17; --soft:#47433b; --mute:#837d71; --rule:#e6e0d3;
+  --acc:#2d5b4f; --acc-soft:#e6eee8; --warm:#b4691a; --up:#2e7d4f; --down:#b8402f;
+  --serif: "Iowan Old Style", "Charter", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, Roboto, sans-serif;
+  --shadow: 0 1px 2px rgba(40,30,10,.05), 0 8px 24px -14px rgba(40,30,10,.22);
+  --r: 18px; --pad: 20px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#13120e; --card:#1c1a15; --ink:#efeadd; --soft:#cdc6b6; --mute:#8f887a; --rule:#2f2c26;
+    --acc:#8fc2ad; --acc-soft:#1f2a25; --warm:#e0a15a; --up:#6cc28e; --down:#e57f6c;
+    --shadow: 0 1px 2px rgba(0,0,0,.35), 0 10px 28px -16px rgba(0,0,0,.7);
+  }
+  .sec, .nav a { --a: var(--ad) !important; }
+}
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--bg); color:var(--ink); font:18px/1.62 var(--serif);
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; overflow-x:hidden; }
+.wrap { max-width:680px; margin:0 auto;
+  padding:max(30px, calc(env(safe-area-inset-top) + 14px)) max(var(--pad), env(safe-area-inset-right))
+          calc(96px + env(safe-area-inset-bottom)) max(var(--pad), env(safe-area-inset-left)); }
+a { color:inherit; text-decoration-color:var(--rule); text-underline-offset:3px; text-decoration-thickness:1px; }
+.kicker { font:650 11px/1.2 var(--sans); letter-spacing:.13em; text-transform:uppercase; color:var(--mute); margin:0 0 10px; }
+.progress { position:fixed; inset:0 0 auto 0; height:3px; z-index:20; background:var(--warm); transform-origin:0 50%; transform:scaleX(0); }
+
+header .brand { display:flex; align-items:center; gap:8px; font:650 12px/1 var(--sans); letter-spacing:.16em; text-transform:uppercase; color:var(--acc); margin:0; }
+header .brand::before { content:""; width:18px; height:18px; border-radius:50%;
+  background:radial-gradient(circle at 50% 120%, var(--warm) 0 45%, transparent 46%), var(--acc-soft); box-shadow:inset 0 0 0 1px var(--rule); }
+header h1 { font-size:42px; line-height:1.06; margin:14px 0 10px; font-weight:650; letter-spacing:-.025em; }
+.greet { margin:0; color:var(--soft); font-size:18px; line-height:1.5; font-style:italic; }
+.bar { display:flex; flex-wrap:wrap; gap:6px; margin-top:14px; }
+.bar span { font:600 12px/1 var(--sans); color:var(--soft); background:var(--card); border:1px solid var(--rule); border-radius:99px; padding:7px 11px; }
+
+.cards { display:grid; gap:10px; margin:22px 0 0; }
+.cards.n2 { grid-template-columns:1fr 1fr; }
+.card { background:var(--card); border:1px solid var(--rule); border-radius:var(--r); padding:15px 16px 13px; box-shadow:var(--shadow); position:relative; overflow:hidden; }
+.card .big { font:650 28px/1.1 var(--sans); letter-spacing:-.02em; font-variant-numeric:tabular-nums; display:flex; align-items:center; gap:8px; }
+.card .wi { font-size:24px; }
+.card .cap { margin:6px 0 0; font:12.5px/1.4 var(--sans); color:var(--mute); }
+.up { color:var(--up); } .down { color:var(--down); }
+.spark { display:block; width:100%; height:30px; margin-top:8px; }
+.spark .ln { fill:none; stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round; vector-effect:non-scaling-stroke; }
+.spark.up .ln { stroke:var(--up); } .spark.down .ln { stroke:var(--down); }
+.spark .fill { opacity:.12; } .spark.up .fill { fill:var(--up); } .spark.down .fill { fill:var(--down); }
+.spark.up .dot { fill:var(--up); } .spark.down .dot { fill:var(--down); }
+
+.top { background:var(--card); border:1px solid var(--rule); border-radius:var(--r); padding:20px 20px 6px; margin:12px 0 0; box-shadow:var(--shadow); }
+.top ol { margin:0; padding:0; list-style:none; counter-reset:t; }
+.top li { counter-increment:t; position:relative; padding:0 0 14px 34px; font-size:17.5px; line-height:1.48; }
+.top li::before { content:counter(t); position:absolute; left:0; top:-1px; font:650 23px/1 var(--serif); color:var(--warm); }
+.top a { text-decoration:none; }
+
+.nav { position:sticky; top:0; z-index:10; display:flex; gap:7px; overflow-x:auto; scroll-snap-type:x proximity; scroll-padding-inline:var(--pad);
+  padding:calc(env(safe-area-inset-top) + 10px) var(--pad) 10px; margin:18px calc(-1 * var(--pad)) 0;
+  background:color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter:saturate(1.5) blur(14px); -webkit-backdrop-filter:saturate(1.5) blur(14px);
+  scrollbar-width:none; mask-image:linear-gradient(90deg, #000 88%, transparent); -webkit-mask-image:linear-gradient(90deg, #000 88%, transparent); }
+.nav::-webkit-scrollbar { display:none; }
+.nav a { flex:none; scroll-snap-align:start; display:flex; align-items:center; gap:6px; font:600 13.5px/1 var(--sans); padding:10px 13px; border-radius:99px; border:1px solid var(--rule);
+  text-decoration:none; color:var(--soft); background:var(--card); }
+.nav a span { color:var(--a); }
+.nav a em { font-style:normal; font-weight:500; color:var(--mute); font-size:12px; }
+.nav a.on { border-color:var(--a); color:var(--a); background:color-mix(in srgb, var(--a) 9%, var(--card)); }
+
+.sec { margin-top:30px; scroll-margin-top:70px; }
+.sec h2 { display:flex; align-items:center; gap:9px; font:700 13px/1 var(--sans); letter-spacing:.13em;
+  text-transform:uppercase; color:var(--a); margin:0 0 12px 4px; }
+.ic { font-size:15px; }
+.item { background:var(--card); border:1px solid var(--rule); border-radius:var(--r); padding:16px 18px 10px; margin-bottom:12px;
+  box-shadow:var(--shadow); scroll-margin-top:70px; border-top:3px solid var(--a); }
+.item .src { font:650 12px/1.3 var(--sans); color:var(--a); margin:0 0 8px; letter-spacing:.01em; }
+.item .src a { color:var(--mute); font-weight:500; }
+.item h3 { font-size:21.5px; line-height:1.27; margin:0 0 9px; font-weight:650; letter-spacing:-.012em; }
+.item h3 a { text-decoration:none; }
+.item .sum { margin:0 0 10px; color:var(--soft); }
+.thumb { float:right; position:relative; width:112px; margin:2px 0 8px 14px; border-radius:10px; overflow:hidden; aspect-ratio:16/9; background:var(--rule); }
+.thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+.thumb .play { position:absolute; inset:0; display:grid; place-items:center; color:#fff; font-size:15px; text-shadow:0 1px 6px rgba(0,0,0,.6); }
+.item:target { box-shadow:0 0 0 2px var(--a), var(--shadow); }
+.take { clear:both; margin:4px 0 12px; padding:12px 14px 12px 30px; background:color-mix(in srgb, var(--a) 7%, var(--card)); border-radius:12px; color:var(--soft); font-size:16px; line-height:1.52; }
+.take li { margin:4px 0; } .take li::marker { color:var(--a); }
+.orig { clear:both; margin:0 0 6px; font:italic 13px/1.45 var(--sans); color:var(--mute); }
+.row { clear:both; display:flex; align-items:center; justify-content:space-between; gap:10px; border-top:1px solid var(--rule); margin:6px -4px 0; padding-top:6px; }
+.open { font:650 14px/1 var(--sans); color:var(--a); text-decoration:none; padding:10px 4px; }
+
+.vote { display:inline-flex; gap:4px; flex:none; }
+.vote button { width:40px; height:36px; border-radius:10px; border:1px solid transparent; background:transparent; font-size:17px; line-height:1;
+  cursor:pointer; filter:grayscale(1); opacity:.5; transition:transform .12s, opacity .12s, filter .12s, background .12s; }
+.vote button:active { transform:scale(.9); }
+.vote button.on { filter:none; opacity:1; background:var(--acc-soft); border-color:var(--rule); }
+
+.also { margin-top:30px; background:var(--card); border:1px solid var(--rule); border-radius:var(--r); padding:0 16px 0 18px; box-shadow:var(--shadow); }
+.also summary { cursor:pointer; padding:18px 0; font:700 13px/1 var(--sans); letter-spacing:.13em; text-transform:uppercase; color:var(--acc); list-style:none; }
+.also summary::-webkit-details-marker { display:none; }
+.also summary::after { content:"＋"; float:right; color:var(--mute); }
+.also[open] summary::after { content:"－"; }
+.also summary span { color:var(--mute); margin-left:6px; }
+.also ul { margin:0 0 10px; padding:0; list-style:none; }
+.also li { display:flex; align-items:center; gap:6px; border-top:1px solid var(--rule); }
+.also li > a { flex:1; padding:12px 0; font-size:16px; line-height:1.48; color:var(--soft); text-decoration:none; }
+.also li b { display:block; font:650 12px/1.3 var(--sans); color:var(--ink); margin-bottom:2px; }
+.also .vote button { width:34px; }
+
+.passage { margin-top:36px; padding:24px 22px 22px; border-radius:var(--r); background:linear-gradient(160deg, color-mix(in srgb, #6b4b8a 10%, var(--card)), var(--card) 60%);
+  border:1px solid var(--rule); box-shadow:var(--shadow); }
+.ptext { margin:0; font-size:19px; line-height:1.6; }
+.ptext::first-letter { float:left; font:650 52px/.86 var(--serif); margin:6px 8px 0 0; color:var(--warm); }
+.anchor { display:grid; grid-template-columns:1fr 1fr; gap:26px; margin-top:12px; padding:22px; border-radius:var(--r); background:var(--card); border:1px solid var(--rule); box-shadow:var(--shadow); }
+blockquote { margin:0; font-size:20px; line-height:1.45; font-style:italic; }
+blockquote::before { content:"“"; display:block; font:650 44px/0.6 var(--serif); color:var(--warm); margin:10px 0 4px; }
+.by { margin:10px 0 8px; font:650 13px var(--sans); color:var(--soft); }
+.mm { font-size:20px; font-weight:650; margin:0 0 6px; line-height:1.3; }
+.ctx { margin:0; font-size:15.5px; line-height:1.58; color:var(--soft); }
+.spot { margin-top:12px; padding:20px 22px; border-radius:var(--r); border:1px dashed var(--rule); }
+.snip { display:flex; gap:8px; align-items:center; margin-top:12px; }
+.snip code { flex:1; min-width:0; overflow-x:auto; white-space:pre; font:12.5px/1.5 ui-monospace, Consolas, monospace; background:var(--acc-soft); padding:9px 10px; border-radius:8px; }
+.snip .add { display:inline-block; font:650 14px var(--sans); text-decoration:none; border-radius:8px; padding:11px 16px; background:var(--acc); color:var(--bg); }
+.hint { font:12px var(--sans); color:var(--mute); margin:8px 0 0; }
+.quiet { font-style:italic; color:var(--mute); margin-top:30px; }
+
+.send { position:fixed; left:50%; bottom:calc(16px + env(safe-area-inset-bottom)); z-index:30; transform:translate(-50%, 140%);
+  display:flex; align-items:center; gap:10px; padding:13px 20px; border-radius:99px; border:0; background:var(--ink); color:var(--bg);
+  font:650 15px/1 var(--sans); box-shadow:0 10px 30px -8px rgba(0,0,0,.45); cursor:pointer; transition:transform .25s cubic-bezier(.2,.9,.3,1.2); white-space:nowrap; }
+.send.show { transform:translate(-50%, 0); }
+.send b { background:var(--warm); color:#fff; border-radius:99px; min-width:22px; padding:4px 7px; font-size:12px; text-align:center; }
+
+.foot { margin-top:40px; padding-top:16px; border-top:1px solid var(--rule); font:13px/1.5 var(--sans); color:var(--mute); }
+.arch { display:flex; gap:10px; margin-bottom:14px; }
+.arch a { color:var(--acc); text-decoration:none; font-weight:650; padding:10px 14px; border:1px solid var(--rule); border-radius:99px; background:var(--card); }
+.foot details summary { cursor:pointer; list-style:none; }
+.foot details summary::-webkit-details-marker { display:none; }
+.foot ul { margin:6px 0; padding-left:18px; }
+.foot li.fail b { color:var(--down); } .foot li.warn b { color:var(--warm); }
+.hl { margin:0; font-weight:650; } .hl.ok { color:var(--up); } .hl.warn { color:var(--warm); }
+.stats { margin:6px 0 0; }
+@media (max-width:560px) {
+  :root { --pad:14px; --r:16px; }
+  body { font-size:17px; line-height:1.58; }
+  header h1 { font-size:36px; }
+  .greet { font-size:17px; }
+  .item { padding:15px 15px 8px; }
+  .item h3 { font-size:19.5px; }
+  .thumb { width:96px; margin-left:12px; }
+  .take { font-size:15.5px; }
+  .anchor { grid-template-columns:1fr; gap:22px; }
+  .card .big { font-size:24px; }
+  .ptext { font-size:18px; }
+}
+@media (max-width:360px) { .cards.n2 { grid-template-columns:1fr; } }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .send { transition:none; } }
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<div class="wrap">
+<header>
+  <p class="brand">Morning Brief</p>
+  <h1>Tuesday, December 8</h1>
+  <p class="greet">Today&#x27;s brief is mostly about a practical big blind defense method, the NSA&#x27;s reported pause on AI cryptography research, and a few evidence-based health and attention items.</p>
+  <div class="bar"><span>6 min read</span><span>8 stories</span><span>6 quick hits</span></div>
+</header>
+<section class="cards n1">
+  <div class="card btc">
+    <p class="kicker">Bitcoin</p>
+    <div class="big" id="btc-p">$47,194</div>
+    <p class="cap"><span id="btc-c"><span class="up">▲ 0.5%</span></span> 24h · <span class="down">▼ 20.5%</span> 7d</p>
+    <svg class="spark down" viewBox="0 0 132 36" width="132" height="36" preserveAspectRatio="none" aria-hidden="true"><polygon points="2,36 2.0,5.5 5.0,3.9 8.1,3.0 11.1,3.5 14.2,3.7 17.2,3.9 20.3,5.1 23.3,4.7 26.4,5.1 29.4,4.8 32.5,5.3 35.5,5.9 38.6,5.3 41.6,9.6 44.7,15.9 47.7,16.6 50.8,16.1 53.8,14.6 56.9,16.5 59.9,18.2 63.0,19.8 66.0,17.5 69.0,20.3 72.1,23.7 75.1,31.3 78.2,29.8 81.2,29.6 84.3,33.0 87.3,29.6 90.4,30.8 93.4,31.0 96.5,30.3 99.5,29.3 102.6,26.9 105.6,26.3 108.7,26.2 111.7,26.0 114.8,24.1 117.8,23.6 120.9,26.0 123.9,24.9 127.0,24.3 130.0,25.5 130,36" class="fill"/><polyline points="2.0,5.5 5.0,3.9 8.1,3.0 11.1,3.5 14.2,3.7 17.2,3.9 20.3,5.1 23.3,4.7 26.4,5.1 29.4,4.8 32.5,5.3 35.5,5.9 38.6,5.3 41.6,9.6 44.7,15.9 47.7,16.6 50.8,16.1 53.8,14.6 56.9,16.5 59.9,18.2 63.0,19.8 66.0,17.5 69.0,20.3 72.1,23.7 75.1,31.3 78.2,29.8 81.2,29.6 84.3,33.0 87.3,29.6 90.4,30.8 93.4,31.0 96.5,30.3 99.5,29.3 102.6,26.9 105.6,26.3 108.7,26.2 111.7,26.0 114.8,24.1 117.8,23.6 120.9,26.0 123.9,24.9 127.0,24.3 130.0,25.5" class="ln"/><circle cx="130.0" cy="25.5" r="2.6" class="dot"/></svg>
+  </div></section>
+<section class="top"><p class="kicker">If you read nothing else</p><ol><li><a href="#v1">It replaces memorized solver mixtures with a simple rule: each hand has a maximum open size you will defend against.</a></li><li><a href="#v17">Governments are now reportedly deciding which AI research and models go forward, starting with cryptography.</a></li><li><a href="#v14">It explains the brain circuits behind distraction and why most mind-wandering is social.</a></li></ol></section>
+<nav class="nav" aria-label="Sections"><a href="#s-poker" style="--a:#2d5b4f;--ad:#8fc2ad"><span>♠</span>Poker<em>1</em></a><a href="#s-health" style="--a:#a33c3c;--ad:#ec8f84"><span>✚</span>Health &amp; Sleep<em>4</em></a><a href="#s-mind" style="--a:#6b4b8a;--ad:#c6a4e6"><span>◎</span>Mind &amp; Philosophy<em>1</em></a><a href="#s-bitcoin" style="--a:#b4691a;--ad:#e7a865"><span>₿</span>Bitcoin &amp; Macro<em>1</em></a><a href="#s-ai" style="--a:#4a4f9c;--ad:#a9adf0"><span>◆</span>AI Capability<em>1</em></a></nav>
+<section class="sec" id="s-poker" style="--a:#2d5b4f;--ad:#8fc2ad"><h2><span class="ic">♠</span>Poker</h2>
+<article class="item" id="v1">
+  <p class="src">▶ GTO Wizard</p>
+  <a class="thumb" href="https://www.youtube.com/watch?v=3Hf1uaJp6-w" aria-hidden="true" tabindex="-1"><img src="https://i.ytimg.com/vi/3Hf1uaJp6-w/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="play">▶</span></a><h3><a href="https://www.youtube.com/watch?v=3Hf1uaJp6-w">Build big blind defense around the largest open size you&#x27;ll call</a></h3>
+  <p class="sum">GTO Wizard&#x27;s coach says two things drive big blind defense: how wide the opener is and how big the raise is. Price matters a lot. A 2x open gives 22% pot odds and a 3x open gives 30.8%. As a result, the big blind folds more against a button 3x than against an UTG 2x, even though the button opens wider (37%). His simplification is a chart giving each hand a maximum open size it defends against, for example Q9o up to 2.25x and J6s up to 2.5x. Hands are sorted into always defend, never defend and a size-dependent middle. Learn calls first and add 3-bets afterward.</p><ul class="take"><li>Rule of thumb: a hand that defends more than half the time in the solver counts as a defend. Smooth the edges so the chart is easy to remember.</li><li>Practice the GTO Wizard drill for a few hundred hands with the chart beside you.</li><li>The solver 3-bets huge at NL25-NL100 (about 13-14bb vs UTG). The reasons given are the free rake saving when no flop means no drop, and giving the opener an awkward 4-bet size. That also makes the 3-bet range polarized, with bluffs like K2s. With no rake, the bluffs shift to playable hands like KQs and JTs.</li></ul><p class="orig">“A Big Blind Strategy You Can Actually Remember”</p>
+  <div class="row"><a class="open" href="https://www.youtube.com/watch?v=3Hf1uaJp6-w">Watch →</a><span class="vote" data-src="GTO Wizard" data-title="A Big Blind Strategy You Can Actually Remember"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article></section><section class="sec" id="s-health" style="--a:#a33c3c;--ad:#ec8f84"><h2><span class="ic">✚</span>Health &amp; Sleep</h2>
+<article class="item" id="v10">
+  <p class="src">▶ Renaissance Periodization</p>
+  <a class="thumb" href="https://www.youtube.com/watch?v=zMwLlP5NAtI" aria-hidden="true" tabindex="-1"><img src="https://i.ytimg.com/vi/zMwLlP5NAtI/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="play">▶</span></a><h3><a href="https://www.youtube.com/watch?v=zMwLlP5NAtI">Eight quick visual cues that an exercise is a poor use of gym time</a></h3>
+  <p class="sum">Renaissance Periodization says you can spot weak exercises in about ten seconds. Warning signs: the target muscle isn&#x27;t in the line of pull, the movement doesn&#x27;t oppose gravity (standing dumbbell flies), or a small muscle such as grip fails first. Others: it is unstable, can&#x27;t be loaded to near failure within about 30 reps, lacks tension at the stretch (spider curls), causes needless fatigue (one-arm presses with the other arm held out) or leaves the muscle in an insufficient position. In a study the speaker helped run, squat max on a Bosu ball was about 60% of the stable-ground max. Sets of 10 would then use only about 40% of a normal 1RM.</p><ul class="take"><li>Replacements: lateral raises for the side delts, lying flies, lying dumbbell curls and straps or barbell lunges.</li><li>Limits: the cues aren&#x27;t definitive, and individuals respond differently to exercises.</li></ul><p class="orig">“How to Tell If an Exercise Is a Waste of Time”</p>
+  <div class="row"><a class="open" href="https://www.youtube.com/watch?v=zMwLlP5NAtI">Watch →</a><span class="vote" data-src="Renaissance Periodization" data-title="How to Tell If an Exercise Is a Waste of Time"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article>
+<article class="item" id="v19">
+  <p class="src">▶ Physionic</p>
+  <a class="thumb" href="https://www.youtube.com/watch?v=Yunj3gzkxEU" aria-hidden="true" tabindex="-1"><img src="https://i.ytimg.com/vi/Yunj3gzkxEU/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="play">▶</span></a><h3><a href="https://www.youtube.com/watch?v=Yunj3gzkxEU">Fifteen large studies find no heart-disease link for eggs, with a diabetes caveat</a></h3>
+  <p class="sum">Physionic reviews 15 large cohort studies across seven countries. All but one show no increased cardiovascular risk from egg consumption, and some show lower risk. The studies are observational, and some had egg-industry ties while many did not. The dissenting study didn&#x27;t fully adjust for diabetes, and other studies find higher risk in people with type 2 diabetes. In the dissenting study, adjusting for dietary cholesterol made the egg risk disappear. The speaker&#x27;s reading is that people with severe insulin resistance or dietary-cholesterol sensitivity may respond differently.</p><ul class="take"><li>Most studies show no risk at under seven eggs a week. Studies in people without significant insulin resistance extend that to about 7-14.</li><li>With diabetes or cholesterol sensitivity the data is mixed. He suggests the low end, about one a week, if cautious.</li><li>Intakes of 3-10 eggs a day haven&#x27;t been studied well enough to say.</li></ul><p class="orig">“Eggs: Unexpected Health Effects (across 15 Huge Studies)”</p>
+  <div class="row"><a class="open" href="https://www.youtube.com/watch?v=Yunj3gzkxEU">Watch →</a><span class="vote" data-src="Physionic" data-title="Eggs: Unexpected Health Effects (across 15 Huge Studies)"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article>
+<article class="item" id="v12">
+  <p class="src">▶ Peter Attia</p>
+  <a class="thumb" href="https://www.youtube.com/watch?v=RqHAbEFbTog" aria-hidden="true" tabindex="-1"><img src="https://i.ytimg.com/vi/RqHAbEFbTog/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="play">▶</span></a><h3><a href="https://www.youtube.com/watch?v=RqHAbEFbTog">Rheumatologist: a quarter of rheumatoid arthritis patients are seronegative and often missed</a></h3>
+  <p class="sum">On Peter Attia&#x27;s podcast, David Felson says osteoarthritis affects about 1 in 7 US adults and about 1 in 3 of those 65 and over. Rheumatoid arthritis affects under 1% and is about three times more common in women. RA tends to hit the knuckles nearest the hand and the wrists, with morning stiffness. OA tends to hit the joints nearest the fingernails. About 25% of RA patients lack both blood markers (rheumatoid factor and anti-CCP), so diagnosis is clinical and often delayed. The episode summary adds that cartilage loss alone doesn&#x27;t explain OA pain and that GLP-1s may reduce OA pain beyond weight loss. Metformin is also discussed as a possible treatment.</p><ul class="take"><li>Prolonged morning stiffness and swollen knuckles or wrists point to more than OA.</li><li>Seronegative patients respond to biologics about as well as seropositive ones.</li></ul><p class="orig">“418 ‒ Understanding arthritis: causes, diagnosis, current treatments, and emerging therapies”</p>
+  <div class="row"><a class="open" href="https://www.youtube.com/watch?v=RqHAbEFbTog">Watch →</a><span class="vote" data-src="Peter Attia" data-title="418 ‒ Understanding arthritis: causes, diagnosis, current treatments, and emerging therapies"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article>
+<article class="item" id="v7">
+  <p class="src">▶ Nick Norwitz</p>
+  <a class="thumb" href="https://www.youtube.com/watch?v=gqIz0RrUBvs" aria-hidden="true" tabindex="-1"><img src="https://i.ytimg.com/vi/gqIz0RrUBvs/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="play">▶</span></a><h3><a href="https://www.youtube.com/watch?v=gqIz0RrUBvs">Nick Norwitz&#x27;s APOE4 brain-protection plan: visceral fat, sleep, muscle, DHA, lithium, GLP-1</a></h3>
+  <p class="sum">Norwitz, who carries two APOE4 copies, cites a 2026 study linking more lifetime visceral fat to faster brain shrinkage. He also says deep sleep clears waste and that muscle-derived irisin raises BDNF. His personal protocol is at least 1,500 mg of DHA daily, which puts his omega-3 index near 16%. He also takes 5 mg of lithium orotate and microdoses tirzepatide at 0.5-1 mg a week. The lithium evidence is mostly animal data plus human regional data. He admits he is a scientific advisor to a peptide clinic he mentions. Treat it as one person&#x27;s high-risk strategy, not proven advice.</p><ul class="take"><li>Target an omega-3 index above 8%. He says most Americans sit around 5%.</li><li>Waist-to-hip ratio under 0.9 for men is his proxy for visceral fat.</li></ul><p class="orig">“THIS is How I&#x27;m Preventing Alzheimer&#x27;s”</p>
+  <div class="row"><a class="open" href="https://www.youtube.com/watch?v=gqIz0RrUBvs">Watch →</a><span class="vote" data-src="Nick Norwitz" data-title="THIS is How I&#x27;m Preventing Alzheimer&#x27;s"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article></section><section class="sec" id="s-mind" style="--a:#6b4b8a;--ad:#c6a4e6"><h2><span class="ic">◎</span>Mind &amp; Philosophy</h2>
+<article class="item" id="v14">
+  <p class="src">▶ Andrew Huberman</p>
+  <a class="thumb" href="https://www.youtube.com/watch?v=2MVPbYbZ7ao" aria-hidden="true" tabindex="-1"><img src="https://i.ytimg.com/vi/2MVPbYbZ7ao/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="play">▶</span></a><h3><a href="https://www.youtube.com/watch?v=2MVPbYbZ7ao">Neuroscientist: two competing brain networks decide what captures your attention</a></h3>
+  <p class="sum">Stanford&#x27;s Vinod Menon describes a salience network, anchored in the anterior insula and anterior cingulate. It flags personally relevant stimuli and acts and moves on quickly. The default mode network handles internal thought, autobiographical memory and planning, and works over longer time scales. Distractions that pop up from inside, such as remembering an errand, come from the default mode network competing with the salience network for attention. He says about 70% or more of mind-wandering is socially focused, about how others see us. The same stimulus, such as a drug cue, can be salient to one person and neutral to another.</p><p class="orig">“Master Focus, Learning and Creativity | Dr. Vinod Menon”</p>
+  <div class="row"><a class="open" href="https://www.youtube.com/watch?v=2MVPbYbZ7ao">Watch →</a><span class="vote" data-src="Andrew Huberman" data-title="Master Focus, Learning and Creativity | Dr. Vinod Menon"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article></section><section class="sec" id="s-bitcoin" style="--a:#b4691a;--ad:#e7a865"><h2><span class="ic">₿</span>Bitcoin &amp; Macro</h2>
+<article class="item" id="r20">
+  <p class="src">Bitcoin Magazine</p>
+  <h3><a href="https://bitcoinmagazine.com/videos/danielle-dimartino-booth-freezing-credit-could-force-a-2019-style-fed-pivot">Former Fed insider says freezing credit could force a 2019-style Fed pivot</a></h3>
+  <p class="sum">Danielle DiMartino Booth says the key signal for the Fed is that credit markets look like they are freezing. Her example is the biggest US bank being stuck with a $5.3 billion hung loan, which she says tightens lending standards everywhere. Her rule is that credit leads stocks. She also cites an unexpected US loss of 6,000 jobs, cooling inflation and state pauses on data-center permits. Her advice is to stay defensive and hold dry powder.</p><ul class="take"><li>Her framing compares the setup to 2000 and says a reversal like the Fed&#x27;s 2019 one is possible.</li></ul>
+  <div class="row"><a class="open" href="https://bitcoinmagazine.com/videos/danielle-dimartino-booth-freezing-credit-could-force-a-2019-style-fed-pivot">Read →</a><span class="vote" data-src="Bitcoin Magazine" data-title="Danielle DiMartino Booth: Freezing Credit Could Force a 2019-Style Fed Pivot"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article></section><section class="sec" id="s-ai" style="--a:#4a4f9c;--ad:#a9adf0"><h2><span class="ic">◆</span>AI Capability</h2>
+<article class="item" id="v17">
+  <p class="src">▶ AI Explained</p>
+  <a class="thumb" href="https://www.youtube.com/watch?v=S402tNrNeg4" aria-hidden="true" tabindex="-1"><img src="https://i.ytimg.com/vi/S402tNrNeg4/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="play">▶</span></a><h3><a href="https://www.youtube.com/watch?v=S402tNrNeg4">NSA reportedly had Google, Anthropic and OpenAI pause cryptographic AI research</a></h3>
+  <p class="sum">Per the Reuters and Axios reports cited, the NSA directed the three labs to pause sensitive cryptographic research. Anthropic has been paused since October, and work at the frontier is now split on a need-to-know basis. The claim is not that encryption has been cracked. It is that the labs believe they could plausibly break it with enough compute, because models are getting very strong at maths. Axios also reports that some models were rejected or pulled back. Alongside this, OpenAI proposed capping model capability using pre-training perplexity. Anthropic replied that post-training adds capability without changing perplexity, that perplexity can be gamed, and that a pre-training cap could push labs toward riskier RL. Dario Amodei proposed a 60-90 day wait before a model can be used to train its successor. Anthropic is already committed internally to 14 days.</p><ul class="take"><li>The video says Anthropic&#x27;s best internal model is about seven points ahead of its best public one on its capability index. It says that is only slightly less than the Opus 4 to Opus 4.5 jump.</li></ul><p class="orig">“The NSA Steps In, as US Govt Grasps Seriousness of AI”</p>
+  <div class="row"><a class="open" href="https://www.youtube.com/watch?v=S402tNrNeg4">Watch →</a><span class="vote" data-src="AI Explained" data-title="The NSA Steps In, as US Govt Grasps Seriousness of AI"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article></section>
+<details class="also"><summary>Quick hits <span>6</span></summary><ul><li><a href="https://www.bbc.co.uk/news/articles/cmp3e89w1k08o?at_medium=RSS&amp;at_campaign=rss"><b>BBC World</b>Gadi Eisenkot is negotiating with Netanyahu&#x27;s former coalition partners ahead of a vote that could unseat Netanyahu as Israeli PM.</a><span class="vote" data-src="BBC World" data-title="Eisenkot in talks to broaden coalition ahead of vote that would unseat Netanyahu as Israel PM"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></li><li><a href="https://www.bbc.co.uk/news/articles/c60mdjxzvrero?at_medium=RSS&amp;at_campaign=rss"><b>BBC Business</b>OpenAI&#x27;s chief says the US government wants closer ties with AI firms after OpenAI and Anthropic said their models found flaws in security systems.</a><span class="vote" data-src="BBC Business" data-title="OpenAI boss says US government wants closer ties with AI firms over security risks"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></li><li><a href="https://stratechery.com/2026/encryption-and-ai-elliptic-curve-cryptography-nsa-nationalization/"><b>Stratechery</b>Stratechery explains elliptic-curve cryptography and what is known about the AI breakthroughs behind the NSA&#x27;s changed role.</a><span class="vote" data-src="Stratechery" data-title="Encryption and AI, Elliptic-Curve Cryptography, NSA Nationalization"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></li><li><a href="https://bitcoinmagazine.com/videos/peter-tchir-strategys-strc-showing-stress-after-quantum-selloff"><b>Bitcoin Magazine</b>Peter Tchir says Strategy&#x27;s STRC preferred is showing stress after Bitcoin&#x27;s biggest liquidation on record, because digital asset treasury companies are leveraged to the trade.</a><span class="vote" data-src="Bitcoin Magazine" data-title="Peter Tchir: Strategy’s STRC Showing Stress After Quantum Selloff"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></li><li><a href="https://www.pokernews.com/news/2026/12/gto-wizard-unveils-completely-free-spot-of-the-week-feature-52944.htm?utm_medium=feed&amp;utm_campaign=homefeed&amp;utm_source=rss"><b>PokerNews</b>GTO Wizard has made its Spot of the Week feature free for all players.</a><span class="vote" data-src="PokerNews" data-title="GTO Wizard Unveils Completely Free Spot of the Week Feature"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></li><li><a href="https://www.youtube.com/watch?v=waDBQdTKfCM"><b>Anthony Chaffee MD</b>Anthony Chaffee claims metformin depletes B12, thiamine and vitamin D, citing about 19% of users with an actual B12 deficiency.</a><span class="vote" data-src="Anthony Chaffee MD" data-title="Metformin DESTROYS Your B12 Levels!"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></li></ul></details>
+
+<section class="passage">
+  <p class="kicker">Daily Stoic reading · Training to meet adversity</p>
+  <p class="ptext">XXXIII. The art of true living in this world is more like a wrestler&#x27;s, than a dancer&#x27;s practice. For in this they both agree, to teach a man whatsoever falls upon him, that he may be ready for it, and that nothing may cast him down.</p>
+  <p class="by">— Marcus Aurelius, Meditations (tr. George Long)</p>
+  <p class="ctx">Living well is compared to wrestling rather than dancing: a wrestler drills so that whatever hits him finds him prepared and not knocked off balance. For a poker player this means building routines and bankroll rules in advance so that a bad beat or a cold run shakes the plan less, rather than trying to improvise composure at the table.</p>
+</section>
+<section class="anchor">
+  <div>
+    <p class="kicker">Quote</p>
+    <blockquote>If you can&#x27;t explain it simply, you don&#x27;t understand it well enough.</blockquote>
+    <p class="by">— Albert Einstein (attribution disputed)</p>
+    <p class="ctx">Widely attributed to Einstein, though never sourced. The principle holds regardless: explanation is the test of comprehension.</p>
+  </div>
+  <div>
+    <p class="kicker">Mental model · Biology</p>
+    <p class="mm">Niches / Ecosystems</p>
+    <p class="ctx">Organisms specialize to exploit specific conditions. Same in business: dominant companies usually own a niche, not a &#x27;market.&#x27; Munger on See&#x27;s Candies: it didn&#x27;t try to beat Hershey&#x27;s; it owned the boxed-chocolate-as-gift niche. Ask: what&#x27;s my niche, and what erodes it?</p>
+  </div>
+</section>
+
+<section class="spot">
+  <p class="kicker">Channel spotlight · 1 day left</p>
+  <p class="mm"><a href="https://www.youtube.com/channel/UCwnKziETDbHJtx78nIkfYug">Caspian Report</a></p>
+  <p class="ctx">Your list covers world events only indirectly, through long interviews with Harris, Rogan and Fridman. Caspian Report fills that gap with a single narrator explaining the geopolitics, energy, trade and supply-chain forces behind wars, sanctions and shifting alliances. Episodes run about 10-20 minutes, are heavy on maps and structural cause and effect, and have little of the commentary circus, so they work as background for macro and monetary-policy thinking and for the &#x27;must-know&#x27; stories of the day.</p>
+  <div class="snip"><a class="add" href="https://github.com/msusyr24/morning-brief/issues/new?title=Add+channel%3A+Caspian+Report&amp;body=Tap+Submit+and+this+channel+is+added+to+your+brief.%0A%0Aid%3A+UCwnKziETDbHJtx78nIkfYug" target="_blank" rel="noopener">+ Add to my channels</a></div>
+  <p class="hint">Opens a pre-filled GitHub issue. Tap Submit and it's added automatically.</p>
+</section>
+
+<footer class="foot">
+  <nav class="arch"><a href="2026-12-07.html">← Yesterday</a><a href="./">All briefs</a></nav>
+  <details><summary class="hl warn">● 2 source issues · 58 OK</summary><ul><li class="fail"><b>CardPlayer News</b> — direct HTTP 502, proxy HTTP 502</li><li class="fail"><b>r/poker (top today)</b> — proxy HTTP 404, direct HTTP 404</li></ul></details>
+  <p class="stats">90 new items scanned · 10 read in full · 58k in / 6k out tokens · 2m27s</p>
+</footer>
+</div>
+<button type="button" class="send" id="send">Send feedback <b id="send-n">0</b></button>
+<script>
+(function () {
+  var REPO = "msusyr24/morning-brief", DAY = "2026-12-08", KEY = 'brief-votes';
+
+  // live BTC price
+  var p = document.getElementById('btc-p');
+  if (p) fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true')
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var v = d.bitcoin.usd, c = d.bitcoin.usd_24h_change;
+      p.textContent = '$' + Math.round(v).toLocaleString('en-US');
+      document.getElementById('btc-c').innerHTML = '<span class="' + (c >= 0 ? 'up' : 'down') + '">' + (c >= 0 ? '▲ ' : '▼ ') + Math.abs(c).toFixed(1) + '%</span>';
+    }).catch(function () {});
+
+  // reading progress + active section pill
+  var prog = document.getElementById('prog'), pills = document.querySelectorAll('.nav a'), secs = document.querySelectorAll('.sec');
+  function onScroll() {
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    prog.style.transform = 'scaleX(' + (max > 0 ? h.scrollTop / max : 0) + ')';
+    var cur = null;
+    secs.forEach(function (s) { if (s.getBoundingClientRect().top < 120) cur = s.id; });
+    pills.forEach(function (a) {
+      var on = a.getAttribute('href') === '#' + cur;
+      if (on && !a.classList.contains('on')) a.scrollIntoView({inline: 'nearest', block: 'nearest'});
+      a.classList.toggle('on', on);
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive: true}); onScroll();
+
+  // thumbs up / down -> GitHub issue
+  var votes = {};
+  try { votes = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(votes)); } catch (e) {} }
+  function id(el) { return el.dataset.src + '|' + el.dataset.title; }
+  var send = document.getElementById('send'), sendN = document.getElementById('send-n');
+  function refresh() {
+    var n = Object.keys(votes).length;
+    sendN.textContent = n; send.classList.toggle('show', n > 0 && !!REPO);
+    document.querySelectorAll('.vote').forEach(function (el) {
+      var v = votes[id(el)];
+      el.querySelector('.up').classList.toggle('on', !!v && v.v > 0);
+      el.querySelector('.dn').classList.toggle('on', !!v && v.v < 0);
+    });
+  }
+  document.querySelectorAll('.vote button').forEach(function (btn) {
+    btn.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      var el = btn.parentNode, k = id(el), v = btn.classList.contains('up') ? 1 : -1;
+      if (votes[k] && votes[k].v === v) delete votes[k];
+      else votes[k] = {v: v, s: el.dataset.src, t: el.dataset.title};
+      if (navigator.vibrate) navigator.vibrate(8);
+      save(); refresh();
+    });
+  });
+  send.addEventListener('click', function () {
+    var lines = Object.keys(votes).map(function (k) {
+      var v = votes[k]; return (v.v > 0 ? '+' : '-') + ' | ' + v.s.replace(/\|/g, '/') + ' | ' + v.t.replace(/\|/g, '/');
+    });
+    var url = 'https://github.com/' + REPO + '/issues/new?title=' + encodeURIComponent('Brief feedback ' + DAY) +
+      '&body=' + encodeURIComponent(lines.join('\n') + '\n\n(Tap Submit. The next brief learns from these.)');
+    votes = {}; save(); refresh();
+    window.open(url, '_blank');
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
