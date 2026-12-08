@@ -2,11 +2,16 @@ name: Generate Daily Brief
 
 on:
   schedule:
-    # Backup only. GitHub runs this ~8h late, so a Claude scheduled task
-    # starts the brief at ~04:45 Romania time via workflow_dispatch.
-    # If that brief already exists today, this backup run skips itself.
-    - cron: "17 3 * * *"
-  workflow_dispatch:  # manual run, and the early-morning scheduled task
+    # GitHub starts scheduled runs late, usually ~8-11h but sometimes 1h or
+    # 18h. So several start times are queued, and the "Decide whether to
+    # run" step below lets only the first one that lands after 04:30
+    # Romania time build the brief. The rest skip themselves in seconds.
+    - cron: "17 15 * * *"  # usually lands ~01:00-04:00 UTC
+    - cron: "17 17 * * *"  # usually lands ~03:00-06:00 UTC
+    - cron: "17 19 * * *"  # usually lands ~05:00-08:00 UTC
+    - cron: "17 21 * * *"  # later fallback
+    - cron: "17 3 * * *"   # last fallback, usually lands around midday
+  workflow_dispatch:  # manual run (always builds)
 
 permissions:
   contents: write
@@ -26,13 +31,21 @@ jobs:
         with:
           fetch-depth: 50
 
-      - name: Skip backup run if today's brief exists
+      - name: Decide whether to run
         id: check
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ] && \
-             git log --since="20 hours ago" --format=%s | grep -q "^Daily brief: $(date -u +'%Y-%m-%d')"; then
-            echo "Today's brief already exists — skipping backup run."
-            echo "skip=true" >> "$GITHUB_OUTPUT"
+          # Manual runs always build. Scheduled runs build only after 04:30
+          # Romania time and only if today's brief doesn't exist yet.
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            now_ro=$(TZ=Europe/Bucharest date +%H%M)
+            echo "Romania time now: $now_ro"
+            if [ "$((10#$now_ro))" -lt 430 ]; then
+              echo "Before 04:30 Romania time — too early, skipping."
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+            elif git log --since="20 hours ago" --format=%s | grep -q "^Daily brief: $(date -u +'%Y-%m-%d')"; then
+              echo "Today's brief already exists — skipping."
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+            fi
           fi
 
       - name: Set up Python
