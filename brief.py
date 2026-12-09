@@ -98,6 +98,7 @@ YOUTUBE_CHANNELS = {
     "What Bitcoin Did": "UCzv873y61SOt_70zJStsPJg",
     "Daily Stoic": "UCkUaT0T03TJvafYkfATM2Ag",
     "Sam Harris (Making Sense)": "UCNAxrHudMfdzNi6NxruKPLw",
+    "Einzelgänger": "UCI8iQa1hv7oV_Z8D35vVuSg",
 }
 LONG_FORM_CHANNELS = {"Joe Rogan", "Lex Fridman"}  # longer transcript excerpts
 
