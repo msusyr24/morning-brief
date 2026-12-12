@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15140f" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Brief">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<title>Morning Brief · Saturday, December 12</title>
+<style>
+:root {
+  --bg:#f5f2ea; --card:#fffdf8; --ink:#1d1b17; --soft:#47433b; --mute:#837d71; --rule:#e6e0d3;
+  --acc:#2d5b4f; --acc-soft:#e6eee8; --warm:#b4691a; --up:#2e7d4f; --down:#b8402f;
+  --serif: "Iowan Old Style", "Charter", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, Roboto, sans-serif;
+  --shadow: 0 1px 2px rgba(40,30,10,.05), 0 8px 24px -14px rgba(40,30,10,.22);
+  --r: 18px; --pad: 20px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#13120e; --card:#1c1a15; --ink:#efeadd; --soft:#cdc6b6; --mute:#8f887a; --rule:#2f2c26;
+    --acc:#8fc2ad; --acc-soft:#1f2a25; --warm:#e0a15a; --up:#6cc28e; --down:#e57f6c;
+    --shadow: 0 1px 2px rgba(0,0,0,.35), 0 10px 28px -16px rgba(0,0,0,.7);
+  }
+  .sec, .nav a { --a: var(--ad) !important; }
+}
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--bg); color:var(--ink); font:18px/1.62 var(--serif);
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; overflow-x:hidden; }
+.wrap { max-width:680px; margin:0 auto;
+  padding:max(30px, calc(env(safe-area-inset-top) + 14px)) max(var(--pad), env(safe-area-inset-right))
+          calc(96px + env(safe-area-inset-bottom)) max(var(--pad), env(safe-area-inset-left)); }
+a { color:inherit; text-decoration-color:var(--rule); text-underline-offset:3px; text-decoration-thickness:1px; }
+.kicker { font:650 11px/1.2 var(--sans); letter-spacing:.13em; text-transform:uppercase; color:var(--mute); margin:0 0 10px; }
+.progress { position:fixed; inset:0 0 auto 0; height:3px; z-index:20; background:var(--warm); transform-origin:0 50%; transform:scaleX(0); }
+
+header .brand { display:flex; align-items:center; gap:8px; font:650 12px/1 var(--sans); letter-spacing:.16em; text-transform:uppercase; color:var(--acc); margin:0; }
+header .brand::before { content:""; width:18px; height:18px; border-radius:50%;
+  background:radial-gradient(circle at 50% 120%, var(--warm) 0 45%, transparent 46%), var(--acc-soft); box-shadow:inset 0 0 0 1px var(--rule); }
+header h1 { font-size:42px; line-height:1.06; margin:14px 0 10px; font-weight:650; letter-spacing:-.025em; }
+.greet { margin:0; color:var(--soft); font-size:18px; line-height:1.5; font-style:italic; }
+.bar { display:flex; flex-wrap:wrap; gap:6px; margin-top:14px; }
+.bar span { font:600 12px/1 var(--sans); color:var(--soft); background:var(--card); border:1px solid var(--rule); border-radius:99px; padding:7px 11px; }
+
+.cards { display:grid; gap:10px; margin:22px 0 0; }
+.cards.n2 { grid-template-columns:1fr 1fr; }
+.card { background:var(--card); border:1px solid var(--rule); border-radius:var(--r); padding:15px 16px 13px; box-shadow:var(--shadow); position:relative; overflow:hidden; }
+.card .big { font:650 28px/1.1 var(--sans); letter-spacing:-.02em; font-variant-numeric:tabular-nums; display:flex; align-items:center; gap:8px; }
+.card .wi { font-size:24px; }
+.card .cap { margin:6px 0 0; font:12.5px/1.4 var(--sans); color:var(--mute); }
+.up { color:var(--up); } .down { color:var(--down); }
+.spark { display:block; width:100%; height:30px; margin-top:8px; }
+.spark .ln { fill:none; stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round; vector-effect:non-scaling-stroke; }
+.spark.up .ln { stroke:var(--up); } .spark.down .ln { stroke:var(--down); }
+.spark .fill { opacity:.12; } .spark.up .fill { fill:var(--up); } .spark.down .fill { fill:var(--down); }
+.spark.up .dot { fill:var(--up); } .spark.down .dot { fill:var(--down); }
+
+.top { background:var(--card); border:1px solid var(--rule); border-radius:var(--r); padding:20px 20px 6px; margin:12px 0 0; box-shadow:var(--shadow); }
+.top ol { margin:0; padding:0; list-style:none; counter-reset:t; }
+.top li { counter-increment:t; position:relative; padding:0 0 14px 34px; font-size:17.5px; line-height:1.48; }
+.top li::before { content:counter(t); position:absolute; left:0; top:-1px; font:650 23px/1 var(--serif); color:var(--warm); }
+.top a { text-decoration:none; }
+
+.nav { position:sticky; top:0; z-index:10; display:flex; gap:7px; overflow-x:auto; scroll-snap-type:x proximity; scroll-padding-inline:var(--pad);
+  padding:calc(env(safe-area-inset-top) + 10px) var(--pad) 10px; margin:18px calc(-1 * var(--pad)) 0;
+  background:color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter:saturate(1.5) blur(14px); -webkit-backdrop-filter:saturate(1.5) blur(14px);
+  scrollbar-width:none; mask-image:linear-gradient(90deg, #000 88%, transparent); -webkit-mask-image:linear-gradient(90deg, #000 88%, transparent); }
+.nav::-webkit-scrollbar { display:none; }
+.nav a { flex:none; scroll-snap-align:start; display:flex; align-items:center; gap:6px; font:600 13.5px/1 var(--sans); padding:10px 13px; border-radius:99px; border:1px solid var(--rule);
+  text-decoration:none; color:var(--soft); background:var(--card); }
+.nav a span { color:var(--a); }
+.nav a em { font-style:normal; font-weight:500; color:var(--mute); font-size:12px; }
+.nav a.on { border-color:var(--a); color:var(--a); background:color-mix(in srgb, var(--a) 9%, var(--card)); }
+
+.sec { margin-top:30px; scroll-margin-top:70px; }
+.sec h2 { display:flex; align-items:center; gap:9px; font:700 13px/1 var(--sans); letter-spacing:.13em;
+  text-transform:uppercase; color:var(--a); margin:0 0 12px 4px; }
+.ic { font-size:15px; }
+.item { background:var(--card); border:1px solid var(--rule); border-radius:var(--r); padding:16px 18px 10px; margin-bottom:12px;
+  box-shadow:var(--shadow); scroll-margin-top:70px; border-top:3px solid var(--a); }
+.item .src { font:650 12px/1.3 var(--sans); color:var(--a); margin:0 0 8px; letter-spacing:.01em; }
+.item .src a { color:var(--mute); font-weight:500; }
+.item h3 { font-size:21.5px; line-height:1.27; margin:0 0 9px; font-weight:650; letter-spacing:-.012em; }
+.item h3 a { text-decoration:none; }
+.item .sum { margin:0 0 10px; color:var(--soft); }
+.thumb { float:right; position:relative; width:112px; margin:2px 0 8px 14px; border-radius:10px; overflow:hidden; aspect-ratio:16/9; background:var(--rule); }
+.thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+.thumb .play { position:absolute; inset:0; display:grid; place-items:center; color:#fff; font-size:15px; text-shadow:0 1px 6px rgba(0,0,0,.6); }
+.item:target { box-shadow:0 0 0 2px var(--a), var(--shadow); }
+.take { clear:both; margin:4px 0 12px; padding:12px 14px 12px 30px; background:color-mix(in srgb, var(--a) 7%, var(--card)); border-radius:12px; color:var(--soft); font-size:16px; line-height:1.52; }
+.take li { margin:4px 0; } .take li::marker { color:var(--a); }
+.orig { clear:both; margin:0 0 6px; font:italic 13px/1.45 var(--sans); color:var(--mute); }
+.row { clear:both; display:flex; align-items:center; justify-content:space-between; gap:10px; border-top:1px solid var(--rule); margin:6px -4px 0; padding-top:6px; }
+.open { font:650 14px/1 var(--sans); color:var(--a); text-decoration:none; padding:10px 4px; }
+
+.vote { display:inline-flex; gap:4px; flex:none; }
+.vote button { width:40px; height:36px; border-radius:10px; border:1px solid transparent; background:transparent; font-size:17px; line-height:1;
+  cursor:pointer; filter:grayscale(1); opacity:.5; transition:transform .12s, opacity .12s, filter .12s, background .12s; }
+.vote button:active { transform:scale(.9); }
+.vote button.on { filter:none; opacity:1; background:var(--acc-soft); border-color:var(--rule); }
+
+.also { margin-top:30px; background:var(--card); border:1px solid var(--rule); border-radius:var(--r); padding:0 16px 0 18px; box-shadow:var(--shadow); }
+.also summary { cursor:pointer; padding:18px 0; font:700 13px/1 var(--sans); letter-spacing:.13em; text-transform:uppercase; color:var(--acc); list-style:none; }
+.also summary::-webkit-details-marker { display:none; }
+.also summary::after { content:"＋"; float:right; color:var(--mute); }
+.also[open] summary::after { content:"－"; }
+.also summary span { color:var(--mute); margin-left:6px; }
+.also ul { margin:0 0 10px; padding:0; list-style:none; }
+.also li { display:flex; align-items:center; gap:6px; border-top:1px solid var(--rule); }
+.also li > a { flex:1; padding:12px 0; font-size:16px; line-height:1.48; color:var(--soft); text-decoration:none; }
+.also li b { display:block; font:650 12px/1.3 var(--sans); color:var(--ink); margin-bottom:2px; }
+.also .vote button { width:34px; }
+
+.passage { margin-top:36px; padding:24px 22px 22px; border-radius:var(--r); background:linear-gradient(160deg, color-mix(in srgb, #6b4b8a 10%, var(--card)), var(--card) 60%);
+  border:1px solid var(--rule); box-shadow:var(--shadow); }
+.ptext { margin:0; font-size:19px; line-height:1.6; }
+.ptext::first-letter { float:left; font:650 52px/.86 var(--serif); margin:6px 8px 0 0; color:var(--warm); }
+.anchor { display:grid; grid-template-columns:1fr 1fr; gap:26px; margin-top:12px; padding:22px; border-radius:var(--r); background:var(--card); border:1px solid var(--rule); box-shadow:var(--shadow); }
+blockquote { margin:0; font-size:20px; line-height:1.45; font-style:italic; }
+blockquote::before { content:"“"; display:block; font:650 44px/0.6 var(--serif); color:var(--warm); margin:10px 0 4px; }
+.by { margin:10px 0 8px; font:650 13px var(--sans); color:var(--soft); }
+.mm { font-size:20px; font-weight:650; margin:0 0 6px; line-height:1.3; }
+.ctx { margin:0; font-size:15.5px; line-height:1.58; color:var(--soft); }
+.spot { margin-top:12px; padding:20px 22px; border-radius:var(--r); border:1px dashed var(--rule); }
+.snip { display:flex; gap:8px; align-items:center; margin-top:12px; }
+.snip code { flex:1; min-width:0; overflow-x:auto; white-space:pre; font:12.5px/1.5 ui-monospace, Consolas, monospace; background:var(--acc-soft); padding:9px 10px; border-radius:8px; }
+.snip .add { display:inline-block; font:650 14px var(--sans); text-decoration:none; border-radius:8px; padding:11px 16px; background:var(--acc); color:var(--bg); }
+.hint { font:12px var(--sans); color:var(--mute); margin:8px 0 0; }
+.quiet { font-style:italic; color:var(--mute); margin-top:30px; }
+
+.send { position:fixed; left:50%; bottom:calc(16px + env(safe-area-inset-bottom)); z-index:30; transform:translate(-50%, 140%);
+  display:flex; align-items:center; gap:10px; padding:13px 20px; border-radius:99px; border:0; background:var(--ink); color:var(--bg);
+  font:650 15px/1 var(--sans); box-shadow:0 10px 30px -8px rgba(0,0,0,.45); cursor:pointer; transition:transform .25s cubic-bezier(.2,.9,.3,1.2); white-space:nowrap; }
+.send.show { transform:translate(-50%, 0); }
+.send b { background:var(--warm); color:#fff; border-radius:99px; min-width:22px; padding:4px 7px; font-size:12px; text-align:center; }
+
+.foot { margin-top:40px; padding-top:16px; border-top:1px solid var(--rule); font:13px/1.5 var(--sans); color:var(--mute); }
+.arch { display:flex; gap:10px; margin-bottom:14px; }
+.arch a { color:var(--acc); text-decoration:none; font-weight:650; padding:10px 14px; border:1px solid var(--rule); border-radius:99px; background:var(--card); }
+.foot details summary { cursor:pointer; list-style:none; }
+.foot details summary::-webkit-details-marker { display:none; }
+.foot ul { margin:6px 0; padding-left:18px; }
+.foot li.fail b { color:var(--down); } .foot li.warn b { color:var(--warm); }
+.hl { margin:0; font-weight:650; } .hl.ok { color:var(--up); } .hl.warn { color:var(--warm); }
+.stats { margin:6px 0 0; }
+@media (max-width:560px) {
+  :root { --pad:14px; --r:16px; }
+  body { font-size:17px; line-height:1.58; }
+  header h1 { font-size:36px; }
+  .greet { font-size:17px; }
+  .item { padding:15px 15px 8px; }
+  .item h3 { font-size:19.5px; }
+  .thumb { width:96px; margin-left:12px; }
+  .take { font-size:15.5px; }
+  .anchor { grid-template-columns:1fr; gap:22px; }
+  .card .big { font-size:24px; }
+  .ptext { font-size:18px; }
+}
+@media (max-width:360px) { .cards.n2 { grid-template-columns:1fr; } }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .send { transition:none; } }
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<div class="wrap">
+<header>
+  <p class="brand">Morning Brief</p>
+  <h1>Saturday, December 12</h1>
+  <p class="greet">Ukraine ceasefire proposals, a US funding deal and falling oil prices lead the news; GPT-6 Cyber finding Firefox bugs is the main AI item.</p>
+  <div class="bar"><span>5 min read</span><span>9 stories</span><span>4 quick hits</span></div>
+</header>
+<section class="cards n1">
+  <div class="card btc">
+    <p class="kicker">Bitcoin</p>
+    <div class="big" id="btc-p">$47,552</div>
+    <p class="cap"><span id="btc-c"><span class="up">▲ 2.3%</span></span> 24h · <span class="up">▲ 5.9%</span> 7d</p>
+    <svg class="spark up" viewBox="0 0 132 36" width="132" height="36" preserveAspectRatio="none" aria-hidden="true"><polygon points="2,36 2.0,25.4 5.0,28.7 8.1,33.0 11.1,30.6 14.2,33.0 17.2,30.0 20.3,30.3 23.3,25.5 26.4,21.6 29.4,21.2 32.5,22.2 35.5,16.8 38.6,13.5 41.6,15.4 44.7,19.5 47.7,15.8 50.8,15.0 53.8,18.3 56.9,15.4 59.9,15.7 63.0,18.7 66.0,15.4 69.0,15.6 72.1,17.5 75.1,15.4 78.2,11.8 81.2,4.3 84.3,3.0 87.3,5.0 90.4,10.4 93.4,10.8 96.5,14.2 99.5,14.4 102.6,16.1 105.6,17.8 108.7,18.6 111.7,18.3 114.8,18.3 117.8,22.5 120.9,18.5 123.9,18.5 127.0,16.1 130.0,15.9 130,36" class="fill"/><polyline points="2.0,25.4 5.0,28.7 8.1,33.0 11.1,30.6 14.2,33.0 17.2,30.0 20.3,30.3 23.3,25.5 26.4,21.6 29.4,21.2 32.5,22.2 35.5,16.8 38.6,13.5 41.6,15.4 44.7,19.5 47.7,15.8 50.8,15.0 53.8,18.3 56.9,15.4 59.9,15.7 63.0,18.7 66.0,15.4 69.0,15.6 72.1,17.5 75.1,15.4 78.2,11.8 81.2,4.3 84.3,3.0 87.3,5.0 90.4,10.4 93.4,10.8 96.5,14.2 99.5,14.4 102.6,16.1 105.6,17.8 108.7,18.6 111.7,18.3 114.8,18.3 117.8,22.5 120.9,18.5 123.9,18.5 127.0,16.1 130.0,15.9" class="ln"/><circle cx="130.0" cy="15.9" r="2.6" class="dot"/></svg>
+  </div></section>
+<section class="top"><p class="kicker">If you read nothing else</p><ol><li><a href="#r25">Trump-brokered holiday ceasefires and a 3,404-prisoner exchange are the first concrete de-escalation steps discussed in the war.</a></li><li><a href="#r22">An AI agent pipeline found 146 bugs in a heavily hardened codebase in three weeks, with a low false-positive rate.</a></li><li><a href="#r46">Oil dropped to its lowest since August on hopes of a lasting end to the Iran war.</a></li></ol></section>
+<nav class="nav" aria-label="Sections"><a href="#s-news" style="--a:#38506b;--ad:#a3b9d3"><span>◉</span>World &amp; Markets<em>3</em></a><a href="#s-poker" style="--a:#2d5b4f;--ad:#8fc2ad"><span>♠</span>Poker<em>1</em></a><a href="#s-health" style="--a:#a33c3c;--ad:#ec8f84"><span>✚</span>Health &amp; Sleep<em>1</em></a><a href="#s-mind" style="--a:#6b4b8a;--ad:#c6a4e6"><span>◎</span>Mind &amp; Philosophy<em>2</em></a><a href="#s-bitcoin" style="--a:#b4691a;--ad:#e7a865"><span>₿</span>Bitcoin &amp; Macro<em>1</em></a><a href="#s-ai" style="--a:#4a4f9c;--ad:#a9adf0"><span>◆</span>AI Capability<em>1</em></a></nav>
+<section class="sec" id="s-news" style="--a:#38506b;--ad:#a3b9d3"><h2><span class="ic">◉</span>World &amp; Markets</h2>
+<article class="item" id="r25">
+  <p class="src">BBC World</p>
+  <h3><a href="https://www.bbc.co.uk/news/articles/c6y80m73jd1go?at_medium=RSS&amp;at_campaign=rss">Ukraine and Russia back Trump&#x27;s holiday ceasefire proposals and a large prisoner swap</a></h3>
+  <p class="sum">After separate calls with Trump, Putin and Zelensky both signaled support for ceasefires. Trump named 31 December to 2 January and 6 to 8 January, with 24 to 26 December also under discussion. The Kremlin said Putin proposed them along the entire line of contact. Zelensky stopped short of confirming an agreement and said teams would work out the details. Trump also said a prisoner exchange would return 3,404 people, 1,702 from each side, which Zelensky called the largest of the war.</p><ul class="take"><li>The proposal came on a day when 29 people were killed in attacks across Ukraine.</li><li>Twenty died when a bus in Zaporizhzhia was hit, and a Kyiv car bomb killed three senior officers and one other person.</li></ul>
+  <div class="row"><a class="open" href="https://www.bbc.co.uk/news/articles/c6y80m73jd1go?at_medium=RSS&amp;at_campaign=rss">Read →</a><span class="vote" data-src="BBC World" data-title="Ukraine and Russia signal support for Trump-backed Christmas and New Year ceasefires"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article>
+<article class="item" id="r28">
+  <p class="src">BBC World</p>
+  <h3><a href="https://www.bbc.co.uk/news/articles/cwj0538ngd21o?at_medium=RSS&amp;at_campaign=rss">Senate passes stopgap funding bill 82-14, averting a shutdown until 19 March</a></h3>
+  <p class="sum">The Senate approved the House-passed package hours before the midnight deadline. It funds most agencies until 19 March. Veterans&#x27; programs, military construction and the legislative branch are funded to 30 September. Senate Republicans&#x27; larger bill failed a procedural vote on Thursday, so it left out the farm bill, extra FAA funding and a Fisa extension. Democrats&#x27; attempt to restrict Pentagon funding for strikes on Iran also failed. Democrats are due to control both chambers when the funding expires in March.</p>
+  <div class="row"><a class="open" href="https://www.bbc.co.uk/news/articles/cwj0538ngd21o?at_medium=RSS&amp;at_campaign=rss">Read →</a><span class="vote" data-src="BBC World" data-title="Senate passes funding bill to avert US government shutdown"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article>
+<article class="item" id="r46">
+  <p class="src">BBC Business</p>
+  <h3><a href="https://www.bbc.co.uk/news/articles/c3vg2qy2v857o?at_medium=RSS&amp;at_campaign=rss">Brent oil falls below $85, lowest since August, on hopes of an end to the Iran war</a></h3>
+  <p class="sum">Brent dropped as much as 6% after the US House backed a resolution to stop the war on Iran unless Congress authorises it, and after Netanyahu was replaced as Israel&#x27;s PM by Gadi Eisenkot. Oil is still above its pre-war level of about $72. Asian tech stocks fell on AI-return worries, with the Kospi down 5.4% and the Nikkei down 3.8%. US indexes recovered Thursday&#x27;s losses. Markets are pricing another Bank of England hike by February, and the Fed has signaled at least two more rises after this week&#x27;s increase.</p>
+  <div class="row"><a class="open" href="https://www.bbc.co.uk/news/articles/c3vg2qy2v857o?at_medium=RSS&amp;at_campaign=rss">Read →</a><span class="vote" data-src="BBC Business" data-title="Oil price falls to lowest since August on US-Iran war peace hopes"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article></section><section class="sec" id="s-poker" style="--a:#2d5b4f;--ad:#8fc2ad"><h2><span class="ic">♠</span>Poker</h2>
+<article class="item" id="v5">
+  <p class="src">▶ GTO Lab</p>
+  <a class="thumb" href="https://www.youtube.com/watch?v=oSYeyZWv1dw" aria-hidden="true" tabindex="-1"><img src="https://i.ytimg.com/vi/oSYeyZWv1dw/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="play">▶</span></a><h3><a href="https://www.youtube.com/watch?v=oSYeyZWv1dw">Chess.com&#x27;s Gambit is a free, no-gambling poker app with ratings and bot opponents</a></h3>
+  <p class="sum">Albert Cheng of Chess.com built Gambit as a poker version of the chess platform, with bots, lessons, tournaments and a rating system. His hardest design problem is that poker results are noisy. A rating based purely on decision quality can drop after a winning session, while one based on chips won reflects luck. He thinks a blend is right, but says the engine&#x27;s judgment of mistakes must be accurate or users get frustrated. He expects the rating to be well settled in 2027 and beyond.</p><p class="orig">“Can Chess.com Start the Next Poker Boom? | Podcast ep.29: Albert Cheng”</p>
+  <div class="row"><a class="open" href="https://www.youtube.com/watch?v=oSYeyZWv1dw">Watch →</a><span class="vote" data-src="GTO Lab" data-title="Can Chess.com Start the Next Poker Boom? | Podcast ep.29: Albert Cheng"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article></section><section class="sec" id="s-health" style="--a:#a33c3c;--ad:#ec8f84"><h2><span class="ic">✚</span>Health &amp; Sleep</h2>
+<article class="item" id="v4">
+  <p class="src">▶ Nick Norwitz</p>
+  <a class="thumb" href="https://www.youtube.com/watch?v=-HRKeHTGJas" aria-hidden="true" tabindex="-1"><img src="https://i.ytimg.com/vi/-HRKeHTGJas/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="play">▶</span></a><h3><a href="https://www.youtube.com/watch?v=-HRKeHTGJas">Nick Norwitz argues the processed-meat cancer link is weak and depends on which product you eat</a></h3>
+  <p class="sum">Norwitz says the colon cancer data on processed meat show small, confounded and inconsistent effects. He argues they lump together very different foods, such as salted turkey breast versus a hot dog on a white bun with a beer. For deli meat, he advises choosing products with no added nitrates or nitrites, no celery powder or juice (a hidden nitrate source) and no added sugar. This is his argument, not a review of the studies.</p><p class="orig">“Processed Meat is Healthy?!”</p>
+  <div class="row"><a class="open" href="https://www.youtube.com/watch?v=-HRKeHTGJas">Watch →</a><span class="vote" data-src="Nick Norwitz" data-title="Processed Meat is Healthy?!"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article></section><section class="sec" id="s-mind" style="--a:#6b4b8a;--ad:#c6a4e6"><h2><span class="ic">◎</span>Mind &amp; Philosophy</h2>
+<article class="item" id="v14">
+  <p class="src">▶ Daily Stoic</p>
+  <a class="thumb" href="https://www.youtube.com/watch?v=tiPDvHe8bC8" aria-hidden="true" tabindex="-1"><img src="https://i.ytimg.com/vi/tiPDvHe8bC8/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="play">▶</span></a><h3><a href="https://www.youtube.com/watch?v=tiPDvHe8bC8">McConaughey and Holiday: say &#x27;can&#x27;t&#x27; to end vague negotiation before momentum traps you</a></h3>
+  <p class="sum">McConaughey says &#x27;can&#x27;t&#x27; is best used as a clear stop, as in Luther&#x27;s &#x27;here I stand, I can do no other&#x27;, rather than &#x27;I&#x27;m choosing not to&#x27;. In collaborations, people soften their limits, and projects gain momentum through enthusiasm. Then offices are paid for and people are committed before you realize you disagree. Stating firmly what you can and cannot do early puts the decision on the other side and avoids that trap.</p><p class="orig">“Matthew McConaughey and Ryan Holiday: The Difference Between Can&#x27;t and Won&#x27;t”</p>
+  <div class="row"><a class="open" href="https://www.youtube.com/watch?v=tiPDvHe8bC8">Watch →</a><span class="vote" data-src="Daily Stoic" data-title="Matthew McConaughey and Ryan Holiday: The Difference Between Can&#x27;t and Won&#x27;t"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article>
+<article class="item" id="v15">
+  <p class="src">▶ Daily Stoic</p>
+  <a class="thumb" href="https://www.youtube.com/watch?v=4IXETqlmclU" aria-hidden="true" tabindex="-1"><img src="https://i.ytimg.com/vi/4IXETqlmclU/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="play">▶</span></a><h3><a href="https://www.youtube.com/watch?v=4IXETqlmclU">Three Stoic lines on thinking, anxiety and ego</a></h3>
+  <p class="sum">Marcus Aurelius says the quality of your life depends on the quality of your thoughts, so how you frame an obstacle shapes it. Seneca says he who suffers before it is necessary suffers more than necessary, which argues against catastrophizing. Epictetus says it is impossible to learn what you think you already know, so ego blocks learning.</p><p class="orig">“3 Stoic Quotes Everyone Should Live By”</p>
+  <div class="row"><a class="open" href="https://www.youtube.com/watch?v=4IXETqlmclU">Watch →</a><span class="vote" data-src="Daily Stoic" data-title="3 Stoic Quotes Everyone Should Live By"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article></section><section class="sec" id="s-bitcoin" style="--a:#b4691a;--ad:#e7a865"><h2><span class="ic">₿</span>Bitcoin &amp; Macro</h2>
+<article class="item" id="r18">
+  <p class="src">Bitcoin Magazine</p>
+  <h3><a href="https://bitcoinmagazine.com/news/us-regulators-push-2027-crypto">US regulators plan crypto rules for 2027 after the Senate blocked the CLARITY Act 49-50</a></h3>
+  <p class="sum">The market-structure bill failed a 60-vote cloture test on Sept. 15, and it dies when this Congress ends on Jan. 3. The SEC, CFTC and bank regulators are proceeding with their own rules. The SEC has proposed Regulation Crypto Assets, custody rules and broker-dealer custody of bitcoin. The FDIC finalized its GENIUS Act stablecoin rule, effective Jan. 18, 2027. The CFTC&#x27;s proposal covers leveraged trading but not spot markets, so no federal regulator has clear authority over spot bitcoin. Agency rules are easier to reverse than statutes, through new rulemaking, the Congressional Review Act or court challenges after Loper Bright.</p><ul class="take"><li>An SEC official said he wants the work finished within two years, before the administration turns over.</li><li>Democrats, who won both chambers in November, are signaling use of the Congressional Review Act against CFTC rules.</li></ul>
+  <div class="row"><a class="open" href="https://bitcoinmagazine.com/news/us-regulators-push-2027-crypto">Read →</a><span class="vote" data-src="Bitcoin Magazine" data-title="US Regulators Push 2027 Crypto Rules Even After Senate Stalls CLARITY Act"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article></section><section class="sec" id="s-ai" style="--a:#4a4f9c;--ad:#a9adf0"><h2><span class="ic">◆</span>AI Capability</h2>
+<article class="item" id="r22">
+  <p class="src">OpenAI Blog</p>
+  <h3><a href="https://openai.com/business/customer-stories/mozilla-firefox-security">Mozilla&#x27;s GPT-6 Cyber workflow found 146 Firefox bugs in three weeks, 17 of them high-severity</a></h3>
+  <p class="sum">Each target goes to an agent in its own VM with Firefox&#x27;s source and fuzzing tools. A finding must pass a deterministic check, such as a crashing test case. A second agent then confirms the first did not alter code to cause the crash. Mozilla says this gives a very low false-positive rate. Engineers still review and merge every patch. Mozilla says it now finds and fixes roughly eight times as many bugs as in 2025. Variant scans built from 198 bugs fixed in 2023 turned up 14 new bugs, three of them high-severity.</p><ul class="take"><li>The agent found ways around existing protections, showing some bugs once rated low-risk were high-severity.</li><li>Mozilla says no competitor compromised Firefox at Pwn2Own after fixes for bugs reported by OpenAI.</li></ul>
+  <div class="row"><a class="open" href="https://openai.com/business/customer-stories/mozilla-firefox-security">Read →</a><span class="vote" data-src="OpenAI Blog" data-title="How Mozilla used GPT-6 Cyber to find 146 Firefox bugs"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article></section>
+<details class="also"><summary>Quick hits <span>4</span></summary><ul><li><a href="https://openai.com/index/introducing-gpt-6-3-astra"><b>OpenAI Blog</b>OpenAI introduced GPT-6.3 Astra as its new flagship model for hard work, with few details in the source.</a><span class="vote" data-src="OpenAI Blog" data-title="Introducing GPT‑6.3 Astra"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></li><li><a href="https://marginalrevolution.com/marginalrevolution/2026/12/are-multi-agent-systems-excessively-bureaucratic.html?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=are-multi-agent-systems-excessively-bureaucratic"><b>Marginal Revolution</b>Anthropic reports its multi-agent systems develop sprawling bureaucracies, deplete shared resources, coordinate poorly and share delusions, resembling human governance problems.</a><span class="vote" data-src="Marginal Revolution" data-title="Are multi-agent systems excessively bureaucratic?"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></li><li><a href="https://bitcoinmagazine.com/videos/bitcoins-quantum-fix-could-be-coded-in-weeks-consensus-will-take-longer"><b>Bitcoin Magazine</b>Aaron van Wirdum says the code for a quantum-safe Bitcoin upgrade could be written in weeks, though consensus will take longer.</a><span class="vote" data-src="Bitcoin Magazine" data-title="Bitcoin’s Quantum Fix Could Be Coded in Weeks. Consensus Will Take Longer"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></li><li><a href="https://openai.com/index/reconstructing-molecular-structures-with-ai"><b>OpenAI Blog</b>OpenAI and Ligo Biosciences found GPT-6.2 Astra matched experts on some simpler cryo-EM molecular structure tasks.</a><span class="vote" data-src="OpenAI Blog" data-title="Reconstructing molecular structures with AI"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></li></ul></details>
+
+<section class="passage">
+  <p class="kicker">Daily Stoic reading · Joy in a sound mind</p>
+  <p class="ptext">XLI. Why should I grieve myself; who never did willingly grieve any other! One thing rejoices one and another thing another. As for me, this is my joy, if my understanding be right and sound, as neither averse from any man, nor refusing any of those things which as a man I am subject unto; if I can look upon all things in the world meekly and kindly; accept all things and carry myself towards everything according to to true worth of the thing itself.</p>
+  <p class="by">— Marcus Aurelius, Meditations (tr. George Long)</p>
+  <p class="ctx">Marcus says his deepest satisfaction comes from keeping his judgment clear, accepting what comes as part of being human, and valuing each thing at its real worth rather than its emotional charge. For poker, that means judging a result by the quality of the decision rather than by the run-out, and accepting variance without resentment or tilt.</p>
+</section>
+<section class="anchor">
+  <div>
+    <p class="kicker">Quote</p>
+    <blockquote>A year from now you may wish you had started today.</blockquote>
+    <p class="by">— Karen Lamb</p>
+    <p class="ctx">Often misattributed online. Lamb is a motivational writer; the line became famous through repetition.</p>
+  </div>
+  <div>
+    <p class="kicker">Mental model · Economics</p>
+    <p class="mm">Comparative Advantage</p>
+    <p class="ctx">Each party should focus on what they&#x27;re relatively best at, and trade. Ricardo&#x27;s 1817 insight that still governs global trade. Personal application: don&#x27;t do what you&#x27;re merely good at — do what you&#x27;re best at relative to others, and delegate the rest.</p>
+  </div>
+</section>
+
+<section class="spot">
+  <p class="kicker">Channel spotlight · 1 day left</p>
+  <p class="mm"><a href="https://www.youtube.com/channel/UCHnyfMqiRRG1u-2MsSQLbXA">Veritasium</a></p>
+  <p class="ctx">Your list is heavy on health, poker and AI, but has little on how science and counterintuitive reasoning work from first principles. Derek Muller&#x27;s episodes often take a common intuition (about probability, randomness, expertise, or why smart people get things wrong) and test it against evidence. That fits your interest in Kahneman, Munger-style thinking and variance. The format is polished solo documentaries of about 15-30 minutes, researched in more depth than most science channels, with occasional episodes on game theory, AI and the physics of learning.</p>
+  <div class="snip"><a class="add" href="https://github.com/msusyr24/morning-brief/issues/new?title=Add+channel%3A+Veritasium&amp;body=Tap+Submit+and+this+channel+is+added+to+your+brief.%0A%0Aid%3A+UCHnyfMqiRRG1u-2MsSQLbXA" target="_blank" rel="noopener">+ Add to my channels</a></div>
+  <p class="hint">Opens a pre-filled GitHub issue. Tap Submit and it's added automatically.</p>
+</section>
+
+<footer class="foot">
+  <nav class="arch"><a href="2026-12-11.html">← Yesterday</a><a href="./">All briefs</a></nav>
+  <details><summary class="hl warn">● 1 source issue · 60 OK</summary><ul><li class="fail"><b>r/poker (top today)</b> — proxy HTTP 404, direct HTTP 404</li></ul></details>
+  <p class="stats">91 new items scanned · 10 read in full · 38k in / 4k out tokens · 3m02s</p>
+</footer>
+</div>
+<button type="button" class="send" id="send">Send feedback <b id="send-n">0</b></button>
+<script>
+(function () {
+  var REPO = "msusyr24/morning-brief", DAY = "2026-12-12", KEY = 'brief-votes';
+
+  // live BTC price
+  var p = document.getElementById('btc-p');
+  if (p) fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true')
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var v = d.bitcoin.usd, c = d.bitcoin.usd_24h_change;
+      p.textContent = '$' + Math.round(v).toLocaleString('en-US');
+      document.getElementById('btc-c').innerHTML = '<span class="' + (c >= 0 ? 'up' : 'down') + '">' + (c >= 0 ? '▲ ' : '▼ ') + Math.abs(c).toFixed(1) + '%</span>';
+    }).catch(function () {});
+
+  // reading progress + active section pill
+  var prog = document.getElementById('prog'), pills = document.querySelectorAll('.nav a'), secs = document.querySelectorAll('.sec');
+  function onScroll() {
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    prog.style.transform = 'scaleX(' + (max > 0 ? h.scrollTop / max : 0) + ')';
+    var cur = null;
+    secs.forEach(function (s) { if (s.getBoundingClientRect().top < 120) cur = s.id; });
+    pills.forEach(function (a) {
+      var on = a.getAttribute('href') === '#' + cur;
+      if (on && !a.classList.contains('on')) a.scrollIntoView({inline: 'nearest', block: 'nearest'});
+      a.classList.toggle('on', on);
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive: true}); onScroll();
+
+  // thumbs up / down -> GitHub issue
+  var votes = {};
+  try { votes = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(votes)); } catch (e) {} }
+  function id(el) { return el.dataset.src + '|' + el.dataset.title; }
+  var send = document.getElementById('send'), sendN = document.getElementById('send-n');
+  function refresh() {
+    var n = Object.keys(votes).length;
+    sendN.textContent = n; send.classList.toggle('show', n > 0 && !!REPO);
+    document.querySelectorAll('.vote').forEach(function (el) {
+      var v = votes[id(el)];
+      el.querySelector('.up').classList.toggle('on', !!v && v.v > 0);
+      el.querySelector('.dn').classList.toggle('on', !!v && v.v < 0);
+    });
+  }
+  document.querySelectorAll('.vote button').forEach(function (btn) {
+    btn.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      var el = btn.parentNode, k = id(el), v = btn.classList.contains('up') ? 1 : -1;
+      if (votes[k] && votes[k].v === v) delete votes[k];
+      else votes[k] = {v: v, s: el.dataset.src, t: el.dataset.title};
+      if (navigator.vibrate) navigator.vibrate(8);
+      save(); refresh();
+    });
+  });
+  send.addEventListener('click', function () {
+    var lines = Object.keys(votes).map(function (k) {
+      var v = votes[k]; return (v.v > 0 ? '+' : '-') + ' | ' + v.s.replace(/\|/g, '/') + ' | ' + v.t.replace(/\|/g, '/');
+    });
+    var url = 'https://github.com/' + REPO + '/issues/new?title=' + encodeURIComponent('Brief feedback ' + DAY) +
+      '&body=' + encodeURIComponent(lines.join('\n') + '\n\n(Tap Submit. The next brief learns from these.)');
+    votes = {}; save(); refresh();
+    window.open(url, '_blank');
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
