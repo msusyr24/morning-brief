@@ -1,11 +1,11 @@
 {
   "current_suggestion": {
-    "channel_name": "Veritasium",
-    "channel_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
-    "youtube_handle": "@veritasium",
-    "pitch": "Your list is heavy on health, poker and AI, but has little on how science and counterintuitive reasoning work from first principles. Derek Muller's episodes often take a common intuition (about probability, randomness, expertise, or why smart people get things wrong) and test it against evidence. That fits your interest in Kahneman, Munger-style thinking and variance. The format is polished solo documentaries of about 15-30 minutes, researched in more depth than most science channels, with occasional episodes on game theory, AI and the physics of learning."
+    "channel_name": "3Blue1Brown",
+    "channel_id": "UCYO_jab_esuFRV4b17AJtAw",
+    "youtube_handle": "@3blue1brown",
+    "pitch": "This channel is a first-principles thinking exercise that also explains how modern AI works. Grant Sanderson's animated lessons on neural networks, transformers and attention show why models can do what they do, which is a different angle from the capability news and takes you follow. He also covers probability, Bayesian reasoning and counterintuitive math, which carries over to poker decisions under uncertainty and variance. Format is solo, polished, 15-40 minute explainers, with fewer uploads than most channels on your list."
   },
-  "shown_count": 3,
+  "shown_count": 1,
   "history": [
     "Brad Kearns",
     "Dr. Layne Norton",
@@ -95,6 +95,7 @@
     "Caspian Report",
     "Einzelg\u00e4nger",
     "Einzelg\u00e4nger",
-    "Veritasium"
+    "Veritasium",
+    "3Blue1Brown"
   ]
 }
