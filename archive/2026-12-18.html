@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15140f" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Brief">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<title>Morning Brief · Friday, December 18</title>
+<style>
+:root {
+  --bg:#f5f2ea; --card:#fffdf8; --ink:#1d1b17; --soft:#47433b; --mute:#837d71; --rule:#e6e0d3;
+  --acc:#2d5b4f; --acc-soft:#e6eee8; --warm:#b4691a; --up:#2e7d4f; --down:#b8402f;
+  --serif: "Iowan Old Style", "Charter", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, Roboto, sans-serif;
+  --shadow: 0 1px 2px rgba(40,30,10,.05), 0 8px 24px -14px rgba(40,30,10,.22);
+  --r: 18px; --pad: 20px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#13120e; --card:#1c1a15; --ink:#efeadd; --soft:#cdc6b6; --mute:#8f887a; --rule:#2f2c26;
+    --acc:#8fc2ad; --acc-soft:#1f2a25; --warm:#e0a15a; --up:#6cc28e; --down:#e57f6c;
+    --shadow: 0 1px 2px rgba(0,0,0,.35), 0 10px 28px -16px rgba(0,0,0,.7);
+  }
+  .sec, .nav a { --a: var(--ad) !important; }
+}
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--bg); color:var(--ink); font:18px/1.62 var(--serif);
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; overflow-x:hidden; }
+.wrap { max-width:680px; margin:0 auto;
+  padding:max(30px, calc(env(safe-area-inset-top) + 14px)) max(var(--pad), env(safe-area-inset-right))
+          calc(96px + env(safe-area-inset-bottom)) max(var(--pad), env(safe-area-inset-left)); }
+a { color:inherit; text-decoration-color:var(--rule); text-underline-offset:3px; text-decoration-thickness:1px; }
+.kicker { font:650 11px/1.2 var(--sans); letter-spacing:.13em; text-transform:uppercase; color:var(--mute); margin:0 0 10px; }
+.progress { position:fixed; inset:0 0 auto 0; height:3px; z-index:20; background:var(--warm); transform-origin:0 50%; transform:scaleX(0); }
+
+header .brand { display:flex; align-items:center; gap:8px; font:650 12px/1 var(--sans); letter-spacing:.16em; text-transform:uppercase; color:var(--acc); margin:0; }
+header .brand::before { content:""; width:18px; height:18px; border-radius:50%;
+  background:radial-gradient(circle at 50% 120%, var(--warm) 0 45%, transparent 46%), var(--acc-soft); box-shadow:inset 0 0 0 1px var(--rule); }
+header h1 { font-size:42px; line-height:1.06; margin:14px 0 10px; font-weight:650; letter-spacing:-.025em; }
+.greet { margin:0; color:var(--soft); font-size:18px; line-height:1.5; font-style:italic; }
+.bar { display:flex; flex-wrap:wrap; gap:6px; margin-top:14px; }
+.bar span { font:600 12px/1 var(--sans); color:var(--soft); background:var(--card); border:1px solid var(--rule); border-radius:99px; padding:7px 11px; }
+
+.cards { display:grid; gap:10px; margin:22px 0 0; }
+.cards.n2 { grid-template-columns:1fr 1fr; }
+.card { background:var(--card); border:1px solid var(--rule); border-radius:var(--r); padding:15px 16px 13px; box-shadow:var(--shadow); position:relative; overflow:hidden; }
+.card .big { font:650 28px/1.1 var(--sans); letter-spacing:-.02em; font-variant-numeric:tabular-nums; display:flex; align-items:center; gap:8px; }
+.card .wi { font-size:24px; }
+.card .cap { margin:6px 0 0; font:12.5px/1.4 var(--sans); color:var(--mute); }
+.up { color:var(--up); } .down { color:var(--down); }
+.spark { display:block; width:100%; height:30px; margin-top:8px; }
+.spark .ln { fill:none; stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round; vector-effect:non-scaling-stroke; }
+.spark.up .ln { stroke:var(--up); } .spark.down .ln { stroke:var(--down); }
+.spark .fill { opacity:.12; } .spark.up .fill { fill:var(--up); } .spark.down .fill { fill:var(--down); }
+.spark.up .dot { fill:var(--up); } .spark.down .dot { fill:var(--down); }
+
+.top { background:var(--card); border:1px solid var(--rule); border-radius:var(--r); padding:20px 20px 6px; margin:12px 0 0; box-shadow:var(--shadow); }
+.top ol { margin:0; padding:0; list-style:none; counter-reset:t; }
+.top li { counter-increment:t; position:relative; padding:0 0 14px 34px; font-size:17.5px; line-height:1.48; }
+.top li::before { content:counter(t); position:absolute; left:0; top:-1px; font:650 23px/1 var(--serif); color:var(--warm); }
+.top a { text-decoration:none; }
+
+.nav { position:sticky; top:0; z-index:10; display:flex; gap:7px; overflow-x:auto; scroll-snap-type:x proximity; scroll-padding-inline:var(--pad);
+  padding:calc(env(safe-area-inset-top) + 10px) var(--pad) 10px; margin:18px calc(-1 * var(--pad)) 0;
+  background:color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter:saturate(1.5) blur(14px); -webkit-backdrop-filter:saturate(1.5) blur(14px);
+  scrollbar-width:none; mask-image:linear-gradient(90deg, #000 88%, transparent); -webkit-mask-image:linear-gradient(90deg, #000 88%, transparent); }
+.nav::-webkit-scrollbar { display:none; }
+.nav a { flex:none; scroll-snap-align:start; display:flex; align-items:center; gap:6px; font:600 13.5px/1 var(--sans); padding:10px 13px; border-radius:99px; border:1px solid var(--rule);
+  text-decoration:none; color:var(--soft); background:var(--card); }
+.nav a span { color:var(--a); }
+.nav a em { font-style:normal; font-weight:500; color:var(--mute); font-size:12px; }
+.nav a.on { border-color:var(--a); color:var(--a); background:color-mix(in srgb, var(--a) 9%, var(--card)); }
+
+.sec { margin-top:30px; scroll-margin-top:70px; }
+.sec h2 { display:flex; align-items:center; gap:9px; font:700 13px/1 var(--sans); letter-spacing:.13em;
+  text-transform:uppercase; color:var(--a); margin:0 0 12px 4px; }
+.ic { font-size:15px; }
+.item { background:var(--card); border:1px solid var(--rule); border-radius:var(--r); padding:16px 18px 10px; margin-bottom:12px;
+  box-shadow:var(--shadow); scroll-margin-top:70px; border-top:3px solid var(--a); }
+.item .src { font:650 12px/1.3 var(--sans); color:var(--a); margin:0 0 8px; letter-spacing:.01em; }
+.item .src a { color:var(--mute); font-weight:500; }
+.item h3 { font-size:21.5px; line-height:1.27; margin:0 0 9px; font-weight:650; letter-spacing:-.012em; }
+.item h3 a { text-decoration:none; }
+.item .sum { margin:0 0 10px; color:var(--soft); }
+.thumb { float:right; position:relative; width:112px; margin:2px 0 8px 14px; border-radius:10px; overflow:hidden; aspect-ratio:16/9; background:var(--rule); }
+.thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+.thumb .play { position:absolute; inset:0; display:grid; place-items:center; color:#fff; font-size:15px; text-shadow:0 1px 6px rgba(0,0,0,.6); }
+.item:target { box-shadow:0 0 0 2px var(--a), var(--shadow); }
+.take { clear:both; margin:4px 0 12px; padding:12px 14px 12px 30px; background:color-mix(in srgb, var(--a) 7%, var(--card)); border-radius:12px; color:var(--soft); font-size:16px; line-height:1.52; }
+.take li { margin:4px 0; } .take li::marker { color:var(--a); }
+.orig { clear:both; margin:0 0 6px; font:italic 13px/1.45 var(--sans); color:var(--mute); }
+.row { clear:both; display:flex; align-items:center; justify-content:space-between; gap:10px; border-top:1px solid var(--rule); margin:6px -4px 0; padding-top:6px; }
+.open { font:650 14px/1 var(--sans); color:var(--a); text-decoration:none; padding:10px 4px; }
+
+.vote { display:inline-flex; gap:4px; flex:none; }
+.vote button { width:40px; height:36px; border-radius:10px; border:1px solid transparent; background:transparent; font-size:17px; line-height:1;
+  cursor:pointer; filter:grayscale(1); opacity:.5; transition:transform .12s, opacity .12s, filter .12s, background .12s; }
+.vote button:active { transform:scale(.9); }
+.vote button.on { filter:none; opacity:1; background:var(--acc-soft); border-color:var(--rule); }
+
+.also { margin-top:30px; background:var(--card); border:1px solid var(--rule); border-radius:var(--r); padding:0 16px 0 18px; box-shadow:var(--shadow); }
+.also summary { cursor:pointer; padding:18px 0; font:700 13px/1 var(--sans); letter-spacing:.13em; text-transform:uppercase; color:var(--acc); list-style:none; }
+.also summary::-webkit-details-marker { display:none; }
+.also summary::after { content:"＋"; float:right; color:var(--mute); }
+.also[open] summary::after { content:"－"; }
+.also summary span { color:var(--mute); margin-left:6px; }
+.also ul { margin:0 0 10px; padding:0; list-style:none; }
+.also li { display:flex; align-items:center; gap:6px; border-top:1px solid var(--rule); }
+.also li > a { flex:1; padding:12px 0; font-size:16px; line-height:1.48; color:var(--soft); text-decoration:none; }
+.also li b { display:block; font:650 12px/1.3 var(--sans); color:var(--ink); margin-bottom:2px; }
+.also .vote button { width:34px; }
+
+.passage { margin-top:36px; padding:24px 22px 22px; border-radius:var(--r); background:linear-gradient(160deg, color-mix(in srgb, #6b4b8a 10%, var(--card)), var(--card) 60%);
+  border:1px solid var(--rule); box-shadow:var(--shadow); }
+.ptext { margin:0; font-size:19px; line-height:1.6; }
+.ptext::first-letter { float:left; font:650 52px/.86 var(--serif); margin:6px 8px 0 0; color:var(--warm); }
+.anchor { display:grid; grid-template-columns:1fr 1fr; gap:26px; margin-top:12px; padding:22px; border-radius:var(--r); background:var(--card); border:1px solid var(--rule); box-shadow:var(--shadow); }
+blockquote { margin:0; font-size:20px; line-height:1.45; font-style:italic; }
+blockquote::before { content:"“"; display:block; font:650 44px/0.6 var(--serif); color:var(--warm); margin:10px 0 4px; }
+.by { margin:10px 0 8px; font:650 13px var(--sans); color:var(--soft); }
+.mm { font-size:20px; font-weight:650; margin:0 0 6px; line-height:1.3; }
+.ctx { margin:0; font-size:15.5px; line-height:1.58; color:var(--soft); }
+.spot { margin-top:12px; padding:20px 22px; border-radius:var(--r); border:1px dashed var(--rule); }
+.snip { display:flex; gap:8px; align-items:center; margin-top:12px; }
+.snip code { flex:1; min-width:0; overflow-x:auto; white-space:pre; font:12.5px/1.5 ui-monospace, Consolas, monospace; background:var(--acc-soft); padding:9px 10px; border-radius:8px; }
+.snip .add { display:inline-block; font:650 14px var(--sans); text-decoration:none; border-radius:8px; padding:11px 16px; background:var(--acc); color:var(--bg); }
+.hint { font:12px var(--sans); color:var(--mute); margin:8px 0 0; }
+.quiet { font-style:italic; color:var(--mute); margin-top:30px; }
+
+.send { position:fixed; left:50%; bottom:calc(16px + env(safe-area-inset-bottom)); z-index:30; transform:translate(-50%, 140%);
+  display:flex; align-items:center; gap:10px; padding:13px 20px; border-radius:99px; border:0; background:var(--ink); color:var(--bg);
+  font:650 15px/1 var(--sans); box-shadow:0 10px 30px -8px rgba(0,0,0,.45); cursor:pointer; transition:transform .25s cubic-bezier(.2,.9,.3,1.2); white-space:nowrap; }
+.send.show { transform:translate(-50%, 0); }
+.send b { background:var(--warm); color:#fff; border-radius:99px; min-width:22px; padding:4px 7px; font-size:12px; text-align:center; }
+
+.foot { margin-top:40px; padding-top:16px; border-top:1px solid var(--rule); font:13px/1.5 var(--sans); color:var(--mute); }
+.arch { display:flex; gap:10px; margin-bottom:14px; }
+.arch a { color:var(--acc); text-decoration:none; font-weight:650; padding:10px 14px; border:1px solid var(--rule); border-radius:99px; background:var(--card); }
+.foot details summary { cursor:pointer; list-style:none; }
+.foot details summary::-webkit-details-marker { display:none; }
+.foot ul { margin:6px 0; padding-left:18px; }
+.foot li.fail b { color:var(--down); } .foot li.warn b { color:var(--warm); }
+.hl { margin:0; font-weight:650; } .hl.ok { color:var(--up); } .hl.warn { color:var(--warm); }
+.stats { margin:6px 0 0; }
+@media (max-width:560px) {
+  :root { --pad:14px; --r:16px; }
+  body { font-size:17px; line-height:1.58; }
+  header h1 { font-size:36px; }
+  .greet { font-size:17px; }
+  .item { padding:15px 15px 8px; }
+  .item h3 { font-size:19.5px; }
+  .thumb { width:96px; margin-left:12px; }
+  .take { font-size:15.5px; }
+  .anchor { grid-template-columns:1fr; gap:22px; }
+  .card .big { font-size:24px; }
+  .ptext { font-size:18px; }
+}
+@media (max-width:360px) { .cards.n2 { grid-template-columns:1fr; } }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .send { transition:none; } }
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<div class="wrap">
+<header>
+  <p class="brand">Morning Brief</p>
+  <h1>Friday, December 18</h1>
+  <p class="greet">Congress overrode Trump&#x27;s veto on a second Epstein files law, Alex Foxen won the $8M WSOP Paradise main event, and Anthropic released an AI-generated catalog of biology conjectures.</p>
+  <div class="bar"><span>4 min read</span><span>6 stories</span><span>5 quick hits</span></div>
+</header>
+<section class="cards n1">
+  <div class="card btc">
+    <p class="kicker">Bitcoin</p>
+    <div class="big" id="btc-p">$44,663</div>
+    <p class="cap"><span id="btc-c"><span class="down">▼ 0.7%</span></span> 24h · <span class="down">▼ 3.9%</span> 7d</p>
+    <svg class="spark down" viewBox="0 0 132 36" width="132" height="36" preserveAspectRatio="none" aria-hidden="true"><polygon points="2,36 2.0,12.7 5.0,11.4 8.1,11.4 11.1,12.8 14.2,9.0 17.2,6.7 20.3,6.8 23.3,5.7 26.4,4.5 29.4,5.4 32.5,5.9 35.5,3.8 38.6,3.0 41.6,5.8 44.7,6.4 47.7,4.7 50.8,6.1 53.8,8.3 56.9,9.8 59.9,11.0 63.0,10.9 66.0,12.6 69.0,17.1 72.1,22.5 75.1,23.4 78.2,16.2 81.2,21.0 84.3,18.7 87.3,24.2 90.4,20.9 93.4,25.2 96.5,26.1 99.5,33.0 102.6,27.6 105.6,24.7 108.7,21.0 111.7,21.6 114.8,17.8 117.8,16.9 120.9,15.0 123.9,19.8 127.0,23.1 130.0,22.1 130,36" class="fill"/><polyline points="2.0,12.7 5.0,11.4 8.1,11.4 11.1,12.8 14.2,9.0 17.2,6.7 20.3,6.8 23.3,5.7 26.4,4.5 29.4,5.4 32.5,5.9 35.5,3.8 38.6,3.0 41.6,5.8 44.7,6.4 47.7,4.7 50.8,6.1 53.8,8.3 56.9,9.8 59.9,11.0 63.0,10.9 66.0,12.6 69.0,17.1 72.1,22.5 75.1,23.4 78.2,16.2 81.2,21.0 84.3,18.7 87.3,24.2 90.4,20.9 93.4,25.2 96.5,26.1 99.5,33.0 102.6,27.6 105.6,24.7 108.7,21.0 111.7,21.6 114.8,17.8 117.8,16.9 120.9,15.0 123.9,19.8 127.0,23.1 130.0,22.1" class="ln"/><circle cx="130.0" cy="22.1" r="2.6" class="dot"/></svg>
+  </div></section>
+<section class="top"><p class="kicker">If you read nothing else</p><ol><li><a href="#r39">A veto override is rare. Congress has now forced a second Epstein transparency law over the president&#x27;s objection.</a></li><li><a href="#r23">Claude agents produced tens of thousands of candidate biology discoveries. Anthropic is funding up to $100M to test the best ones.</a></li><li><a href="#r64">Foxen&#x27;s $8M win clinched WSOP Player of the Year and moved him to the top of the WSOP all-time earnings list.</a></li></ol></section>
+<nav class="nav" aria-label="Sections"><a href="#s-news" style="--a:#38506b;--ad:#a3b9d3"><span>◉</span>World &amp; Markets<em>1</em></a><a href="#s-poker" style="--a:#2d5b4f;--ad:#8fc2ad"><span>♠</span>Poker<em>4</em></a><a href="#s-ai" style="--a:#4a4f9c;--ad:#a9adf0"><span>◆</span>AI Capability<em>1</em></a></nav>
+<section class="sec" id="s-news" style="--a:#38506b;--ad:#a3b9d3"><h2><span class="ic">◉</span>World &amp; Markets</h2>
+<article class="item" id="r39">
+  <p class="src">BBC US &amp; Canada</p>
+  <h3><a href="https://www.bbc.co.uk/news/videos/c6vg2218y7zwo?at_medium=RSS&amp;at_campaign=rss">Congress overrides Trump&#x27;s veto of second Epstein transparency bill</a></h3>
+  <p class="sum">The House voted 415 to 5 and the Senate 98 to 1, far above the two-thirds needed, to override Trump&#x27;s veto. Trump vetoed the bill less than an hour before it would have become law without his signature. The law lets survivors, state attorneys and lawmakers sue the DOJ for failing to publish Epstein-related records. It also sets penalties for officials who knowingly withhold files and gives state and local prosecutors access to unredacted records. Attorney General Blanche said parts of the statute will be fought in court. Trump called it unconstitutional and said he would veto again. NPR reports this is the first veto override since January 2021.</p><ul class="take"><li>Vote counts: 415-5 in the House, 98-1 in the Senate</li><li>The DOJ plans to challenge parts of the law in court</li></ul>
+  <div class="row"><a class="open" href="https://www.bbc.co.uk/news/videos/c6vg2218y7zwo?at_medium=RSS&amp;at_campaign=rss">Read →</a><span class="vote" data-src="BBC US &amp; Canada" data-title="A rare rebuke: Congress overrides Trump&#x27;s veto on Epstein files bill"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article></section><section class="sec" id="s-poker" style="--a:#2d5b4f;--ad:#8fc2ad"><h2><span class="ic">♠</span>Poker</h2>
+<article class="item" id="r64">
+  <p class="src">CardPlayer News</p>
+  <h3><a href="https://www.cardplayer.com/poker-news/1803900-alex-foxen-wins-wsop-paradise-super-main-event-for-8-million">Alex Foxen wins $8M WSOP Paradise Super Main Event and clinches Player of the Year</a></h3>
+  <p class="sum">Foxen beat 2,033 entries in the $26K event, whose $50M guarantee was met with a $50.8M prize pool. He won with pocket aces on the final hand. The win gave him his fifth bracelet and six titles in 2026. It also clinched WSOP POY and took him past Daniel Negreanu for first on the WSOP earnings list, with $31.9M. He now has about $74.2M in lifetime earnings and a 1,851-point lead in the Card Player POY race.</p>
+  <div class="row"><a class="open" href="https://www.cardplayer.com/poker-news/1803900-alex-foxen-wins-wsop-paradise-super-main-event-for-8-million">Read →</a><span class="vote" data-src="CardPlayer News" data-title="Alex Foxen Wins WSOP Paradise Super Main Event For $8 Million"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article>
+<article class="item" id="r78">
+  <p class="src">PokerNews</p>
+  <h3><a href="https://www.pokernews.com/strategy/jeremy-becker-adrian-mateos-hero-call-gto-wizard-53036.htm?utm_medium=feed&amp;utm_campaign=homefeed&amp;utm_source=rss">GTO Wizard breakdown: Becker&#x27;s three-handed hero call against Mateos was correct preflop and on the turn</a></h3>
+  <p class="sum">Three-handed at the Poker Masters, Mateos (57.5bb) played 10-4 suited against Becker (28bb) with K-8 suited. The solver agreed with both preflop plays. Mateos&#x27;s half-pot flop bet was a small error, costing about $30 in EV, because the solver prefers 25% or pot-size bets on that flop. Becker&#x27;s bubble factor was 1.18 and his risk premium was 4.2%, which is less pressure than you might expect. On the turn the solver calls with every eight-x hand, and Mateos had turned trips. Becker&#x27;s tournament-ending call was a reasonable result of a close spot.</p>
+  <div class="row"><a class="open" href="https://www.pokernews.com/strategy/jeremy-becker-adrian-mateos-hero-call-gto-wizard-53036.htm?utm_medium=feed&amp;utm_campaign=homefeed&amp;utm_source=rss">Read →</a><span class="vote" data-src="PokerNews" data-title="Was Jeremy Becker&#x27;s Tournament-Ending Hero Call GTO Approved?"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article>
+<article class="item" id="r69">
+  <p class="src">PokerNews</p>
+  <h3><a href="https://www.pokernews.com/news/2026/12/first-new-york-city-poker-room-grand-opening-53045.htm?utm_medium=feed&amp;utm_campaign=homefeed&amp;utm_source=rss">New York City&#x27;s first legal casino poker room opens at Resorts World</a></h3>
+  <p class="sum">Resorts World NYC opened with 40 tables and plans to add a few more. The lowest game is $2/$5 NLHE, with no $1/$2 or $1/$3. Rake is 10% up to $10, rising to $11 on pots of $200-$299 and $12 on pots of $300 or more. Time rake is $25 per half hour. That is higher than Borgata but, the report says, lower than what underground clubs take. Tournaments are expected in February.</p>
+  <div class="row"><a class="open" href="https://www.pokernews.com/news/2026/12/first-new-york-city-poker-room-grand-opening-53045.htm?utm_medium=feed&amp;utm_campaign=homefeed&amp;utm_source=rss">Read →</a><span class="vote" data-src="PokerNews" data-title="First Legal Poker Room in New York City History Opens to Packed House"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article>
+<article class="item" id="r63">
+  <p class="src">CardPlayer News</p>
+  <h3><a href="https://www.cardplayer.com/poker-news/1800760-24-states-sue-goverment-commission-over-prediction-market-gambling">24 state attorneys general sue the CFTC over a rule covering sports event contracts</a></h3>
+  <p class="sum">A bipartisan group led by Ohio, New York and Tennessee says the CFTC lacks authority over sports betting and violated the Administrative Procedure Act. Massachusetts&#x27; highest court separately upheld an injunction against Kalshi-style sports contracts. It ruled they are not swaps under Dodd-Frank. A New York City study found 10.5% of Kalshi customers in the city were under 21, and that this group accounted for about 17% of net losses, or $8.9M.</p>
+  <div class="row"><a class="open" href="https://www.cardplayer.com/poker-news/1800760-24-states-sue-goverment-commission-over-prediction-market-gambling">Read →</a><span class="vote" data-src="CardPlayer News" data-title="24 States Sue Goverment Commission Over Prediction Market Gambling"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article></section><section class="sec" id="s-ai" style="--a:#4a4f9c;--ad:#a9adf0"><h2><span class="ic">◆</span>AI Capability</h2>
+<article class="item" id="r23">
+  <p class="src">Anthropic News</p>
+  <h3><a href="https://www.anthropic.com/conjectures">Anthropic&#x27;s Claude agents generated a catalog of candidate biology discoveries, with $100M in grants</a></h3>
+  <p class="sum">Teams of thousands of Claude agents searched public genomics and protein data for two months. They produced tens of thousands of candidate discoveries, and Anthropic published several hundred curated ones as Claude Conjectures. Examples include genetic codes read eight letters at a time instead of three, a possible natural gene editor, and a new family of olfactory receptors that might explain why sharks smell so well. Agents critiqued, reproduced and graded each other&#x27;s leads, and human scientists refined the survivors. Anthropic&#x27;s own lab has preliminary supporting evidence for four of them. It is offering up to $100M in grants and has open-sourced a protein-shape matching algorithm, VIA-align. Its scientists say they would normally be lucky to produce a handful of ideas this strong in a year.</p>
+  <div class="row"><a class="open" href="https://www.anthropic.com/conjectures">Read →</a><span class="vote" data-src="Anthropic News" data-title="Introducing Claude Conjectures"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article></section>
+<details class="also"><summary>Quick hits <span>5</span></summary><ul><li><a href="https://www.bbc.co.uk/news/articles/c5y4jj91yrlyo?at_medium=RSS&amp;at_campaign=rss"><b>BBC World</b>The Bank of Japan raised rates for the third time this year, its most hikes in a year since 1989.</a><span class="vote" data-src="BBC World" data-title="Japan lifts interest rate again, ending the year with most hikes since 1989"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></li><li><a href="https://www.npr.org/2026/12/17/g-s1-160040/eu-fines-tiktok"><b>NPR News</b>The EU fined TikTok a record 1.9 billion euros ($2B) over addictive design and demanded changes such as removing infinite scroll and autoplay.</a><span class="vote" data-src="NPR News" data-title="The EU fines TikTok $2 billion over its &#x27;addictive&#x27; design"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></li><li><a href="https://bitcoinmagazine.com/videos/joe-consorti-fed-risks-massive-policy-error-bitcoin-to-be-the-fastest-horse-in-2027"><b>Bitcoin Magazine</b>Joe Consorti argues the Fed risks a policy error by hiking rates against oil-driven inflation, and that Bitcoin would be the fastest horse in 2027.</a><span class="vote" data-src="Bitcoin Magazine" data-title="Joe Consorti: Fed Risks Massive Policy Error – Bitcoin to be the “Fastest Horse” in 2027"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></li><li><a href="https://www.youtube.com/watch?v=yHXEUfKVeKg"><b>Daily Stoic</b>Daily Stoic, citing Marcus Aurelius: annoying people are a statistical certainty, so meeting one should not surprise or upset you.</a><span class="vote" data-src="Daily Stoic" data-title="Stop Letting Other People&#x27;s Behavior Ruin Your Day"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></li><li><a href="https://www.youtube.com/watch?v=Ofs5Przv58Q"><b>GTO Wizard</b>Espen reviews five hands from Triton and EPT, with solver checks. One example: at 300bb deep, suited hands gain value and offsuit hands like A9o fold.</a><span class="vote" data-src="GTO Wizard" data-title="Espen&#x27;s Best Plays of 2026"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></li></ul></details>
+
+<section class="passage">
+  <p class="kicker">Daily Stoic reading · Looking past the ordinary ritual</p>
+  <p class="ptext">XXIII. By one action judge of the rest: this bathing which usually takes up so much of our time, what is it? Oil, sweat, filth; or the sordes of the body: an excrementitious viscosity, the excrements of oil and other ointments used about the body, and mixed with the sordes of the body: all base and loathsome. And such almost is every part of our life; and every worldly object.</p>
+  <p class="by">— Marcus Aurelius, Meditations (tr. George Long)</p>
+  <p class="ctx">Marcus asks you to describe an everyday habit in plain physical terms, stripped of its comfort and routine: bathing is just oil, sweat and grime washed off the body. He applies the same test to most of life and worldly possessions, a deliberate deflation of what we usually find appealing. For a poker player, this is a reminder to describe a session or a bankroll swing in flat, unglamorous terms, so that neither a big win nor a bad beat gets to set your mood or your next decision.</p>
+</section>
+<section class="anchor">
+  <div>
+    <p class="kicker">Quote</p>
+    <blockquote>Watch your thoughts, they become words; watch your words, they become actions; watch your actions, they become habits; watch your habits, they become character; watch your character, it becomes your destiny.</blockquote>
+    <p class="by">— Frank Outlaw (commonly misattributed to Lao Tzu)</p>
+    <p class="ctx">Actually from a 1970s American supermarket executive. The chain of causation holds regardless of source.</p>
+  </div>
+  <div>
+    <p class="kicker">Mental model · Business/Risk</p>
+    <p class="mm">Margin of Safety</p>
+    <p class="ctx">Ben Graham&#x27;s principle: buy with enough buffer that you&#x27;re right even if you&#x27;re somewhat wrong. Applied to bridge engineering: engineers specify 4x the load the bridge will ever see. Applied to life: leave room for error — in financial reserves, in timing, in relationships. The world is less predictable than we think.</p>
+  </div>
+</section>
+
+<section class="spot">
+  <p class="kicker">Channel spotlight · 1 day left</p>
+  <p class="mm"><a href="https://www.youtube.com/channel/UC4J94MYVPFpP1FGBxEn5chA">Ylhrurcjglshjdc Dg</a></p>
+  <p class="ctx">Your Bitcoin viewing leans toward Saylor&#x27;s corporate-treasury thesis and Lyn Alden&#x27;s macro analysis. Andreas covers the other pillars: self-custody, censorship resistance, how the protocol actually works, and the ethics of sound money. He teaches in solo talks, Q&amp;As and long-form interviews, and he explains hard technical and monetary ideas clearly without price talk. That gives you a first-principles view of why Bitcoin matters, which complements the market-focused takes you already follow.</p>
+  <div class="snip"><a class="add" href="https://github.com/msusyr24/morning-brief/issues/new?title=Add+channel%3A+Ylhrurcjglshjdc+Dg&amp;body=Tap+Submit+and+this+channel+is+added+to+your+brief.%0A%0Aid%3A+UC4J94MYVPFpP1FGBxEn5chA" target="_blank" rel="noopener">+ Add to my channels</a></div>
+  <p class="hint">Opens a pre-filled GitHub issue. Tap Submit and it's added automatically.</p>
+</section>
+
+<footer class="foot">
+  <nav class="arch"><a href="2026-12-17.html">← Yesterday</a><a href="./">All briefs</a></nav>
+  <details><summary class="hl warn">● 1 source issue · 60 OK</summary><ul><li class="fail"><b>r/poker (top today)</b> — proxy HTTP 404, direct HTTP 404</li></ul></details>
+  <p class="stats">105 new items scanned · 10 read in full · 52k in / 4k out tokens · 1m51s</p>
+</footer>
+</div>
+<button type="button" class="send" id="send">Send feedback <b id="send-n">0</b></button>
+<script>
+(function () {
+  var REPO = "msusyr24/morning-brief", DAY = "2026-12-18", KEY = 'brief-votes';
+
+  // live BTC price
+  var p = document.getElementById('btc-p');
+  if (p) fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true')
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var v = d.bitcoin.usd, c = d.bitcoin.usd_24h_change;
+      p.textContent = '$' + Math.round(v).toLocaleString('en-US');
+      document.getElementById('btc-c').innerHTML = '<span class="' + (c >= 0 ? 'up' : 'down') + '">' + (c >= 0 ? '▲ ' : '▼ ') + Math.abs(c).toFixed(1) + '%</span>';
+    }).catch(function () {});
+
+  // reading progress + active section pill
+  var prog = document.getElementById('prog'), pills = document.querySelectorAll('.nav a'), secs = document.querySelectorAll('.sec');
+  function onScroll() {
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    prog.style.transform = 'scaleX(' + (max > 0 ? h.scrollTop / max : 0) + ')';
+    var cur = null;
+    secs.forEach(function (s) { if (s.getBoundingClientRect().top < 120) cur = s.id; });
+    pills.forEach(function (a) {
+      var on = a.getAttribute('href') === '#' + cur;
+      if (on && !a.classList.contains('on')) a.scrollIntoView({inline: 'nearest', block: 'nearest'});
+      a.classList.toggle('on', on);
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive: true}); onScroll();
+
+  // thumbs up / down -> GitHub issue
+  var votes = {};
+  try { votes = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(votes)); } catch (e) {} }
+  function id(el) { return el.dataset.src + '|' + el.dataset.title; }
+  var send = document.getElementById('send'), sendN = document.getElementById('send-n');
+  function refresh() {
+    var n = Object.keys(votes).length;
+    sendN.textContent = n; send.classList.toggle('show', n > 0 && !!REPO);
+    document.querySelectorAll('.vote').forEach(function (el) {
+      var v = votes[id(el)];
+      el.querySelector('.up').classList.toggle('on', !!v && v.v > 0);
+      el.querySelector('.dn').classList.toggle('on', !!v && v.v < 0);
+    });
+  }
+  document.querySelectorAll('.vote button').forEach(function (btn) {
+    btn.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      var el = btn.parentNode, k = id(el), v = btn.classList.contains('up') ? 1 : -1;
+      if (votes[k] && votes[k].v === v) delete votes[k];
+      else votes[k] = {v: v, s: el.dataset.src, t: el.dataset.title};
+      if (navigator.vibrate) navigator.vibrate(8);
+      save(); refresh();
+    });
+  });
+  send.addEventListener('click', function () {
+    var lines = Object.keys(votes).map(function (k) {
+      var v = votes[k]; return (v.v > 0 ? '+' : '-') + ' | ' + v.s.replace(/\|/g, '/') + ' | ' + v.t.replace(/\|/g, '/');
+    });
+    var url = 'https://github.com/' + REPO + '/issues/new?title=' + encodeURIComponent('Brief feedback ' + DAY) +
+      '&body=' + encodeURIComponent(lines.join('\n') + '\n\n(Tap Submit. The next brief learns from these.)');
+    votes = {}; save(); refresh();
+    window.open(url, '_blank');
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
