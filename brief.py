@@ -99,6 +99,7 @@ YOUTUBE_CHANNELS = {
     "Daily Stoic": "UCkUaT0T03TJvafYkfATM2Ag",
     "Sam Harris (Making Sense)": "UCNAxrHudMfdzNi6NxruKPLw",
     "Einzelgänger": "UCI8iQa1hv7oV_Z8D35vVuSg",
+    "Two Minute Papers": "UCbfYPyITQ-7l4upoX8nvctg",
 }
 LONG_FORM_CHANNELS = {"Joe Rogan", "Lex Fridman"}  # longer transcript excerpts
 
