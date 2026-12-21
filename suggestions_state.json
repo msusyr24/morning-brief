@@ -1,11 +1,11 @@
 {
   "current_suggestion": {
-    "channel_name": "Two Minute Papers",
-    "channel_id": "UCbfYPyITQ-7l4upoX8nvctg",
-    "youtube_handle": "@TwoMinutePapers",
-    "pitch": "Dr. K\u00e1roly Zsolnai-Feh\u00e9r covers new AI and graphics research in short solo videos, focused on what a new technique can newly do (video generation, simulation, image and 3D synthesis). That is a different view from AI Explained and the interview-heavy channels you follow, which mostly cover model releases and big-picture debates. Each video is about 5-10 minutes with visual demos and no infrastructure or dev-tooling talk, so it works as a quick check on the one or two capability jumps that matter."
+    "channel_name": "Pursuit of Wonder",
+    "channel_id": "UCJ24N4O0bP7LGLBDvye7oCA",
+    "youtube_handle": "@PursuitofWonder",
+    "pitch": "This is a solo essay channel on the big questions: meaning, consciousness, mortality, and how to live under uncertainty. It widens your Stoicism and mental-models interest beyond the Aurelius/Seneca canon and Einzelg\u00e4nger's solitude angle, adding existential and scientific perspectives on why we think and feel the way we do. Videos run roughly 10-30 minutes, are carefully scripted and visually calm, and suit the 'essays worth sitting with' slot better than the podcast circuit does."
   },
-  "shown_count": 2,
+  "shown_count": 1,
   "history": [
     "Brad Kearns",
     "Dr. Layne Norton",
@@ -98,6 +98,8 @@
     "Veritasium",
     "3Blue1Brown",
     "Ylhrurcjglshjdc Dg",
-    "Two Minute Papers"
+    "Two Minute Papers",
+    "Two Minute Papers",
+    "Pursuit of Wonder"
   ]
 }
