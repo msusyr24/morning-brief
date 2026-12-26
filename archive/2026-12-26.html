@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15140f" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Brief">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<title>Morning Brief · Saturday, December 26</title>
+<style>
+:root {
+  --bg:#f5f2ea; --card:#fffdf8; --ink:#1d1b17; --soft:#47433b; --mute:#837d71; --rule:#e6e0d3;
+  --acc:#2d5b4f; --acc-soft:#e6eee8; --warm:#b4691a; --up:#2e7d4f; --down:#b8402f;
+  --serif: "Iowan Old Style", "Charter", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, Roboto, sans-serif;
+  --shadow: 0 1px 2px rgba(40,30,10,.05), 0 8px 24px -14px rgba(40,30,10,.22);
+  --r: 18px; --pad: 20px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#13120e; --card:#1c1a15; --ink:#efeadd; --soft:#cdc6b6; --mute:#8f887a; --rule:#2f2c26;
+    --acc:#8fc2ad; --acc-soft:#1f2a25; --warm:#e0a15a; --up:#6cc28e; --down:#e57f6c;
+    --shadow: 0 1px 2px rgba(0,0,0,.35), 0 10px 28px -16px rgba(0,0,0,.7);
+  }
+  .sec, .nav a { --a: var(--ad) !important; }
+}
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--bg); color:var(--ink); font:18px/1.62 var(--serif);
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; overflow-x:hidden; }
+.wrap { max-width:680px; margin:0 auto;
+  padding:max(30px, calc(env(safe-area-inset-top) + 14px)) max(var(--pad), env(safe-area-inset-right))
+          calc(96px + env(safe-area-inset-bottom)) max(var(--pad), env(safe-area-inset-left)); }
+a { color:inherit; text-decoration-color:var(--rule); text-underline-offset:3px; text-decoration-thickness:1px; }
+.kicker { font:650 11px/1.2 var(--sans); letter-spacing:.13em; text-transform:uppercase; color:var(--mute); margin:0 0 10px; }
+.progress { position:fixed; inset:0 0 auto 0; height:3px; z-index:20; background:var(--warm); transform-origin:0 50%; transform:scaleX(0); }
+
+header .brand { display:flex; align-items:center; gap:8px; font:650 12px/1 var(--sans); letter-spacing:.16em; text-transform:uppercase; color:var(--acc); margin:0; }
+header .brand::before { content:""; width:18px; height:18px; border-radius:50%;
+  background:radial-gradient(circle at 50% 120%, var(--warm) 0 45%, transparent 46%), var(--acc-soft); box-shadow:inset 0 0 0 1px var(--rule); }
+header h1 { font-size:42px; line-height:1.06; margin:14px 0 10px; font-weight:650; letter-spacing:-.025em; }
+.greet { margin:0; color:var(--soft); font-size:18px; line-height:1.5; font-style:italic; }
+.bar { display:flex; flex-wrap:wrap; gap:6px; margin-top:14px; }
+.bar span { font:600 12px/1 var(--sans); color:var(--soft); background:var(--card); border:1px solid var(--rule); border-radius:99px; padding:7px 11px; }
+
+.cards { display:grid; gap:10px; margin:22px 0 0; }
+.cards.n2 { grid-template-columns:1fr 1fr; }
+.card { background:var(--card); border:1px solid var(--rule); border-radius:var(--r); padding:15px 16px 13px; box-shadow:var(--shadow); position:relative; overflow:hidden; }
+.card .big { font:650 28px/1.1 var(--sans); letter-spacing:-.02em; font-variant-numeric:tabular-nums; display:flex; align-items:center; gap:8px; }
+.card .wi { font-size:24px; }
+.card .cap { margin:6px 0 0; font:12.5px/1.4 var(--sans); color:var(--mute); }
+.up { color:var(--up); } .down { color:var(--down); }
+.spark { display:block; width:100%; height:30px; margin-top:8px; }
+.spark .ln { fill:none; stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round; vector-effect:non-scaling-stroke; }
+.spark.up .ln { stroke:var(--up); } .spark.down .ln { stroke:var(--down); }
+.spark .fill { opacity:.12; } .spark.up .fill { fill:var(--up); } .spark.down .fill { fill:var(--down); }
+.spark.up .dot { fill:var(--up); } .spark.down .dot { fill:var(--down); }
+
+.top { background:var(--card); border:1px solid var(--rule); border-radius:var(--r); padding:20px 20px 6px; margin:12px 0 0; box-shadow:var(--shadow); }
+.top ol { margin:0; padding:0; list-style:none; counter-reset:t; }
+.top li { counter-increment:t; position:relative; padding:0 0 14px 34px; font-size:17.5px; line-height:1.48; }
+.top li::before { content:counter(t); position:absolute; left:0; top:-1px; font:650 23px/1 var(--serif); color:var(--warm); }
+.top a { text-decoration:none; }
+
+.nav { position:sticky; top:0; z-index:10; display:flex; gap:7px; overflow-x:auto; scroll-snap-type:x proximity; scroll-padding-inline:var(--pad);
+  padding:calc(env(safe-area-inset-top) + 10px) var(--pad) 10px; margin:18px calc(-1 * var(--pad)) 0;
+  background:color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter:saturate(1.5) blur(14px); -webkit-backdrop-filter:saturate(1.5) blur(14px);
+  scrollbar-width:none; mask-image:linear-gradient(90deg, #000 88%, transparent); -webkit-mask-image:linear-gradient(90deg, #000 88%, transparent); }
+.nav::-webkit-scrollbar { display:none; }
+.nav a { flex:none; scroll-snap-align:start; display:flex; align-items:center; gap:6px; font:600 13.5px/1 var(--sans); padding:10px 13px; border-radius:99px; border:1px solid var(--rule);
+  text-decoration:none; color:var(--soft); background:var(--card); }
+.nav a span { color:var(--a); }
+.nav a em { font-style:normal; font-weight:500; color:var(--mute); font-size:12px; }
+.nav a.on { border-color:var(--a); color:var(--a); background:color-mix(in srgb, var(--a) 9%, var(--card)); }
+
+.sec { margin-top:30px; scroll-margin-top:70px; }
+.sec h2 { display:flex; align-items:center; gap:9px; font:700 13px/1 var(--sans); letter-spacing:.13em;
+  text-transform:uppercase; color:var(--a); margin:0 0 12px 4px; }
+.ic { font-size:15px; }
+.item { background:var(--card); border:1px solid var(--rule); border-radius:var(--r); padding:16px 18px 10px; margin-bottom:12px;
+  box-shadow:var(--shadow); scroll-margin-top:70px; border-top:3px solid var(--a); }
+.item .src { font:650 12px/1.3 var(--sans); color:var(--a); margin:0 0 8px; letter-spacing:.01em; }
+.item .src a { color:var(--mute); font-weight:500; }
+.item h3 { font-size:21.5px; line-height:1.27; margin:0 0 9px; font-weight:650; letter-spacing:-.012em; }
+.item h3 a { text-decoration:none; }
+.item .sum { margin:0 0 10px; color:var(--soft); }
+.thumb { float:right; position:relative; width:112px; margin:2px 0 8px 14px; border-radius:10px; overflow:hidden; aspect-ratio:16/9; background:var(--rule); }
+.thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+.thumb .play { position:absolute; inset:0; display:grid; place-items:center; color:#fff; font-size:15px; text-shadow:0 1px 6px rgba(0,0,0,.6); }
+.item:target { box-shadow:0 0 0 2px var(--a), var(--shadow); }
+.take { clear:both; margin:4px 0 12px; padding:12px 14px 12px 30px; background:color-mix(in srgb, var(--a) 7%, var(--card)); border-radius:12px; color:var(--soft); font-size:16px; line-height:1.52; }
+.take li { margin:4px 0; } .take li::marker { color:var(--a); }
+.orig { clear:both; margin:0 0 6px; font:italic 13px/1.45 var(--sans); color:var(--mute); }
+.row { clear:both; display:flex; align-items:center; justify-content:space-between; gap:10px; border-top:1px solid var(--rule); margin:6px -4px 0; padding-top:6px; }
+.open { font:650 14px/1 var(--sans); color:var(--a); text-decoration:none; padding:10px 4px; }
+
+.vote { display:inline-flex; gap:4px; flex:none; }
+.vote button { width:40px; height:36px; border-radius:10px; border:1px solid transparent; background:transparent; font-size:17px; line-height:1;
+  cursor:pointer; filter:grayscale(1); opacity:.5; transition:transform .12s, opacity .12s, filter .12s, background .12s; }
+.vote button:active { transform:scale(.9); }
+.vote button.on { filter:none; opacity:1; background:var(--acc-soft); border-color:var(--rule); }
+
+.also { margin-top:30px; background:var(--card); border:1px solid var(--rule); border-radius:var(--r); padding:0 16px 0 18px; box-shadow:var(--shadow); }
+.also summary { cursor:pointer; padding:18px 0; font:700 13px/1 var(--sans); letter-spacing:.13em; text-transform:uppercase; color:var(--acc); list-style:none; }
+.also summary::-webkit-details-marker { display:none; }
+.also summary::after { content:"＋"; float:right; color:var(--mute); }
+.also[open] summary::after { content:"－"; }
+.also summary span { color:var(--mute); margin-left:6px; }
+.also ul { margin:0 0 10px; padding:0; list-style:none; }
+.also li { display:flex; align-items:center; gap:6px; border-top:1px solid var(--rule); }
+.also li > a { flex:1; padding:12px 0; font-size:16px; line-height:1.48; color:var(--soft); text-decoration:none; }
+.also li b { display:block; font:650 12px/1.3 var(--sans); color:var(--ink); margin-bottom:2px; }
+.also .vote button { width:34px; }
+
+.passage { margin-top:36px; padding:24px 22px 22px; border-radius:var(--r); background:linear-gradient(160deg, color-mix(in srgb, #6b4b8a 10%, var(--card)), var(--card) 60%);
+  border:1px solid var(--rule); box-shadow:var(--shadow); }
+.ptext { margin:0; font-size:19px; line-height:1.6; }
+.ptext::first-letter { float:left; font:650 52px/.86 var(--serif); margin:6px 8px 0 0; color:var(--warm); }
+.anchor { display:grid; grid-template-columns:1fr 1fr; gap:26px; margin-top:12px; padding:22px; border-radius:var(--r); background:var(--card); border:1px solid var(--rule); box-shadow:var(--shadow); }
+blockquote { margin:0; font-size:20px; line-height:1.45; font-style:italic; }
+blockquote::before { content:"“"; display:block; font:650 44px/0.6 var(--serif); color:var(--warm); margin:10px 0 4px; }
+.by { margin:10px 0 8px; font:650 13px var(--sans); color:var(--soft); }
+.mm { font-size:20px; font-weight:650; margin:0 0 6px; line-height:1.3; }
+.ctx { margin:0; font-size:15.5px; line-height:1.58; color:var(--soft); }
+.spot { margin-top:12px; padding:20px 22px; border-radius:var(--r); border:1px dashed var(--rule); }
+.snip { display:flex; gap:8px; align-items:center; margin-top:12px; }
+.snip code { flex:1; min-width:0; overflow-x:auto; white-space:pre; font:12.5px/1.5 ui-monospace, Consolas, monospace; background:var(--acc-soft); padding:9px 10px; border-radius:8px; }
+.snip .add { display:inline-block; font:650 14px var(--sans); text-decoration:none; border-radius:8px; padding:11px 16px; background:var(--acc); color:var(--bg); }
+.hint { font:12px var(--sans); color:var(--mute); margin:8px 0 0; }
+.quiet { font-style:italic; color:var(--mute); margin-top:30px; }
+
+.send { position:fixed; left:50%; bottom:calc(16px + env(safe-area-inset-bottom)); z-index:30; transform:translate(-50%, 140%);
+  display:flex; align-items:center; gap:10px; padding:13px 20px; border-radius:99px; border:0; background:var(--ink); color:var(--bg);
+  font:650 15px/1 var(--sans); box-shadow:0 10px 30px -8px rgba(0,0,0,.45); cursor:pointer; transition:transform .25s cubic-bezier(.2,.9,.3,1.2); white-space:nowrap; }
+.send.show { transform:translate(-50%, 0); }
+.send b { background:var(--warm); color:#fff; border-radius:99px; min-width:22px; padding:4px 7px; font-size:12px; text-align:center; }
+
+.foot { margin-top:40px; padding-top:16px; border-top:1px solid var(--rule); font:13px/1.5 var(--sans); color:var(--mute); }
+.arch { display:flex; gap:10px; margin-bottom:14px; }
+.arch a { color:var(--acc); text-decoration:none; font-weight:650; padding:10px 14px; border:1px solid var(--rule); border-radius:99px; background:var(--card); }
+.foot details summary { cursor:pointer; list-style:none; }
+.foot details summary::-webkit-details-marker { display:none; }
+.foot ul { margin:6px 0; padding-left:18px; }
+.foot li.fail b { color:var(--down); } .foot li.warn b { color:var(--warm); }
+.hl { margin:0; font-weight:650; } .hl.ok { color:var(--up); } .hl.warn { color:var(--warm); }
+.stats { margin:6px 0 0; }
+@media (max-width:560px) {
+  :root { --pad:14px; --r:16px; }
+  body { font-size:17px; line-height:1.58; }
+  header h1 { font-size:36px; }
+  .greet { font-size:17px; }
+  .item { padding:15px 15px 8px; }
+  .item h3 { font-size:19.5px; }
+  .thumb { width:96px; margin-left:12px; }
+  .take { font-size:15.5px; }
+  .anchor { grid-template-columns:1fr; gap:22px; }
+  .card .big { font-size:24px; }
+  .ptext { font-size:18px; }
+}
+@media (max-width:360px) { .cards.n2 { grid-template-columns:1fr; } }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .send { transition:none; } }
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<div class="wrap">
+<header>
+  <p class="brand">Morning Brief</p>
+  <h1>Saturday, December 26</h1>
+  <p class="greet">Russia resumed strikes on Ukraine as a Christmas truce ended, and the US chip export bill that Trump says he&#x27;ll sign is drawing sharp Chinese threats of retaliation.</p>
+  <div class="bar"><span>2 min read</span><span>2 stories</span><span>4 quick hits</span></div>
+</header>
+<section class="cards n1">
+  <div class="card btc">
+    <p class="kicker">Bitcoin</p>
+    <div class="big" id="btc-p">$48,805</div>
+    <p class="cap"><span id="btc-c"><span class="down">▼ 3.1%</span></span> 24h · <span class="up">▲ 3.8%</span> 7d</p>
+    <svg class="spark up" viewBox="0 0 132 36" width="132" height="36" preserveAspectRatio="none" aria-hidden="true"><polygon points="2,36 2.0,20.8 5.0,19.5 8.1,22.0 11.1,20.0 14.2,21.1 17.2,24.0 20.3,23.9 23.3,20.6 26.4,22.6 29.4,24.3 32.5,26.0 35.5,27.7 38.6,30.0 41.6,31.0 44.7,32.6 47.7,32.4 50.8,31.6 53.8,33.0 56.9,29.9 59.9,31.1 63.0,31.6 66.0,15.7 69.0,20.0 72.1,20.7 75.1,20.3 78.2,21.7 81.2,21.6 84.3,21.5 87.3,20.6 90.4,17.2 93.4,14.5 96.5,12.7 99.5,7.3 102.6,12.5 105.6,7.4 108.7,6.6 111.7,3.0 114.8,6.3 117.8,8.3 120.9,6.1 123.9,4.9 127.0,10.3 130.0,9.7 130,36" class="fill"/><polyline points="2.0,20.8 5.0,19.5 8.1,22.0 11.1,20.0 14.2,21.1 17.2,24.0 20.3,23.9 23.3,20.6 26.4,22.6 29.4,24.3 32.5,26.0 35.5,27.7 38.6,30.0 41.6,31.0 44.7,32.6 47.7,32.4 50.8,31.6 53.8,33.0 56.9,29.9 59.9,31.1 63.0,31.6 66.0,15.7 69.0,20.0 72.1,20.7 75.1,20.3 78.2,21.7 81.2,21.6 84.3,21.5 87.3,20.6 90.4,17.2 93.4,14.5 96.5,12.7 99.5,7.3 102.6,12.5 105.6,7.4 108.7,6.6 111.7,3.0 114.8,6.3 117.8,8.3 120.9,6.1 123.9,4.9 127.0,10.3 130.0,9.7" class="ln"/><circle cx="130.0" cy="9.7" r="2.6" class="dot"/></svg>
+  </div></section>
+<section class="top"><p class="kicker">If you read nothing else</p><ol><li><a href="#r15">The truce ended within minutes and strikes hit Kyiv&#x27;s water supply, so the next planned truces now look doubtful.</a></li><li><a href="#r17">A unanimous chip-export bill is testing the fresh US-China trade truce, and ASML, Nvidia and rare earths are exposed.</a></li></ol></section>
+
+<section class="sec" id="s-news" style="--a:#38506b;--ad:#a3b9d3"><h2><span class="ic">◉</span>World &amp; Markets</h2>
+<article class="item" id="r15">
+  <p class="src">BBC World</p>
+  <h3><a href="https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&amp;at_campaign=rss">Russia resumes strikes on Ukraine minutes after Christmas truce expires</a></h3>
+  <p class="sum">Ballistic missiles hit Kyiv just after the 23:00 expiry of the two-day US-brokered truce. At least one person was killed and 14 injured. A strike on an infrastructure facility cut water to the whole east bank of the Dnipro, where nearly 40% of Kyiv&#x27;s residents live, and to some on the west bank. Strikes also hit Zaporizhzhia, Vinnytsia and Odessa. Moscow refused to extend the truce, and two more 48-hour truces are scheduled for New Year and 5-7 January. Separately, Finland reported a second Russian airspace violation in a week.</p><ul class="take"><li>Each side claimed thousands of violations during the truce (Russia: 3,210 in 24 hours; Ukraine: 7,383 over two days), though neither reported major attacks.</li><li>Finland&#x27;s officials said there was no evidence the latest violation was deliberate and saw no immediate threat.</li></ul>
+  <div class="row"><a class="open" href="https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&amp;at_campaign=rss">Read →</a><span class="vote" data-src="BBC World" data-title="Russia resumes strikes across Ukraine after ceasefire ends"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article>
+<article class="item" id="r17">
+  <p class="src">BBC World</p>
+  <h3><a href="https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&amp;at_campaign=rss">Trump to sign chip-export bill; China threatens countermeasures and warns of supply-chain chaos</a></h3>
+  <p class="sum">Congress passed the bill unanimously. It tightens licensing for chip exports, requires location tracking and anti-smuggling features, and compels allies such as the Netherlands to restrict chipmaking equipment sales to China. Trump said &quot;I&#x27;ll sign it&quot; but also told the Wall Street Journal it could &quot;likely cause a large-scale trade war.&quot; He added that the president keeps discretion over which chips are sold. China called it a serious departure from the Trump-Xi understanding and promised &quot;resolute countermeasures,&quot; which puts the six-month trade-truce extension announced this week in doubt. ASML, the EU and Japan have criticised the bill, and one analyst said 15-20% of Nvidia&#x27;s chip sales could be affected in a worst case.</p><ul class="take"><li>Beijing controls about 90% of rare-earth refining capacity and has used it as leverage before.</li><li>Trade in AI-enabling goods reached nearly $4.2tn last year.</li></ul>
+  <div class="row"><a class="open" href="https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&amp;at_campaign=rss">Read →</a><span class="vote" data-src="BBC World" data-title="China warns of global economic chaos over US chip law"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article></section>
+<details class="also"><summary>Quick hits <span>4</span></summary><ul><li><a href="https://www.youtube.com/watch?v=NSNqVZcElUc"><b>Daily Stoic</b>Daily Stoic: Epictetus, Marcus Aurelius and Seneca all warned against putting off improvement, and the show notes that sign-ups for its New Year challenge spike on 30-31 December and 1-2 January.</a><span class="vote" data-src="Daily Stoic" data-title="How Much Longer Are You Going to Wait?"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></li><li><a href="https://www.youtube.com/watch?v=29cVduytDnU"><b>ModernWisdom</b>ModernWisdom: High achievers treat success as the minimum acceptable performance, which makes it hard to feel satisfied. The speaker calls this a curse of competence.</a><span class="vote" data-src="ModernWisdom" data-title="Are You Willing To Pay The Cost?"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></li><li><a href="https://www.youtube.com/watch?v=e9sQcMpW9uI"><b>Renaissance Periodization</b>Renaissance Periodization: Strength depends on the nervous system and muscle architecture as well as size, so years of sets of 3-6 reps can make you much stronger without getting bigger.</a><span class="vote" data-src="Renaissance Periodization" data-title="Why Someone Smaller Than You Can Be Stronger"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></li><li><a href="https://www.youtube.com/watch?v=i7cGwjQCk64"><b>Two Minute Papers</b>Two Minute Papers: A DeepMind model looks at all 372 human kinases and predicts which one adds a phosphate tag to a given protein. For over 95% of such cases the enzyme is unknown, so this could help drug development.</a><span class="vote" data-src="Two Minute Papers" data-title="DeepMind&#x27;s AI Is Doing What I Always Hoped AI Would Do"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></li></ul></details>
+
+<section class="passage">
+  <p class="kicker">Daily Stoic reading · Seeing with the understanding</p>
+  <p class="ptext">XVI. To steal, to sow, to buy, to be at rest, to see what is to be done (which is not seen by the eyes, but by another kind of sight:) what these words mean, and how many ways to be understood, they do not understand. The body, the soul, the understanding. As the senses naturally belong to the body, and the desires and affections to the soul, so do the dogmata to the understanding.</p>
+  <p class="by">— Marcus Aurelius, Meditations (tr. George Long)</p>
+  <p class="ctx">Marcus is saying that most people misread ordinary actions like buying, resting or acting, because they only see the surface and miss what the action really means. He then sorts the self into body, soul and understanding, with judgments belonging to the understanding. For poker, this is a reminder to look past the visible result of a hand or a session to the reasoning behind it, since a decision can be sound even when it loses, and a bad decision can win.</p>
+</section>
+<section class="anchor">
+  <div>
+    <p class="kicker">Quote</p>
+    <blockquote>Price is what you pay. Value is what you get.</blockquote>
+    <p class="by">— Warren Buffett</p>
+    <p class="ctx">Berkshire letter, 2008. Buffett&#x27;s distillation of value investing into one line.</p>
+  </div>
+  <div>
+    <p class="kicker">Mental model · Epistemics</p>
+    <p class="mm">Confirmation Bias</p>
+    <p class="ctx">We seek evidence that confirms what we already believe, and dismiss what doesn&#x27;t. Charles Darwin&#x27;s rule: when he encountered evidence against his pet theories, he&#x27;d immediately write it down, because he knew he&#x27;d forget it otherwise. Deliberate contrarian reading is the only known antidote.</p>
+  </div>
+</section>
+
+<section class="spot">
+  <p class="kicker">Channel spotlight · 1 day left</p>
+  <p class="mm"><a href="https://www.youtube.com/channel/UCGq-a57w-aPwyi3pW7XLiHw">The Diary Of A CEO</a></p>
+  <p class="ctx">Steven Bartlett&#x27;s podcast is a long-form interview show that puts sleep, longevity, and mental resilience researchers next to high-performance operators, with a less technical, more human angle than Attia or Huberman. It also covers decision-making under pressure, habit psychology, and how people recover from adversity, which fits your Stoicism and poker inner-game interests. Episodes run 1-2 hours. The quality varies by guest, so pick episodes by guest rather than watching everything.</p>
+  <div class="snip"><a class="add" href="https://github.com/msusyr24/morning-brief/issues/new?title=Add+channel%3A+The+Diary+Of+A+CEO&amp;body=Tap+Submit+and+this+channel+is+added+to+your+brief.%0A%0Aid%3A+UCGq-a57w-aPwyi3pW7XLiHw" target="_blank" rel="noopener">+ Add to my channels</a></div>
+  <p class="hint">Opens a pre-filled GitHub issue. Tap Submit and it's added automatically.</p>
+</section>
+
+<footer class="foot">
+  <nav class="arch"><a href="2026-12-25.html">← Yesterday</a><a href="./">All briefs</a></nav>
+  <details><summary class="hl warn">● 1 source issue · 61 OK</summary><ul><li class="fail"><b>r/poker (top today)</b> — proxy HTTP 404, direct HTTP 404</li></ul></details>
+  <p class="stats">52 new items scanned · 7 read in full · 20k in / 2k out tokens · 2m34s</p>
+</footer>
+</div>
+<button type="button" class="send" id="send">Send feedback <b id="send-n">0</b></button>
+<script>
+(function () {
+  var REPO = "msusyr24/morning-brief", DAY = "2026-12-26", KEY = 'brief-votes';
+
+  // live BTC price
+  var p = document.getElementById('btc-p');
+  if (p) fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true')
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var v = d.bitcoin.usd, c = d.bitcoin.usd_24h_change;
+      p.textContent = '$' + Math.round(v).toLocaleString('en-US');
+      document.getElementById('btc-c').innerHTML = '<span class="' + (c >= 0 ? 'up' : 'down') + '">' + (c >= 0 ? '▲ ' : '▼ ') + Math.abs(c).toFixed(1) + '%</span>';
+    }).catch(function () {});
+
+  // reading progress + active section pill
+  var prog = document.getElementById('prog'), pills = document.querySelectorAll('.nav a'), secs = document.querySelectorAll('.sec');
+  function onScroll() {
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    prog.style.transform = 'scaleX(' + (max > 0 ? h.scrollTop / max : 0) + ')';
+    var cur = null;
+    secs.forEach(function (s) { if (s.getBoundingClientRect().top < 120) cur = s.id; });
+    pills.forEach(function (a) {
+      var on = a.getAttribute('href') === '#' + cur;
+      if (on && !a.classList.contains('on')) a.scrollIntoView({inline: 'nearest', block: 'nearest'});
+      a.classList.toggle('on', on);
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive: true}); onScroll();
+
+  // thumbs up / down -> GitHub issue
+  var votes = {};
+  try { votes = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(votes)); } catch (e) {} }
+  function id(el) { return el.dataset.src + '|' + el.dataset.title; }
+  var send = document.getElementById('send'), sendN = document.getElementById('send-n');
+  function refresh() {
+    var n = Object.keys(votes).length;
+    sendN.textContent = n; send.classList.toggle('show', n > 0 && !!REPO);
+    document.querySelectorAll('.vote').forEach(function (el) {
+      var v = votes[id(el)];
+      el.querySelector('.up').classList.toggle('on', !!v && v.v > 0);
+      el.querySelector('.dn').classList.toggle('on', !!v && v.v < 0);
+    });
+  }
+  document.querySelectorAll('.vote button').forEach(function (btn) {
+    btn.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      var el = btn.parentNode, k = id(el), v = btn.classList.contains('up') ? 1 : -1;
+      if (votes[k] && votes[k].v === v) delete votes[k];
+      else votes[k] = {v: v, s: el.dataset.src, t: el.dataset.title};
+      if (navigator.vibrate) navigator.vibrate(8);
+      save(); refresh();
+    });
+  });
+  send.addEventListener('click', function () {
+    var lines = Object.keys(votes).map(function (k) {
+      var v = votes[k]; return (v.v > 0 ? '+' : '-') + ' | ' + v.s.replace(/\|/g, '/') + ' | ' + v.t.replace(/\|/g, '/');
+    });
+    var url = 'https://github.com/' + REPO + '/issues/new?title=' + encodeURIComponent('Brief feedback ' + DAY) +
+      '&body=' + encodeURIComponent(lines.join('\n') + '\n\n(Tap Submit. The next brief learns from these.)');
+    votes = {}; save(); refresh();
+    window.open(url, '_blank');
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
