@@ -1,11 +1,11 @@
 {
   "current_suggestion": {
-    "channel_name": "The Diary Of A CEO",
-    "channel_id": "UCGq-a57w-aPwyi3pW7XLiHw",
-    "youtube_handle": "@TheDiaryOfACEO",
-    "pitch": "Steven Bartlett's podcast is a long-form interview show that puts sleep, longevity, and mental resilience researchers next to high-performance operators, with a less technical, more human angle than Attia or Huberman. It also covers decision-making under pressure, habit psychology, and how people recover from adversity, which fits your Stoicism and poker inner-game interests. Episodes run 1-2 hours. The quality varies by guest, so pick episodes by guest rather than watching everything."
+    "channel_name": "Cal Newport",
+    "channel_id": "UCtOV5M-T3GcsJAq8QKaf0lg",
+    "youtube_handle": "@CalNewportMedia",
+    "pitch": "He covers the attention and focus side of cognitive performance, which your list mostly approaches through sleep, diet and supplements. He is a computer science professor who writes on deep work, and he gives sober, skeptical takes on what AI can and can't do for knowledge work. That makes him a useful counterweight to the hype in AI Explained and Two Minute Papers. The format is mostly solo or Q&A episodes of 30-90 minutes with a Stoic-leaning view of the good life, and the ideas carry over to tilt-free, high-concentration poker sessions."
   },
-  "shown_count": 3,
+  "shown_count": 1,
   "history": [
     "Brad Kearns",
     "Dr. Layne Norton",
@@ -101,6 +101,7 @@
     "Two Minute Papers",
     "Two Minute Papers",
     "Pursuit of Wonder",
-    "The Diary Of A CEO"
+    "The Diary Of A CEO",
+    "Cal Newport"
   ]
 }
