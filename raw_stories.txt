@@ -1,185 +1,153 @@
-Generated 2026-12-31 10:59 UTC
+Generated 2027-01-01 11:08 UTC
 score  section   source / title
 ----------------------------------------------------------------------
-   7   ai        [hn] Hacker News: How LLMs work, an intuitive and visual guide
-                 https://www.jonathanlhuang.com/llms/
-   4   health    [hn] Hacker News: Vegetables are now half as nutritious than 60 years ago?
-                 https://www.independent.co.uk/news/uk/home-news/vegetables-nutrition-carrots-soil-quality-decline-b3110058.html
-   4   ai        [hn] Hacker News: SpaceX used Anthropic AI to train Grok
-                 https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html
-   3   skip      [hn] Hacker News: 'I'd like to speak to a human.' In California, that will soon be a right
-                 https://www.washingtonpost.com/nation/2026/12/30/california-is-giving-customers-right-speak-human/
-   2   skip      [hn] Hacker News: IBM ends U.S. visa sponsorship for most positions in its consulting division
-                 https://www.lawcommentary.com/articles/ibm-visa-green-card-sponsorship-december-31-deadline
-   2   reading   [hn] Hacker News: 1700 rave tapes from 1988-1995 uploaded to Internet Archive
-                 https://www.reddit.com/r/jungle/comments/1ysho3i/1700_rave_tapes_from_19881995_uploaded_to
-   2   skip      [hn] Hacker News: Anthropic replaced the spyware Umber Finch with another: Glistening Summit
-                 https://www.reddit.com/r/Anthropic/comments/1yxbzbi/they_just_replaced_the_spyware_with_another/
-   1   skip      [hn] Hacker News: Shrooms.md – recreational drugs for your agent
-                 https://github.com/xraymemory/shrooms.md
-   1   skip      [hn] Hacker News: Down the USB-C rabbit hole
-                 https://chuck.is/usb-c/
-   1   skip      [hn] Hacker News: RSS is the modern web at a more sensible pace
-                 https://chrs.wales/posts/rss-is-the-best-social-media-networkplatformprotocol,-heres-why.html
-   1   skip      [hn] Hacker News: Ask HN: Is requiring Full Disk Access for a coding test normal now?
-                 https://news.ycombinator.com/item?id=51090202
-  -1   ?         [video] Ken Berry MD: This is not made up. These studies were actually published.
-                 https://www.youtube.com/watch?v=BgrrO12QJmo
-  -1   ?         [video] Ken Berry MD: It's still sugar. The label just hopes you won't notice.
-                 https://www.youtube.com/watch?v=Xa8DOXrmuEQ
-  -1   ?         [video] Ken Berry MD: A lot of it is garbage, and AI is proving it. Full video on my YouTube channel.
-                 https://www.youtube.com/watch?v=zIZBt_CnKX4
-  -1   ?         [video] Anthony Chaffee MD: Have We Actually Been WRONG About Fiber?
-                 https://www.youtube.com/watch?v=lQvRhPKXhkM
-  -1   ?         [video] Paul Saladino MD: Why Is This Food in a Cancer Hospital?
-                 https://www.youtube.com/watch?v=k1CQgDKNhj8
-  -1   ?         [video] Joe Rogan: JRE MMA Show #192 with John Danaher & Gordon Ryan
-                 https://www.youtube.com/watch?v=aQM9Z-h_VzM
-  -1   ?         [video] Nick Norwitz: AI is Exposing Science Fraud — But it Gets Worse
-                 https://www.youtube.com/watch?v=To98riSlL3A
-  -1   ?         [video] Thomas DeLauer: First Molasses Fixed Insulin Resistance - Now it Stops Inflammation
-                 https://www.youtube.com/watch?v=z5u3zFseh7s
-  -1   ?         [video] Thomas DeLauer: The 19 Staples in my Diet to Stay Sub 10% Body Fat All Year Long
-                 https://www.youtube.com/watch?v=B2w13wjs3-M
-  -1   ?         [video] Renaissance Periodization: Do This When Fat Loss Stalls
-                 https://www.youtube.com/watch?v=shsJVpAk_KA
-  -1   ?         [video] Renaissance Periodization: How Fast You Should Gain Weight on a Bulk
-                 https://www.youtube.com/watch?v=M4uB1aOywOg
-  -1   ?         [video] ModernWisdom: How Terrible Is Porn For Men?
-                 https://www.youtube.com/watch?v=RpLLOyavJ-A
-  -1   ?         [video] ModernWisdom: What Endurance Athletes Can Teach Us About Pain - Ross Edgley
-                 https://www.youtube.com/watch?v=EvcSAkkmiPI
-  -1   ?         [video] Andrew Huberman: HOW MOVEMENT INCREASES MENTAL & PHYSICAL ENERGY & “ERASES” LOW MOTIVATION
-                 https://www.youtube.com/watch?v=Dq7gY9Q2lw4
-  -1   ?         [video] Mind The Game: Rondo's career might look different without those battles. 👀 Presented by our friends @geico.
-                 https://www.youtube.com/watch?v=7NkMpwJkmNw
-  -1   ?         [video] Daily Stoic: Don't Wait for Life to Test You. Train for It.
-                 https://www.youtube.com/watch?v=QnHIMsJkDNQ
-  -1   ?         [video] Daily Stoic: You Think You're Free, But You're Being Controlled
-                 https://www.youtube.com/watch?v=DuOHtSb7GzQ
-  -1   ?         [video] Daily Stoic: Ben Meer and Ryan Holiday: Your 2027 Self Will Thank You For This
-                 https://www.youtube.com/watch?v=5mGYvcL7H0o
-  -1   ?         [video] Two Minute Papers: Claude Users Never Said Yes To This
-                 https://www.youtube.com/watch?v=wcggb08BiX4
-  -1   ?         [rss] Bitcoin Magazine: Bitcoin Price Roars Toward $50,000 in Sudden Late-Day Rally
-                 https://bitcoinmagazine.com/markets/bitcoin-price-roars-toward-50000
-  -1   ?         [rss] Bitcoin Magazine: Waystone Compromise Brings Bitcoin Developers Closer to Post-Quantum Upgrade
-                 https://bitcoinmagazine.com/news/waystone-compromise-bitcoin-post-quantum-upgrade
-  -1   ?         [rss] Bitcoin Magazine: NSA Issues Updated Post-Quantum Warning Covering Elliptic Curves Like Bitcoin’s
-                 https://bitcoinmagazine.com/news/nsa-urges-faster-post-quantum-migration
-  -1   ?         [rss] BBC World: Dozens feared dead after avalanche buries Kashmir village
-                 https://www.bbc.co.uk/news/articles/cwlyy8dexke3o?at_medium=RSS&at_campaign=rss
-  -1   ?         [rss] BBC World: New year ceasefire between Russia and Ukraine appears to be holding
-                 https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss
-  -1   ?         [rss] BBC World: Trump signs legislation to ban Chinese cars from US market
-                 https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss
-  -1   ?         [rss] BBC World: Cubans tell BBC in Havana they want lives to improve but question whether US strikes will help
-                 https://www.bbc.co.uk/news/articles/crvgg8qxqn5wo?at_medium=RSS&at_campaign=rss
-  -1   ?         [rss] BBC World: UK woman trafficked to Epstein ranch, New Mexico investigation alleges
-                 https://www.bbc.co.uk/news/articles/c39ww88kpjpro?at_medium=RSS&at_campaign=rss
-  -1   ?         [rss] BBC World: Woolworths says cyber-attack cost the Australian supermarket giant $647m
-                 https://www.bbc.co.uk/news/articles/cm933gg8dwl2o?at_medium=RSS&at_campaign=rss
-  -1   ?         [rss] BBC World: Al Jazeera cameraman killed in drone strike on hotel in Sudan
-                 https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss
-  -1   ?         [rss] BBC World: Former Liberia vice-president ordered back to prison over drug charges
-                 https://www.bbc.co.uk/news/articles/crpddzjznj4yo?at_medium=RSS&at_campaign=rss
-  -1   ?         [rss] BBC World: Nigerian singer surrenders to police after concert no-show sparks deadly rampage
-                 https://www.bbc.co.uk/news/articles/cm0rrzk28w1ko?at_medium=RSS&at_campaign=rss
-  -1   ?         [rss] BBC World: Boss of Gucci owner apologises after saying they 'milk' big spenders like cows
-                 https://www.bbc.co.uk/news/articles/c68jj04n48meo?at_medium=RSS&at_campaign=rss
-  -1   ?         [rss] BBC World: Snapchat owner agrees to pay up to $500m in US child safety settlement
-                 https://www.bbc.co.uk/news/articles/cwm22x8rrjvgo?at_medium=RSS&at_campaign=rss
-  -1   ?         [rss] BBC World: Bishop says more than 30 Christians beheaded in Mozambique
-                 https://www.bbc.co.uk/news/articles/cm3vvwq30vx2o?at_medium=RSS&at_campaign=rss
-  -1   ?         [rss] BBC US & Canada: Analysis: Vance and Rubio navigate 2028 election tightrope after Cuba attack
-                 https://www.bbc.co.uk/news/articles/c9gkkg7pr32no?at_medium=RSS&at_campaign=rss
-  -1   ?         [rss] BBC US & Canada: Watch: On the ground in Cuba after US strikes
-                 https://www.bbc.co.uk/news/videos/c83vv9ry3v1ro?at_medium=RSS&at_campaign=rss
-  -1   ?         [rss] BBC US & Canada: Cuba 'will not kneel before the empire', President Díaz-Canel says
-                 https://www.bbc.co.uk/news/articles/c5y448l1mv9ko?at_medium=RSS&at_campaign=rss
-  -1   ?         [rss] BBC US & Canada: Judge rebuffs concerns about outside influence in Lindsay Clancy retrial
-                 https://www.bbc.co.uk/news/articles/c8g441lqndleo?at_medium=RSS&at_campaign=rss
-  -1   ?         [rss] BBC US & Canada: California's Rose Parade postponed for first time ever over relentless storm
-                 https://www.bbc.co.uk/news/articles/cm2kkvd35dldo?at_medium=RSS&at_campaign=rss
-  -1   ?         [rss] BBC US & Canada: Snapchat owner agrees to pay up to $500m in US child safety settlement
-                 https://www.bbc.co.uk/news/articles/cwm22x8rrjvgo?at_medium=RSS&at_campaign=rss
-  -1   ?         [rss] BBC US & Canada: Watch: Two fighter jets catch fire after collision at Arizona airport tarmac
-                 https://www.bbc.co.uk/news/videos/cmq880kd3g8go?at_medium=RSS&at_campaign=rss
-  -1   ?         [rss] BBC US & Canada: Meta AI boss apologises for using slur and calling humans 'stupid' in leaked audio
-                 https://www.bbc.co.uk/news/articles/c6877pgrel7jo?at_medium=RSS&at_campaign=rss
-  -1   ?         [rss] BBC Business: Household energy bills forecast to fall in spring - but by just 1%
-                 https://www.bbc.co.uk/news/articles/cr1eegddg6ewo?at_medium=RSS&at_campaign=rss
-  -1   ?         [rss] BBC Business: Trump signs legislation to ban Chinese cars from US market
-                 https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss
-  -1   ?         [rss] BBC Business: Bet365 boss gets £276m payout but profits fall
-                 https://www.bbc.co.uk/news/articles/cw8rrgvepl5zo?at_medium=RSS&at_campaign=rss
-  -1   ?         [rss] BBC Business: Boss of Gucci owner apologises after saying they 'milk' big spenders like cows
-                 https://www.bbc.co.uk/news/articles/c68jj04n48meo?at_medium=RSS&at_campaign=rss
-  -1   ?         [rss] BBC Business: Rising costs and fears of blackouts: Inside the battle to keep Britain's lights on
-                 https://www.bbc.co.uk/news/articles/cwz0kze7zxjmo?at_medium=RSS&at_campaign=rss
-  -1   ?         [rss] BBC Business: Woolworths says cyber-attack cost the Australian supermarket giant $647m
-                 https://www.bbc.co.uk/news/articles/cm933gg8dwl2o?at_medium=RSS&at_campaign=rss
-  -1   ?         [rss] BBC Business: Meta AI boss apologises for using slur and calling humans 'stupid' in leaked audio
-                 https://www.bbc.co.uk/news/articles/c6877pgrel7jo?at_medium=RSS&at_campaign=rss
-  -1   ?         [rss] NPR News: Jazz historian Kevin Whitehead remembers a few musicians who died in 2026
-                 https://www.npr.org/2026/12/31/nx-s1-6088781/fa-kevin-whitehead-jazz-remembrance-2026
-  -1   ?         [rss] NPR News: 4 tiny tweaks to help you get back into an old hobby
-                 https://www.npr.org/2026/12/31/nx-s1-6095447/4-tiny-tweaks-to-help-you-get-back-into-an-old-hobby
-  -1   ?         [rss] NPR News: Russia and Ukraine enter 2-day New Year ceasefire, set to swap more prisoners
-                 https://www.npr.org/2026/12/31/g-s1-161835/russia-ukraine-ceasefire
-  -1   ?         [rss] NPR News: Morning news brief
-                 https://www.npr.org/2026/12/31/nx-s1-6090545/morning-news-brief
-  -1   ?         [rss] NPR News: Institutional failure allowed for Epstein abuse at New Mexico ranch, new report shows
-                 https://www.npr.org/2026/12/30/nx-s1-6096529/epstein-new-mexico-zorro-ranch
-  -1   ?         [rss] NPR News: California will ring in the New Year with heavy rain and snow
-                 https://www.npr.org/2026/12/30/nx-s1-6096153/california-rain-flooding-extreme-weather
-  -1   ?         [rss] NPR News: Greetings from Iraq's central marshes, where water is returning after drought
-                 https://www.npr.org/2026/12/30/g-s1-160759/iraq-marshes-drought
-  -1   ?         [rss] NPR News: Hacker steals Google's powerful AI code, feds search for attacker
-                 https://www.npr.org/2026/12/30/nx-s1-6096162/hacker-steals-googles-powerful-ai-code-feds-search-for-attacker
-  -1   ?         [rss] NPR News: 27 ways to change your life in 2027
-                 https://www.npr.org/2026/12/30/nx-s1-6095450/27-ways-to-change-your-life-in-2027
-  -1   ?         [rss] NPR News: Lawmakers question Cuba's drone threat. And, Trump's D.C. projects
-                 https://www.npr.org/2026/12/30/g-s1-161657/up-first-newsletter-cuba-un-security-council-tps-national-capital-planning-commission-meeting
-  -1   ?         [rss] CardPlayer News: Not Playing With A Full Deck: Poker Site Explains Missing Clubs
-                 https://www.cardplayer.com/poker-news/1810468-not-playing-with-a-full-deck-poker-site-explains-missing-clubs
-  -1   ?         [rss] CardPlayer News: UFC President Dana White Buys Online Crypto Casino
-                 https://www.cardplayer.com/poker-news/1810314-ufc-president-dana-white-buys-online-crypto-casino
-  -1   ?         [rss] CardPlayer News: More Big Winners From The WPT World Championship’s Final Week
-                 https://www.cardplayer.com/poker-news/1810295-more-big-winners-from-the-wpt-world-championships-final-week
-  -1   ?         [rss] PokerNews: Bryan Taylor Dominates to Become 2026 National Poker League Champion
-                 https://www.pokernews.com/news/2026/12/grosvenor-poker-national-poker-league-results-53086.htm?utm_medium=feed&utm_campaign=homefeed&utm_source=rss
-  -1   ?         [rss] PokerNews: Bryn Kenney Will Be Chasing $100 Million Poker Tournament Milestone in 2027
-                 https://www.pokernews.com/news/2026/12/bryn-kenney-poker-all-time-leader-53078.htm?utm_medium=feed&utm_campaign=homefeed&utm_source=rss
-  -1   ?         [rss] PokerNews: Chase 14 WSOP Circuit Gold Rings in Marrakech This January
-                 https://www.pokernews.com/news/2026/12/2027-wsop-circuit-marrakech-schedule-packages-53087.htm?utm_medium=feed&utm_campaign=homefeed&utm_source=rss
-  -1   ?         [rss] PokerNews: Top Stories of 2026; #2: Legends Show They've Still Got It Amidst Young Poker Talent
-                 https://www.pokernews.com/news/2026/12/top-stories-of-2026-2-legends-show-they-ve-still-got-it-52947.htm?utm_medium=feed&utm_campaign=homefeed&utm_source=rss
-  -1   ?         [rss] PokerNews: Triton Poker 2026 in Review: More Than $473 Million Awarded
-                 https://www.pokernews.com/news/2026/12/triton-poker-2026-in-review-more-than-473-million-awarded-53048.htm?utm_medium=feed&utm_campaign=homefeed&utm_source=rss
-  -1   ?         [rss] Figs in Winter (Pigliucci): Early Socratic dialogues: Hippias Minor
-                 https://figsinwintertime.substack.com/p/early-socratic-dialogues-hippias-e92
-  -1   ?         [rss] Romania Insider: Egypt, European capitals top Romanians' preferences for New Year’s Eve destinations
-                 https://www.romania-insider.com/egypt-european-capitals-top-romanians-preferences-new-years
-  -1   ?         [rss] Romania Insider: Film Review: Counting Down to New Year’s
-                 https://www.romania-insider.com/film-review-counting-down-new-years
-  -1   ?         [rss] Romania Insider: Europe has fallen in love with Romania after 20 years in EU, Ursula von der Leyen says
-                 https://www.romania-insider.com/europe-fallen-love-romania-20-years-eu-ursula
-  -1   ?         [rss] Romania Insider: Romania to allow easier access to treatment for multiple sclerosis
-                 https://www.romania-insider.com/romania-allow-easier-access-treatment-multiple-sclerosis
-  -1   ?         [rss] Romania Insider: Romania's SME Eco-Tech program signs 215 financing agreements with companies
-                 https://www.romania-insider.com/romanias-sme-eco-tech-program-signs-215-financing-agreements
-  -1   ?         [rss] Romania Insider: Local authorities submit funding application for Bucharest-Ilfov metropolitan train
-                 https://www.romania-insider.com/local-authorities-submit-funding-application-bucharest-ilfov
-  -1   ?         [rss] Astral Codex Ten: Vox Populi 68% Vox Dei
-                 https://www.astralcodexten.com/p/vox-populi-68-vox-dei
-  -1   ?         [rss] Marginal Revolution: Myths, Morals, and Movies
-                 https://marginalrevolution.com/marginalrevolution/2026/12/myths-morals-and-movies.html?utm_source=rss&utm_medium=rss&utm_campaign=myths-morals-and-movies
-  -1   ?         [rss] Marginal Revolution: Arthur Jafa and Tyler Cowen in conversation
-                 https://marginalrevolution.com/marginalrevolution/2026/12/arthur-jafa-and-tyler-cowen-in-conversation.html?utm_source=rss&utm_medium=rss&utm_campaign=arthur-jafa-and-tyler-cowen-in-conversation
-  -1   ?         [rss] Marginal Revolution: EV Arts Patronage Tranche update
-                 https://marginalrevolution.com/marginalrevolution/2026/12/ev-arts-patronage-tranche-update.html?utm_source=rss&utm_medium=rss&utm_campaign=ev-arts-patronage-tranche-update
-  -1   ?         [hn] Hacker News: Cryptographic Algorithm Transitions
-                 https://csrc.nist.gov/projects/crypto-transitions
-  -1   ?         [hn] Hacker News: Ladybird is now available for Windows
-                 https://ladybird.org/posts/windows-alpha/
+   8   news      [rss] BBC World: 'Nothing imminent' planned against Iran, Trump says after reports he was weighing strikes
+                 https://www.bbc.co.uk/news/articles/ckeqqr4qwpv7o?at_medium=RSS&at_campaign=rss
+   7   bitcoin   [video] Michael Saylor · The Iced Coffee Hour Clips: How High Could Bitcoin REALLY Go? | Michael Saylor
+                 https://www.youtube.com/watch?v=AKcEfMSm3fY
+   7   poker     [video] Upswing Poker: Every Hand You Should 3-Bet In Position
+                 https://www.youtube.com/watch?v=0SIWuIecyss
+   7   ai        [hn] Hacker News: Grok 5
+                 https://spacexsi.com/news/grok-5
+   6   reading   [video] Lex Fridman: AI Breaking Cryptography, Encryption, Security, Hacking, Spying & Privacy | Lex Fridman Podcast #508
+                 https://www.youtube.com/watch?v=NljjYWP_4g0
+   6   ai        [rss] Simon Willison: Grok 5 and River-1-Base
+                 https://simonwillison.net/2026/Dec/31/grok-5-river-1/
+   6   news      [rss] BBC World: Trump raises US auto tariffs on Canada in trade war escalation
+                 https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss
+   6   poker     [rss] PokerNews: Top Stories of 2026; #1: Lodge Poker Raid Stuns Texas Poker World
+                 https://www.pokernews.com/news/2026/12/top-stories-of-2026-1-lodge-poker-raid-52946.htm?utm_medium=feed&utm_campaign=homefeed&utm_source=rss
+   5   health    [video] Nick Norwitz: The Most EXTREME Ketone Experiment ⚡️🧠
+                 https://www.youtube.com/watch?v=ssQnXRNYCeI
+   5   mind      [video] ModernWisdom: How To Build Unshakeable Confidence
+                 https://www.youtube.com/watch?v=mTEvfBrt2Bg
+   5   health    [video] Andrew Huberman: Essentials: Fitness Toolkit for Improved Physical Health
+                 https://www.youtube.com/watch?v=LGcT228mV1Y
+   5   mind      [video] Daily Stoic: Why You Need To Make New Years Resolutions (According To Ancient Philosophy)
+                 https://www.youtube.com/watch?v=BFJLWZb66Lo
+   5   news      [rss] BBC World: More than 40 dead and dozens missing in Kashmir avalanche that buried village
+                 https://www.bbc.co.uk/news/articles/cw0778394981o?at_medium=RSS&at_campaign=rss
+   5   news      [rss] BBC World: Raúl Castro says Cuba will 'overcome obstacles' as Trump says Castros could leave country
+                 https://www.bbc.co.uk/news/articles/c6d99l5721g3o?at_medium=RSS&at_campaign=rss
+   5   news      [rss] NPR News: The year ahead: What the world can expect in 2027
+                 https://www.npr.org/2027/01/01/nx-s1-6097248/year-ahead-world-2027
+   5   poker     [rss] CardPlayer News: Unbalancing Your Game To Master Low-Stakes Poker
+                 https://www.cardplayer.com/poker-news/1810229-unbalancing-your-game-to-master-low-stakes-poker
+   5   poker     [rss] PokerNews: Is this the End of ACR Poker? | PokerNews Podcast #1,030
+                 https://www.pokernews.com/podcast/pokernews-podcast/is-this-the-end-of-acr-poker-pokernews-podcast-1030-53091.htm?utm_medium=feed&utm_campaign=homefeed&utm_source=rss
+   5   ai        [hn] Hacker News: River-1-Base: 2.66T-parameter open-weight model
+                 https://river.ai/river-1-base
+   4   health    [video] Ken Berry MD: Your body already knows when it needs water. Full Monday Night Live on my YouTube Channel!!
+                 https://www.youtube.com/watch?v=N2KFiS6mJZ4
+   4   health    [video] Thomas DeLauer: The New Physics of Fat Loss Have ZERO to Do with Diet and Exercise
+                 https://www.youtube.com/watch?v=lJaNymlhiww
+   4   health    [video] Andrew Huberman: FOAM ROLLING: PERHAPS NOT THE BEST WAY TO START FASCIAL RELEASE (& A BETTER* ALTERNATIVE)
+                 https://www.youtube.com/watch?v=ObG4MbkN29Y
+   4   health    [video] Physionic: Your morning Coffee is causing Heart Disease, unless you do this…
+                 https://www.youtube.com/watch?v=RqkrawOY-8o
+   4   mind      [video] Daily Stoic: Watch This On December 31, 2026
+                 https://www.youtube.com/watch?v=9D5daUhBvkQ
+   4   news      [rss] BBC World: 'The toughest year for Cubans' - BBC reports from Havana
+                 https://www.bbc.co.uk/news/videos/crx22yjz8q5eo?at_medium=RSS&at_campaign=rss
+   4   news      [rss] NPR News: Morning news brief
+                 https://www.npr.org/2027/01/01/nx-s1-6090557/morning-news-brief
+   4   ai        [rss] NPR News: 2026 was the year that AI became impossible to ignore
+                 https://www.npr.org/2026/12/31/nx-s1-6085750/2026-year-in-ai
+   4   mind      [rss] Donald Robertson: One-to-One Coaching in 2027
+                 https://donaldrobertson.substack.com/p/one-to-one-coaching-in-2027
+   4   ai        [hn] Hacker News: Codex Desktop sends raw Git diffs to analytics with analytics disabled
+                 https://github.com/openai/codex/issues/71902
+   4   ai        [hn] Hacker News: Claude Sift Beacon Evidence
+                 https://github.com/DavidBellamy/claude-sift-beacon-evidence
+   4   ai        [hn] Hacker News: ChatGPT Desktop uploads local code with training and analytics off
+                 https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass
+   3   health    [video] Anthony Chaffee MD: The Carnivore Diet Explained in 30 Seconds
+                 https://www.youtube.com/watch?v=pZYsv-MZmGo
+   3   health    [video] Renaissance Periodization: Pilates Alone Won't Change Your Body
+                 https://www.youtube.com/watch?v=QAg0Y-BKCec
+   3   bitcoin   [rss] Bitcoin Magazine: Coinbase (COIN) Puts Christmas Exploit Loss at $87.5 Million as Security Chief Says Customers Lost Nothing
+                 https://bitcoinmagazine.com/news/coinbase-coin-puts-christmas-exploit-loss
+   3   news      [rss] BBC World: Tornado hits LA as powerful storm upends California New Year celebrations
+                 https://www.bbc.co.uk/news/articles/cw622g1xkmn2o?at_medium=RSS&at_campaign=rss
+   3   news      [rss] BBC World: 'This is no way to live': Cubans call for change after US strikes
+                 https://www.bbc.co.uk/news/videos/cqe882jrwwweo?at_medium=RSS&at_campaign=rss
+   3   news      [rss] BBC Business: Energy bills rise for millions as price cap jumps by 26%
+                 https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo?at_medium=RSS&at_campaign=rss
+   3   news      [rss] NPR News: The U.S. raises tariffs on vehicles and auto parts from Canada to 35%
+                 https://www.npr.org/2026/12/31/nx-s1-6069851/us-canada-auto-tariffs-35-percent
+   3   poker     [rss] PokerNews: A Look Back at OlyBet Poker's Biggest Moments of 2026
+                 https://www.pokernews.com/news/2026/12/olybet-poker-year-in-review-53089.htm?utm_medium=feed&utm_campaign=homefeed&utm_source=rss
+   3   reading   [rss] Marginal Revolution: 2026 math and physics news?
+                 https://marginalrevolution.com/marginalrevolution/2026/12/2026-math-and-physics-news.html?utm_source=rss&utm_medium=rss&utm_campaign=2026-math-and-physics-news
+   3   ai        [hn] Hacker News: Tell HN: Opus 5.5 is aggressively checking licenses
+                 https://news.ycombinator.com/item?id=51139671
+   3   reading   [hn] Hacker News: What do people do all day?
+                 https://bcantrill.dtrace.org/2026/12/31/what-do-people-do-all-day/
+   2   skip      [video] Joe Rogan: Joe Rogan Experience #2603 - Brian Simpson
+                 https://www.youtube.com/watch?v=-hWPySKS5Xk
+   2   skip      [video] Thomas DeLauer: The 90’s Foods That Shrink Belly Fat (start eating them again)
+                 https://www.youtube.com/watch?v=0UWYJnF0YbM
+   2   skip      [video] ModernWisdom: Why Stallone Never Dies In His Movies
+                 https://www.youtube.com/watch?v=mKmzslSqAdg
+   2   skip      [rss] Bitcoin Magazine: CFTC Chairman Michael Selig Vows to Appeal Stock Perpetuals Halt as Agency Faces Jan. 5 Deadline
+                 https://bitcoinmagazine.com/news/cftc-chairman-michael-selig-vows-to-appeal
+   2   skip      [rss] Bitcoin Magazine: South Korea’s Fair Trade Commission Blocks Naver’s $11.4 Billion Takeover of Dunamu, Citing Competition Risks
+                 https://bitcoinmagazine.com/news/south-koreas-fair-commission-naver-dunamu
+   2   news      [rss] BBC World: Iran warns it is 'locked and loaded', as Trump reportedly weighs major US strikes
+                 https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko?at_medium=RSS&at_campaign=rss
+   2   news      [rss] BBC World: Tour bus crashes in Turkey, killing 23 and injuring 25
+                 https://www.bbc.co.uk/news/articles/cxg55q0zp831o?at_medium=RSS&at_campaign=rss
+   2   news      [rss] BBC US & Canada: Raúl Castro says Cuba will 'overcome obstacles' as Trump says Castros could leave country
+                 https://www.bbc.co.uk/news/articles/c6d99l5721g3o?at_medium=RSS&at_campaign=rss
+   2   news      [rss] BBC US & Canada: Why has the US banned Chinese cars?
+                 https://www.bbc.co.uk/news/articles/c6kgxrvmg0m7o?at_medium=RSS&at_campaign=rss
+   2   news      [rss] BBC Business: Trump raises US auto tariffs on Canada in trade war escalation
+                 https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss
+   2   news      [rss] BBC Business: Why has the US banned Chinese cars?
+                 https://www.bbc.co.uk/news/articles/c6kgxrvmg0m7o?at_medium=RSS&at_campaign=rss
+   2   news      [rss] NPR News: California high court rejects governor's request to commute hundreds of death row sentences
+                 https://www.npr.org/2027/01/01/nx-s1-6098528/california-high-court-rejects-governors-request-commute-hundreds-death-row-sentences
+   2   poker     [rss] CardPlayer News: Eugene Katchalov Wins His First Live Poker Title In Over A Decade
+                 https://www.cardplayer.com/poker-news/1810491-eugene-katchalov-wins-his-first-live-poker-title-in-over-a-decade
+   2   poker     [rss] PokerNews: Japan's Poker Cowboy Strikes Gold in $95 Tournament
+                 https://www.pokernews.com/news/2026/12/murakami-wins-rgps-golden-expedition-japan-53092.htm?utm_medium=feed&utm_campaign=homefeed&utm_source=rss
+   2   romania   [rss] Romania Insider: Third of Romanians look to 2027 with hope, survey says
+                 https://www.romania-insider.com/third-romanians-look-2027-hope-survey-says
+   2   skip      [rss] Marginal Revolution: Using AI to dissect UAP videos
+                 https://marginalrevolution.com/marginalrevolution/2027/01/using-ai-to-dissect-uap-videos.html?utm_source=rss&utm_medium=rss&utm_campaign=using-ai-to-dissect-uap-videos
+   2   skip      [rss] Marginal Revolution: What will 2027 be like?
+                 https://marginalrevolution.com/marginalrevolution/2027/01/what-will-2027-be-like.html?utm_source=rss&utm_medium=rss&utm_campaign=what-will-2027-be-like
+   2   skip      [hn] Hacker News: The Last Shelf – A Project to Decentralize Anna's Archive
+                 https://thelastshelf.org/
+   2   skip      [hn] Hacker News: Ask HN: Good alternatives to Claude?
+                 https://news.ycombinator.com/item?id=51139409
+   2   skip      [hn] Hacker News: Performance Prompts
+                 https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html
+   1   skip      [video] Renaissance Periodization: How Does His Gym Let Him Do This
+                 https://www.youtube.com/watch?v=GlIIEzODVQU
+   1   skip      [video] Mind The Game: Could Rondo be the next Zen Master?
+                 https://www.youtube.com/watch?v=QZ7HBHbDqlY
+   1   skip      [rss] BBC World: Actor Kiefer Sutherland facing charges in alleged assault on Uber driver
+                 https://www.bbc.co.uk/news/articles/cmwyynz2qyvlo?at_medium=RSS&at_campaign=rss
+   1   skip      [rss] BBC World: Actor sues over Grand Theft Auto 6 character's resemblance to him
+                 https://www.bbc.co.uk/news/articles/cj3vv9nvnk5go?at_medium=RSS&at_campaign=rss
+   1   skip      [rss] BBC World: Fireworks, drones and bell tolling at new year celebrations across the world
+                 https://www.bbc.co.uk/news/videos/c3qjj4x7vvjeo?at_medium=RSS&at_campaign=rss
+   1   news      [rss] BBC US & Canada: Board approves Trump's plan to remake DC park into pro-level golf course
+                 https://www.bbc.co.uk/news/articles/c9p88knenvzeo?at_medium=RSS&at_campaign=rss
+   1   skip      [rss] BBC US & Canada: Watch: Rose Parade volunteers react to historic postponement due to weather
+                 https://www.bbc.co.uk/news/videos/cqj99eprpv42o?at_medium=RSS&at_campaign=rss
+   1   skip      [rss] BBC US & Canada: Actor sues over Grand Theft Auto 6 character's resemblance to him
+                 https://www.bbc.co.uk/news/articles/cj3vv9nvnk5go?at_medium=RSS&at_campaign=rss
+   1   skip      [rss] BBC Business: From Gucci to Lululemon: How a boss's blunder can hurt a business
+                 https://www.bbc.co.uk/news/articles/cvj66889373do?at_medium=RSS&at_campaign=rss
+   1   news      [rss] NPR News: Planning commission advances Trump projects in a marathon New Year's Eve meeting
+                 https://www.npr.org/2027/01/01/nx-s1-6097410/federal-planning-panel-approves-trumps-d-c-golf-course-plans
+   1   skip      [rss] NPR News: New year, new chapter
+                 https://www.npr.org/2027/01/01/nx-s1-6087782/new-year-new-chapter
+   1   news      [rss] NPR News: Federal planning panel approves Trump's D.C. golf course plans, but legal hurdles remain
+                 https://www.npr.org/2026/12/31/nx-s1-6097400/trump-dc-golf-course-planning-commission-approval
+   1   skip      [rss] NPR News: A federal planning panel holds a New Year's Eve vote on Trump's D.C. projects
+                 https://www.npr.org/2026/12/31/nx-s1-6097409/a-federal-planning-panel-holds-a-new-years-eve-vote-on-trumps-d-c-projects
+   1   skip      [rss] NPR News: In Greece, efforts grow to revive the craft of traditional wooden boat-building
+                 https://www.npr.org/2026/12/31/g-s1-126659/greece-wooden-boat-building-fishing

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15140f" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Brief">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<title>Morning Brief · Friday, January 1</title>
+<style>
+:root {
+  --bg:#f5f2ea; --card:#fffdf8; --ink:#1d1b17; --soft:#47433b; --mute:#837d71; --rule:#e6e0d3;
+  --acc:#2d5b4f; --acc-soft:#e6eee8; --warm:#b4691a; --up:#2e7d4f; --down:#b8402f;
+  --serif: "Iowan Old Style", "Charter", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, Roboto, sans-serif;
+  --shadow: 0 1px 2px rgba(40,30,10,.05), 0 8px 24px -14px rgba(40,30,10,.22);
+  --r: 18px; --pad: 20px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#13120e; --card:#1c1a15; --ink:#efeadd; --soft:#cdc6b6; --mute:#8f887a; --rule:#2f2c26;
+    --acc:#8fc2ad; --acc-soft:#1f2a25; --warm:#e0a15a; --up:#6cc28e; --down:#e57f6c;
+    --shadow: 0 1px 2px rgba(0,0,0,.35), 0 10px 28px -16px rgba(0,0,0,.7);
+  }
+  .sec, .nav a { --a: var(--ad) !important; }
+}
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--bg); color:var(--ink); font:18px/1.62 var(--serif);
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; overflow-x:hidden; }
+.wrap { max-width:680px; margin:0 auto;
+  padding:max(30px, calc(env(safe-area-inset-top) + 14px)) max(var(--pad), env(safe-area-inset-right))
+          calc(96px + env(safe-area-inset-bottom)) max(var(--pad), env(safe-area-inset-left)); }
+a { color:inherit; text-decoration-color:var(--rule); text-underline-offset:3px; text-decoration-thickness:1px; }
+.kicker { font:650 11px/1.2 var(--sans); letter-spacing:.13em; text-transform:uppercase; color:var(--mute); margin:0 0 10px; }
+.progress { position:fixed; inset:0 0 auto 0; height:3px; z-index:20; background:var(--warm); transform-origin:0 50%; transform:scaleX(0); }
+
+header .brand { display:flex; align-items:center; gap:8px; font:650 12px/1 var(--sans); letter-spacing:.16em; text-transform:uppercase; color:var(--acc); margin:0; }
+header .brand::before { content:""; width:18px; height:18px; border-radius:50%;
+  background:radial-gradient(circle at 50% 120%, var(--warm) 0 45%, transparent 46%), var(--acc-soft); box-shadow:inset 0 0 0 1px var(--rule); }
+header h1 { font-size:42px; line-height:1.06; margin:14px 0 10px; font-weight:650; letter-spacing:-.025em; }
+.greet { margin:0; color:var(--soft); font-size:18px; line-height:1.5; font-style:italic; }
+.bar { display:flex; flex-wrap:wrap; gap:6px; margin-top:14px; }
+.bar span { font:600 12px/1 var(--sans); color:var(--soft); background:var(--card); border:1px solid var(--rule); border-radius:99px; padding:7px 11px; }
+
+.cards { display:grid; gap:10px; margin:22px 0 0; }
+.cards.n2 { grid-template-columns:1fr 1fr; }
+.card { background:var(--card); border:1px solid var(--rule); border-radius:var(--r); padding:15px 16px 13px; box-shadow:var(--shadow); position:relative; overflow:hidden; }
+.card .big { font:650 28px/1.1 var(--sans); letter-spacing:-.02em; font-variant-numeric:tabular-nums; display:flex; align-items:center; gap:8px; }
+.card .wi { font-size:24px; }
+.card .cap { margin:6px 0 0; font:12.5px/1.4 var(--sans); color:var(--mute); }
+.up { color:var(--up); } .down { color:var(--down); }
+.spark { display:block; width:100%; height:30px; margin-top:8px; }
+.spark .ln { fill:none; stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round; vector-effect:non-scaling-stroke; }
+.spark.up .ln { stroke:var(--up); } .spark.down .ln { stroke:var(--down); }
+.spark .fill { opacity:.12; } .spark.up .fill { fill:var(--up); } .spark.down .fill { fill:var(--down); }
+.spark.up .dot { fill:var(--up); } .spark.down .dot { fill:var(--down); }
+
+.top { background:var(--card); border:1px solid var(--rule); border-radius:var(--r); padding:20px 20px 6px; margin:12px 0 0; box-shadow:var(--shadow); }
+.top ol { margin:0; padding:0; list-style:none; counter-reset:t; }
+.top li { counter-increment:t; position:relative; padding:0 0 14px 34px; font-size:17.5px; line-height:1.48; }
+.top li::before { content:counter(t); position:absolute; left:0; top:-1px; font:650 23px/1 var(--serif); color:var(--warm); }
+.top a { text-decoration:none; }
+
+.nav { position:sticky; top:0; z-index:10; display:flex; gap:7px; overflow-x:auto; scroll-snap-type:x proximity; scroll-padding-inline:var(--pad);
+  padding:calc(env(safe-area-inset-top) + 10px) var(--pad) 10px; margin:18px calc(-1 * var(--pad)) 0;
+  background:color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter:saturate(1.5) blur(14px); -webkit-backdrop-filter:saturate(1.5) blur(14px);
+  scrollbar-width:none; mask-image:linear-gradient(90deg, #000 88%, transparent); -webkit-mask-image:linear-gradient(90deg, #000 88%, transparent); }
+.nav::-webkit-scrollbar { display:none; }
+.nav a { flex:none; scroll-snap-align:start; display:flex; align-items:center; gap:6px; font:600 13.5px/1 var(--sans); padding:10px 13px; border-radius:99px; border:1px solid var(--rule);
+  text-decoration:none; color:var(--soft); background:var(--card); }
+.nav a span { color:var(--a); }
+.nav a em { font-style:normal; font-weight:500; color:var(--mute); font-size:12px; }
+.nav a.on { border-color:var(--a); color:var(--a); background:color-mix(in srgb, var(--a) 9%, var(--card)); }
+
+.sec { margin-top:30px; scroll-margin-top:70px; }
+.sec h2 { display:flex; align-items:center; gap:9px; font:700 13px/1 var(--sans); letter-spacing:.13em;
+  text-transform:uppercase; color:var(--a); margin:0 0 12px 4px; }
+.ic { font-size:15px; }
+.item { background:var(--card); border:1px solid var(--rule); border-radius:var(--r); padding:16px 18px 10px; margin-bottom:12px;
+  box-shadow:var(--shadow); scroll-margin-top:70px; border-top:3px solid var(--a); }
+.item .src { font:650 12px/1.3 var(--sans); color:var(--a); margin:0 0 8px; letter-spacing:.01em; }
+.item .src a { color:var(--mute); font-weight:500; }
+.item h3 { font-size:21.5px; line-height:1.27; margin:0 0 9px; font-weight:650; letter-spacing:-.012em; }
+.item h3 a { text-decoration:none; }
+.item .sum { margin:0 0 10px; color:var(--soft); }
+.thumb { float:right; position:relative; width:112px; margin:2px 0 8px 14px; border-radius:10px; overflow:hidden; aspect-ratio:16/9; background:var(--rule); }
+.thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+.thumb .play { position:absolute; inset:0; display:grid; place-items:center; color:#fff; font-size:15px; text-shadow:0 1px 6px rgba(0,0,0,.6); }
+.item:target { box-shadow:0 0 0 2px var(--a), var(--shadow); }
+.take { clear:both; margin:4px 0 12px; padding:12px 14px 12px 30px; background:color-mix(in srgb, var(--a) 7%, var(--card)); border-radius:12px; color:var(--soft); font-size:16px; line-height:1.52; }
+.take li { margin:4px 0; } .take li::marker { color:var(--a); }
+.orig { clear:both; margin:0 0 6px; font:italic 13px/1.45 var(--sans); color:var(--mute); }
+.row { clear:both; display:flex; align-items:center; justify-content:space-between; gap:10px; border-top:1px solid var(--rule); margin:6px -4px 0; padding-top:6px; }
+.open { font:650 14px/1 var(--sans); color:var(--a); text-decoration:none; padding:10px 4px; }
+
+.vote { display:inline-flex; gap:4px; flex:none; }
+.vote button { width:40px; height:36px; border-radius:10px; border:1px solid transparent; background:transparent; font-size:17px; line-height:1;
+  cursor:pointer; filter:grayscale(1); opacity:.5; transition:transform .12s, opacity .12s, filter .12s, background .12s; }
+.vote button:active { transform:scale(.9); }
+.vote button.on { filter:none; opacity:1; background:var(--acc-soft); border-color:var(--rule); }
+
+.also { margin-top:30px; background:var(--card); border:1px solid var(--rule); border-radius:var(--r); padding:0 16px 0 18px; box-shadow:var(--shadow); }
+.also summary { cursor:pointer; padding:18px 0; font:700 13px/1 var(--sans); letter-spacing:.13em; text-transform:uppercase; color:var(--acc); list-style:none; }
+.also summary::-webkit-details-marker { display:none; }
+.also summary::after { content:"＋"; float:right; color:var(--mute); }
+.also[open] summary::after { content:"－"; }
+.also summary span { color:var(--mute); margin-left:6px; }
+.also ul { margin:0 0 10px; padding:0; list-style:none; }
+.also li { display:flex; align-items:center; gap:6px; border-top:1px solid var(--rule); }
+.also li > a { flex:1; padding:12px 0; font-size:16px; line-height:1.48; color:var(--soft); text-decoration:none; }
+.also li b { display:block; font:650 12px/1.3 var(--sans); color:var(--ink); margin-bottom:2px; }
+.also .vote button { width:34px; }
+
+.passage { margin-top:36px; padding:24px 22px 22px; border-radius:var(--r); background:linear-gradient(160deg, color-mix(in srgb, #6b4b8a 10%, var(--card)), var(--card) 60%);
+  border:1px solid var(--rule); box-shadow:var(--shadow); }
+.ptext { margin:0; font-size:19px; line-height:1.6; }
+.ptext::first-letter { float:left; font:650 52px/.86 var(--serif); margin:6px 8px 0 0; color:var(--warm); }
+.anchor { display:grid; grid-template-columns:1fr 1fr; gap:26px; margin-top:12px; padding:22px; border-radius:var(--r); background:var(--card); border:1px solid var(--rule); box-shadow:var(--shadow); }
+blockquote { margin:0; font-size:20px; line-height:1.45; font-style:italic; }
+blockquote::before { content:"“"; display:block; font:650 44px/0.6 var(--serif); color:var(--warm); margin:10px 0 4px; }
+.by { margin:10px 0 8px; font:650 13px var(--sans); color:var(--soft); }
+.mm { font-size:20px; font-weight:650; margin:0 0 6px; line-height:1.3; }
+.ctx { margin:0; font-size:15.5px; line-height:1.58; color:var(--soft); }
+.spot { margin-top:12px; padding:20px 22px; border-radius:var(--r); border:1px dashed var(--rule); }
+.snip { display:flex; gap:8px; align-items:center; margin-top:12px; }
+.snip code { flex:1; min-width:0; overflow-x:auto; white-space:pre; font:12.5px/1.5 ui-monospace, Consolas, monospace; background:var(--acc-soft); padding:9px 10px; border-radius:8px; }
+.snip .add { display:inline-block; font:650 14px var(--sans); text-decoration:none; border-radius:8px; padding:11px 16px; background:var(--acc); color:var(--bg); }
+.hint { font:12px var(--sans); color:var(--mute); margin:8px 0 0; }
+.quiet { font-style:italic; color:var(--mute); margin-top:30px; }
+
+.send { position:fixed; left:50%; bottom:calc(16px + env(safe-area-inset-bottom)); z-index:30; transform:translate(-50%, 140%);
+  display:flex; align-items:center; gap:10px; padding:13px 20px; border-radius:99px; border:0; background:var(--ink); color:var(--bg);
+  font:650 15px/1 var(--sans); box-shadow:0 10px 30px -8px rgba(0,0,0,.45); cursor:pointer; transition:transform .25s cubic-bezier(.2,.9,.3,1.2); white-space:nowrap; }
+.send.show { transform:translate(-50%, 0); }
+.send b { background:var(--warm); color:#fff; border-radius:99px; min-width:22px; padding:4px 7px; font-size:12px; text-align:center; }
+
+.foot { margin-top:40px; padding-top:16px; border-top:1px solid var(--rule); font:13px/1.5 var(--sans); color:var(--mute); }
+.arch { display:flex; gap:10px; margin-bottom:14px; }
+.arch a { color:var(--acc); text-decoration:none; font-weight:650; padding:10px 14px; border:1px solid var(--rule); border-radius:99px; background:var(--card); }
+.foot details summary { cursor:pointer; list-style:none; }
+.foot details summary::-webkit-details-marker { display:none; }
+.foot ul { margin:6px 0; padding-left:18px; }
+.foot li.fail b { color:var(--down); } .foot li.warn b { color:var(--warm); }
+.hl { margin:0; font-weight:650; } .hl.ok { color:var(--up); } .hl.warn { color:var(--warm); }
+.stats { margin:6px 0 0; }
+@media (max-width:560px) {
+  :root { --pad:14px; --r:16px; }
+  body { font-size:17px; line-height:1.58; }
+  header h1 { font-size:36px; }
+  .greet { font-size:17px; }
+  .item { padding:15px 15px 8px; }
+  .item h3 { font-size:19.5px; }
+  .thumb { width:96px; margin-left:12px; }
+  .take { font-size:15.5px; }
+  .anchor { grid-template-columns:1fr; gap:22px; }
+  .card .big { font-size:24px; }
+  .ptext { font-size:18px; }
+}
+@media (max-width:360px) { .cards.n2 { grid-template-columns:1fr; } }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .send { transition:none; } }
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<div class="wrap">
+<header>
+  <p class="brand">Morning Brief</p>
+  <h1>Friday, January 1</h1>
+  <p class="greet">Year-end brief: US-Iran tensions and a Canada auto tariff hike, Grok 5 launches, Saylor on Bitcoin adoption drivers, a three-class framework for 3-betting, and Bruce Schneier on AI and cryptography.</p>
+  <div class="bar"><span>4 min read</span><span>6 stories</span><span>5 quick hits</span></div>
+</header>
+<section class="cards n1">
+  <div class="card btc">
+    <p class="kicker">Bitcoin</p>
+    <div class="big" id="btc-p">$49,560</div>
+    <p class="cap"><span id="btc-c"><span class="down">▼ 2.6%</span></span> 24h · <span class="down">▼ 1.7%</span> 7d</p>
+    <svg class="spark down" viewBox="0 0 132 36" width="132" height="36" preserveAspectRatio="none" aria-hidden="true"><polygon points="2,36 2.0,8.6 5.0,17.8 8.1,18.0 11.1,13.5 14.2,17.5 17.2,23.0 20.3,19.0 23.3,19.5 26.4,16.7 29.4,20.3 32.5,20.7 35.5,19.5 38.6,15.1 41.6,14.5 44.7,11.0 47.7,17.2 50.8,27.4 53.8,28.6 56.9,30.5 59.9,27.4 63.0,28.2 66.0,25.9 69.0,24.1 72.1,23.4 75.1,29.5 78.2,29.0 81.2,33.0 84.3,31.2 87.3,30.5 90.4,26.3 93.4,24.6 96.5,21.5 99.5,29.5 102.6,16.5 105.6,3.0 108.7,3.3 111.7,4.4 114.8,6.1 117.8,21.6 120.9,17.2 123.9,19.6 127.0,19.1 130.0,18.0 130,36" class="fill"/><polyline points="2.0,8.6 5.0,17.8 8.1,18.0 11.1,13.5 14.2,17.5 17.2,23.0 20.3,19.0 23.3,19.5 26.4,16.7 29.4,20.3 32.5,20.7 35.5,19.5 38.6,15.1 41.6,14.5 44.7,11.0 47.7,17.2 50.8,27.4 53.8,28.6 56.9,30.5 59.9,27.4 63.0,28.2 66.0,25.9 69.0,24.1 72.1,23.4 75.1,29.5 78.2,29.0 81.2,33.0 84.3,31.2 87.3,30.5 90.4,26.3 93.4,24.6 96.5,21.5 99.5,29.5 102.6,16.5 105.6,3.0 108.7,3.3 111.7,4.4 114.8,6.1 117.8,21.6 120.9,17.2 123.9,19.6 127.0,19.1 130.0,18.0" class="ln"/><circle cx="130.0" cy="18.0" r="2.6" class="dot"/></svg>
+  </div></section>
+<section class="top"><p class="kicker">If you read nothing else</p><ol><li><a href="#v7">Schneier argues AI breaks the patch-and-update model of security, while the underlying cryptography&#x27;s asymmetry still favors defenders.</a></li><li><a href="#r24">Trump says nothing is imminent on Iran after reports he weighed resuming major combat, with a June deal already collapsed.</a></li><li><a href="#v15">A simple three-class model of 3-bet ranges tells you which hands to add or drop against each opponent type.</a></li></ol></section>
+<nav class="nav" aria-label="Sections"><a href="#s-news" style="--a:#38506b;--ad:#a3b9d3"><span>◉</span>World &amp; Markets<em>2</em></a><a href="#s-poker" style="--a:#2d5b4f;--ad:#8fc2ad"><span>♠</span>Poker<em>1</em></a><a href="#s-bitcoin" style="--a:#b4691a;--ad:#e7a865"><span>₿</span>Bitcoin &amp; Macro<em>1</em></a><a href="#s-ai" style="--a:#4a4f9c;--ad:#a9adf0"><span>◆</span>AI Capability<em>1</em></a><a href="#s-reading" style="--a:#5c5648;--ad:#cfc6b2"><span>¶</span>Worth Reading<em>1</em></a></nav>
+<section class="sec" id="s-news" style="--a:#38506b;--ad:#a3b9d3"><h2><span class="ic">◉</span>World &amp; Markets</h2>
+<article class="item" id="r24">
+  <p class="src">BBC World</p>
+  <h3><a href="https://www.bbc.co.uk/news/articles/ckeqqr4qwpv7o?at_medium=RSS&amp;at_campaign=rss">Trump says &#x27;nothing imminent&#x27; on Iran after reports he weighed renewed strikes</a></h3>
+  <p class="sum">The NYT, Axios and WSJ reported Trump met his national security team Wednesday to discuss resuming major combat operations against Iran. Trump said &#x27;nothing imminent&#x27; but added &#x27;they&#x27;re misbehaving&#x27;. Iran&#x27;s foreign minister said forces are &#x27;locked and loaded&#x27;. The war began in February with a US-Israeli attack that killed Khamenei. A preliminary June deal to reopen the Strait of Hormuz collapsed within weeks, after Iran resumed attacks on ships and the US reinstated its naval blockade. The two sides still exchange intermittent strikes. Qatar&#x27;s emir spoke with Trump about de-escalation and freedom of navigation.</p>
+  <div class="row"><a class="open" href="https://www.bbc.co.uk/news/articles/ckeqqr4qwpv7o?at_medium=RSS&amp;at_campaign=rss">Read →</a><span class="vote" data-src="BBC World" data-title="&#x27;Nothing imminent&#x27; planned against Iran, Trump says after reports he was weighing strikes"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article>
+<article class="item" id="r25">
+  <p class="src">BBC World</p>
+  <h3><a href="https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&amp;at_campaign=rss">Trump raises tariffs on Canadian vehicles and parts from 25% to 35%</a></h3>
+  <p class="sum">Trump signed a proclamation raising tariffs on Canadian passenger vehicles and core auto parts to 35%, effective in one week. The White House cited Canada&#x27;s retaliatory tariffs. Prime Minister Carney called the move unjustified and a violation of USMCA obligations. Canadian auto production fell 5.4% after the first year of tariffs, and Stellantis is pausing production at plants in Canada, the US and Mexico starting in January. Trump said the countries would &#x27;probably make a deal&#x27;, but the USMCA&#x27;s future is uncertain because the administration does not want to renew it as is.</p>
+  <div class="row"><a class="open" href="https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&amp;at_campaign=rss">Read →</a><span class="vote" data-src="BBC World" data-title="Trump raises US auto tariffs on Canada in trade war escalation"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article></section><section class="sec" id="s-poker" style="--a:#2d5b4f;--ad:#8fc2ad"><h2><span class="ic">♠</span>Poker</h2>
+<article class="item" id="v15">
+  <p class="src">▶ Upswing Poker</p>
+  <a class="thumb" href="https://www.youtube.com/watch?v=0SIWuIecyss" aria-hidden="true" tabindex="-1"><img src="https://i.ytimg.com/vi/0SIWuIecyss/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="play">▶</span></a><h3><a href="https://www.youtube.com/watch?v=0SIWuIecyss">Three hand classes explain in-position 3-bets and how to exploit each opponent type</a></h3>
+  <p class="sum">Upswing splits the solver 3-bet range into thick value (AQ, 99+), merged value (AJo, KQo, suited broadways) and polar bluffs. Value wants big pots and is hurt by folds. Merged hands do well against calls but fall to about zero EV when 4-bet. Bluffs want folds. Against a player who under-4-bets, add more linear hands. Against an overfolder, 3-bet all the bluffs, roughly 30% of hands. Against a caller who folds too little, drop the bluffs and play linear. Against a 4-bet-or-fold opponent, cut the merged hands and pocket pairs and go polar. Against a 3-bet-or-fold opponent, 4-bet more and fold more.</p><ul class="take"><li>Versus overfolders, 3-betting every bluff hand reaches about 30%</li><li>Versus 4-bet-or-fold, cut merged value and pocket pairs</li><li>Mixed frequencies make exploitative adjustments hard to detect</li></ul><p class="orig">“Every Hand You Should 3-Bet In Position”</p>
+  <div class="row"><a class="open" href="https://www.youtube.com/watch?v=0SIWuIecyss">Watch →</a><span class="vote" data-src="Upswing Poker" data-title="Every Hand You Should 3-Bet In Position"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article></section><section class="sec" id="s-bitcoin" style="--a:#b4691a;--ad:#e7a865"><h2><span class="ic">₿</span>Bitcoin &amp; Macro</h2>
+<article class="item" id="v0">
+  <p class="src">▶ Michael Saylor · The Iced Coffee Hour Clips</p>
+  <a class="thumb" href="https://www.youtube.com/watch?v=AKcEfMSm3fY" aria-hidden="true" tabindex="-1"><img src="https://i.ytimg.com/vi/AKcEfMSm3fY/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="play">▶</span></a><h3><a href="https://www.youtube.com/watch?v=AKcEfMSm3fY">Saylor: adoption drivers are education, regulation, ETFs and corporate treasuries, and altcoins hold the leverage</a></h3>
+  <p class="sum">Saylor says Bitcoin went from zero to $1.4 trillion in 15 years with no company behind it. He lists the drivers: information spreading, and regulatory clarity, which pushes skeptics out of consensus. He also names 28 spot ETFs, which he compares to a website that turns a six-week KYC process into a ticker, and corporate treasury adoption. He claims about $20 billion of Bitcoin is locked up by one company, his own, and asks what happens when a second, third and fourth company follow. Asked about leverage, he says most of it sits in altcoins at 10x to 100x, and that Bitcoin&#x27;s volatility is a virtue because it draws traders and capital. He also argues that people in unstable economies use Bitcoin as a way to move wealth out of reach of banks and governments.</p><ul class="take"><li>Millennium reportedly holds $2B in spot Bitcoin ETFs</li><li>Cash App sells about $2.5B of Bitcoin a quarter</li><li>Most of the leverage is in altcoins, not Bitcoin, in his view</li></ul><p class="orig">“How High Could Bitcoin REALLY Go? | Michael Saylor”</p>
+  <div class="row"><a class="open" href="https://www.youtube.com/watch?v=AKcEfMSm3fY">Watch →</a><span class="vote" data-src="Michael Saylor · The Iced Coffee Hour Clips" data-title="How High Could Bitcoin REALLY Go? | Michael Saylor"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article></section><section class="sec" id="s-ai" style="--a:#4a4f9c;--ad:#a9adf0"><h2><span class="ic">◆</span>AI Capability</h2>
+<article class="item" id="r22">
+  <p class="src">Simon Willison</p>
+  <h3><a href="https://simonwillison.net/2026/Dec/31/grok-5-river-1/">Grok 5 launches in beta: a 1.8T-parameter looped transformer</a></h3>
+  <p class="sum">SpaceX Super Intelligence released Grok 5, a 1.8 trillion parameter looped transformer trained on 100 trillion tokens on 220,000 GPUs in 11 days. Artificial Analysis scores it 60, equal to Gemini 4 Neon and just behind the best OpenAI and Anthropic models. The score is 25 points above its predecessor. The company claims top results on its own SpaceX and Tesla engineering benchmarks, and says it is on par with frontier models in user satisfaction. Simon Willison notes the unusual transparency about training compute. Most claims come from the lab&#x27;s own benchmarks.</p>
+  <div class="row"><a class="open" href="https://simonwillison.net/2026/Dec/31/grok-5-river-1/">Read →</a><span class="vote" data-src="Simon Willison" data-title="Grok 5 and River-1-Base"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article></section><section class="sec" id="s-reading" style="--a:#5c5648;--ad:#cfc6b2"><h2><span class="ic">¶</span>Worth Reading</h2>
+<article class="item" id="v7">
+  <p class="src">▶ Lex Fridman</p>
+  <a class="thumb" href="https://www.youtube.com/watch?v=NljjYWP_4g0" aria-hidden="true" tabindex="-1"><img src="https://i.ytimg.com/vi/NljjYWP_4g0/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="play">▶</span></a><h3><a href="https://www.youtube.com/watch?v=NljjYWP_4g0">Schneier: AI breaks patching, but cryptography&#x27;s key-length asymmetry still favors defenders</a></h3>
+  <p class="sum">Bruce Schneier says AI shrinks the time to reverse-engineer exploits from patches from weeks to minutes. He argues patching may stop working as a security model, which pushes the fix to writing better software up front, something AI can also help with. In cryptography, adding 10 bits to a 128-bit key slows encryption about 8% but raises attack cost 1,000x. Symmetric ciphers like AES rely on &#x27;muddle&#x27; rather than clean math, so they are safer than public-key systems like RSA and elliptic curves. He thinks newer post-quantum algorithms are the likeliest to fall. He cites a recent AI-assisted result against P-256 that was impractical because of a huge constant term. His outlook is short-term pessimistic and long-term optimistic: defense wins in the end, but the interim is messy because attackers move faster and institutions update slowly.</p><ul class="take"><li>Expects new cryptanalytic results against all major public-key families, but not necessarily practical breaks</li><li>NSA&#x27;s &#x27;nobody but us&#x27; assumption is unreliable: of eight leaked NSA vulnerabilities, four were found independently by others</li><li>Key-size jumps may need to be bigger, for example 8x rather than 2x</li></ul><p class="orig">“AI Breaking Cryptography, Encryption, Security, Hacking, Spying &amp; Privacy | Lex Fridman Podcast #508”</p>
+  <div class="row"><a class="open" href="https://www.youtube.com/watch?v=NljjYWP_4g0">Watch →</a><span class="vote" data-src="Lex Fridman" data-title="AI Breaking Cryptography, Encryption, Security, Hacking, Spying &amp; Privacy | Lex Fridman Podcast #508"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article></section>
+<details class="also"><summary>Quick hits <span>5</span></summary><ul><li><a href="https://www.pokernews.com/news/2026/12/top-stories-of-2026-1-lodge-poker-raid-52946.htm?utm_medium=feed&amp;utm_campaign=homefeed&amp;utm_source=rss"><b>PokerNews</b>PokerNews&#x27; top story of 2026: the March Texas TABC raid on The Lodge Card Club seized $1.35M. A grand jury declined to indict on April 28, and the club reopened about a month later.</a><span class="vote" data-src="PokerNews" data-title="Top Stories of 2026; #1: Lodge Poker Raid Stuns Texas Poker World"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></li><li><a href="https://www.youtube.com/watch?v=ssQnXRNYCeI"><b>Nick Norwitz</b>Norwitz cites a 1972 study in which fasted people, running on ketones, tolerated blood sugar as low as 9 mg/dL after insulin with no coma.</a><span class="vote" data-src="Nick Norwitz" data-title="The Most EXTREME Ketone Experiment ⚡️🧠"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></li><li><a href="https://www.youtube.com/watch?v=BFJLWZb66Lo"><b>Daily Stoic</b>Daily Stoic ties New Year&#x27;s resolutions to Marcus Aurelius, Meditations 6.10, on starting over.</a><span class="vote" data-src="Daily Stoic" data-title="Why You Need To Make New Years Resolutions (According To Ancient Philosophy)"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></li><li><a href="https://www.youtube.com/watch?v=mTEvfBrt2Bg"><b>ModernWisdom</b>ModernWisdom: confidence tied to performance collapses when you fail, while confidence based on worth independent of achievement holds.</a><span class="vote" data-src="ModernWisdom" data-title="How To Build Unshakeable Confidence"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></li><li><a href="https://river.ai/river-1-base"><b>Hacker News</b>River-1-Base, a 2.66T-parameter open-weight model (52.8B active), was built by a team of 4 in about 60 days for roughly $7.5M of compute.</a><span class="vote" data-src="Hacker News" data-title="River-1-Base: 2.66T-parameter open-weight model"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></li></ul></details>
+
+<section class="passage">
+  <p class="kicker">Daily Stoic reading · Inner power over judgment</p>
+  <p class="ptext">XXVII. Wipe off all idle fancies, and say unto thyself incessantly; Now if I will, it is in my power to keep out of this my soul all wickedness, all lust, and concupiscences, all trouble and confusion. But on the contrary to behold and consider all things according to their true nature, and to carry myself towards everything according to its true worth. Remember then this thy power that nature hath given thee.</p>
+  <p class="by">— Marcus Aurelius, Meditations (tr. George Long)</p>
+  <p class="ctx">Marcus reminds himself that he can choose what enters his mind: he can drop stray impulses, greed and agitation, and instead see each thing for what it actually is and give it only the weight it deserves. For a poker player this maps onto the gap between a result and the decision behind it; the useful question is whether you judged the spot by its real value, not whether you felt the urge to chase a loss or punish a bad beat.</p>
+</section>
+<section class="anchor">
+  <div>
+    <p class="kicker">Quote</p>
+    <blockquote>We suffer more often in imagination than in reality.</blockquote>
+    <p class="by">— Seneca</p>
+    <p class="ctx">From Letters from a Stoic. Seneca was advising a friend on anxiety — a 2000-year-old observation about human nature.</p>
+  </div>
+  <div>
+    <p class="kicker">Mental model · Psychology</p>
+    <p class="mm">Reciprocity Tendency</p>
+    <p class="ctx">When someone does you a small favor, you feel pressure to return it — often with interest. Hare Krishnas used this by giving flowers at airports before asking for donations. The cost of a flower vs. the guilt of not reciprocating was wildly asymmetric. Aware of this tendency, you can watch for it in negotiations, sales pitches, and favors-exchanged-for-favors politics.</p>
+  </div>
+</section>
+
+<section class="spot">
+  <p class="kicker">Channel spotlight · 1 day left</p>
+  <p class="mm"><a href="https://www.youtube.com/channel/UClHVl2N3jPEbkNJVx-ItQIQ">HealthyGamerGG (Dr. K)</a></p>
+  <p class="ctx">Your list covers the Stoic and poker-psychology angle but has almost no clinical psychiatry. Dr. Alok Kanojia, a Harvard-trained psychiatrist and former monk, explains the mechanics of tilt-like states: rumination, anxiety, procrastination, dopamine and attention problems, and burnout. He blends Eastern contemplative ideas with clinical evidence, and the sleep and focus material fits your priorities. Most videos are solo explainers or live coaching-style conversations, usually 20-60 minutes, and they are practical and substantial rather than hustle-culture advice.</p>
+  <div class="snip"><a class="add" href="https://github.com/msusyr24/morning-brief/issues/new?title=Add+channel%3A+HealthyGamerGG+%28Dr.+K%29&amp;body=Tap+Submit+and+this+channel+is+added+to+your+brief.%0A%0Aid%3A+UClHVl2N3jPEbkNJVx-ItQIQ" target="_blank" rel="noopener">+ Add to my channels</a></div>
+  <p class="hint">Opens a pre-filled GitHub issue. Tap Submit and it's added automatically.</p>
+</section>
+
+<footer class="foot">
+  <nav class="arch"><a href="2026-12-31.html">← Yesterday</a><a href="./">All briefs</a></nav>
+  <details><summary class="hl warn">● 1 source issue · 61 OK</summary><ul><li class="fail"><b>r/poker (top today)</b> — proxy HTTP 404, proxy SSLError, direct HTTP 404</li></ul></details>
+  <p class="stats">75 new items scanned · 10 read in full · 53k in / 4k out tokens · 3m34s</p>
+</footer>
+</div>
+<button type="button" class="send" id="send">Send feedback <b id="send-n">0</b></button>
+<script>
+(function () {
+  var REPO = "msusyr24/morning-brief", DAY = "2027-01-01", KEY = 'brief-votes';
+
+  // live BTC price
+  var p = document.getElementById('btc-p');
+  if (p) fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true')
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var v = d.bitcoin.usd, c = d.bitcoin.usd_24h_change;
+      p.textContent = '$' + Math.round(v).toLocaleString('en-US');
+      document.getElementById('btc-c').innerHTML = '<span class="' + (c >= 0 ? 'up' : 'down') + '">' + (c >= 0 ? '▲ ' : '▼ ') + Math.abs(c).toFixed(1) + '%</span>';
+    }).catch(function () {});
+
+  // reading progress + active section pill
+  var prog = document.getElementById('prog'), pills = document.querySelectorAll('.nav a'), secs = document.querySelectorAll('.sec');
+  function onScroll() {
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    prog.style.transform = 'scaleX(' + (max > 0 ? h.scrollTop / max : 0) + ')';
+    var cur = null;
+    secs.forEach(function (s) { if (s.getBoundingClientRect().top < 120) cur = s.id; });
+    pills.forEach(function (a) {
+      var on = a.getAttribute('href') === '#' + cur;
+      if (on && !a.classList.contains('on')) a.scrollIntoView({inline: 'nearest', block: 'nearest'});
+      a.classList.toggle('on', on);
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive: true}); onScroll();
+
+  // thumbs up / down -> GitHub issue
+  var votes = {};
+  try { votes = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(votes)); } catch (e) {} }
+  function id(el) { return el.dataset.src + '|' + el.dataset.title; }
+  var send = document.getElementById('send'), sendN = document.getElementById('send-n');
+  function refresh() {
+    var n = Object.keys(votes).length;
+    sendN.textContent = n; send.classList.toggle('show', n > 0 && !!REPO);
+    document.querySelectorAll('.vote').forEach(function (el) {
+      var v = votes[id(el)];
+      el.querySelector('.up').classList.toggle('on', !!v && v.v > 0);
+      el.querySelector('.dn').classList.toggle('on', !!v && v.v < 0);
+    });
+  }
+  document.querySelectorAll('.vote button').forEach(function (btn) {
+    btn.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      var el = btn.parentNode, k = id(el), v = btn.classList.contains('up') ? 1 : -1;
+      if (votes[k] && votes[k].v === v) delete votes[k];
+      else votes[k] = {v: v, s: el.dataset.src, t: el.dataset.title};
+      if (navigator.vibrate) navigator.vibrate(8);
+      save(); refresh();
+    });
+  });
+  send.addEventListener('click', function () {
+    var lines = Object.keys(votes).map(function (k) {
+      var v = votes[k]; return (v.v > 0 ? '+' : '-') + ' | ' + v.s.replace(/\|/g, '/') + ' | ' + v.t.replace(/\|/g, '/');
+    });
+    var url = 'https://github.com/' + REPO + '/issues/new?title=' + encodeURIComponent('Brief feedback ' + DAY) +
+      '&body=' + encodeURIComponent(lines.join('\n') + '\n\n(Tap Submit. The next brief learns from these.)');
+    votes = {}; save(); refresh();
+    window.open(url, '_blank');
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
