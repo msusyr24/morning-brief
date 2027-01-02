@@ -1,11 +1,11 @@
 {
   "current_suggestion": {
-    "channel_name": "HealthyGamerGG (Dr. K)",
-    "channel_id": "UClHVl2N3jPEbkNJVx-ItQIQ",
-    "youtube_handle": "@HealthyGamerGG",
-    "pitch": "Your list covers the Stoic and poker-psychology angle but has almost no clinical psychiatry. Dr. Alok Kanojia, a Harvard-trained psychiatrist and former monk, explains the mechanics of tilt-like states: rumination, anxiety, procrastination, dopamine and attention problems, and burnout. He blends Eastern contemplative ideas with clinical evidence, and the sleep and focus material fits your priorities. Most videos are solo explainers or live coaching-style conversations, usually 20-60 minutes, and they are practical and substantial rather than hustle-culture advice."
+    "channel_name": "Matthew Berman",
+    "channel_id": "UCawZsQWqfGSbCI5yjkdVkTA",
+    "youtube_handle": "@matthew_berman",
+    "pitch": "You already have AI Explained and Two Minute Papers for analysis and research. Berman fills a different gap: he runs new models and tools himself and shows what a power user can now do with them. Typical videos are 10-25 minute solo walkthroughs with live tests, and he also covers major lab interviews. Skip the agent-framework and dev-tooling videos and stick to the model-release and capability demos."
   },
-  "shown_count": 3,
+  "shown_count": 1,
   "history": [
     "Brad Kearns",
     "Dr. Layne Norton",
@@ -103,6 +103,7 @@
     "Pursuit of Wonder",
     "The Diary Of A CEO",
     "Cal Newport",
-    "HealthyGamerGG (Dr. K)"
+    "HealthyGamerGG (Dr. K)",
+    "Matthew Berman"
   ]
 }

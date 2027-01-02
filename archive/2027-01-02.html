@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15140f" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Brief">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<title>Morning Brief · Saturday, January 2</title>
+<style>
+:root {
+  --bg:#f5f2ea; --card:#fffdf8; --ink:#1d1b17; --soft:#47433b; --mute:#837d71; --rule:#e6e0d3;
+  --acc:#2d5b4f; --acc-soft:#e6eee8; --warm:#b4691a; --up:#2e7d4f; --down:#b8402f;
+  --serif: "Iowan Old Style", "Charter", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, Roboto, sans-serif;
+  --shadow: 0 1px 2px rgba(40,30,10,.05), 0 8px 24px -14px rgba(40,30,10,.22);
+  --r: 18px; --pad: 20px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:#13120e; --card:#1c1a15; --ink:#efeadd; --soft:#cdc6b6; --mute:#8f887a; --rule:#2f2c26;
+    --acc:#8fc2ad; --acc-soft:#1f2a25; --warm:#e0a15a; --up:#6cc28e; --down:#e57f6c;
+    --shadow: 0 1px 2px rgba(0,0,0,.35), 0 10px 28px -16px rgba(0,0,0,.7);
+  }
+  .sec, .nav a { --a: var(--ad) !important; }
+}
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--bg); color:var(--ink); font:18px/1.62 var(--serif);
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; overflow-x:hidden; }
+.wrap { max-width:680px; margin:0 auto;
+  padding:max(30px, calc(env(safe-area-inset-top) + 14px)) max(var(--pad), env(safe-area-inset-right))
+          calc(96px + env(safe-area-inset-bottom)) max(var(--pad), env(safe-area-inset-left)); }
+a { color:inherit; text-decoration-color:var(--rule); text-underline-offset:3px; text-decoration-thickness:1px; }
+.kicker { font:650 11px/1.2 var(--sans); letter-spacing:.13em; text-transform:uppercase; color:var(--mute); margin:0 0 10px; }
+.progress { position:fixed; inset:0 0 auto 0; height:3px; z-index:20; background:var(--warm); transform-origin:0 50%; transform:scaleX(0); }
+
+header .brand { display:flex; align-items:center; gap:8px; font:650 12px/1 var(--sans); letter-spacing:.16em; text-transform:uppercase; color:var(--acc); margin:0; }
+header .brand::before { content:""; width:18px; height:18px; border-radius:50%;
+  background:radial-gradient(circle at 50% 120%, var(--warm) 0 45%, transparent 46%), var(--acc-soft); box-shadow:inset 0 0 0 1px var(--rule); }
+header h1 { font-size:42px; line-height:1.06; margin:14px 0 10px; font-weight:650; letter-spacing:-.025em; }
+.greet { margin:0; color:var(--soft); font-size:18px; line-height:1.5; font-style:italic; }
+.bar { display:flex; flex-wrap:wrap; gap:6px; margin-top:14px; }
+.bar span { font:600 12px/1 var(--sans); color:var(--soft); background:var(--card); border:1px solid var(--rule); border-radius:99px; padding:7px 11px; }
+
+.cards { display:grid; gap:10px; margin:22px 0 0; }
+.cards.n2 { grid-template-columns:1fr 1fr; }
+.card { background:var(--card); border:1px solid var(--rule); border-radius:var(--r); padding:15px 16px 13px; box-shadow:var(--shadow); position:relative; overflow:hidden; }
+.card .big { font:650 28px/1.1 var(--sans); letter-spacing:-.02em; font-variant-numeric:tabular-nums; display:flex; align-items:center; gap:8px; }
+.card .wi { font-size:24px; }
+.card .cap { margin:6px 0 0; font:12.5px/1.4 var(--sans); color:var(--mute); }
+.up { color:var(--up); } .down { color:var(--down); }
+.spark { display:block; width:100%; height:30px; margin-top:8px; }
+.spark .ln { fill:none; stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round; vector-effect:non-scaling-stroke; }
+.spark.up .ln { stroke:var(--up); } .spark.down .ln { stroke:var(--down); }
+.spark .fill { opacity:.12; } .spark.up .fill { fill:var(--up); } .spark.down .fill { fill:var(--down); }
+.spark.up .dot { fill:var(--up); } .spark.down .dot { fill:var(--down); }
+
+.top { background:var(--card); border:1px solid var(--rule); border-radius:var(--r); padding:20px 20px 6px; margin:12px 0 0; box-shadow:var(--shadow); }
+.top ol { margin:0; padding:0; list-style:none; counter-reset:t; }
+.top li { counter-increment:t; position:relative; padding:0 0 14px 34px; font-size:17.5px; line-height:1.48; }
+.top li::before { content:counter(t); position:absolute; left:0; top:-1px; font:650 23px/1 var(--serif); color:var(--warm); }
+.top a { text-decoration:none; }
+
+.nav { position:sticky; top:0; z-index:10; display:flex; gap:7px; overflow-x:auto; scroll-snap-type:x proximity; scroll-padding-inline:var(--pad);
+  padding:calc(env(safe-area-inset-top) + 10px) var(--pad) 10px; margin:18px calc(-1 * var(--pad)) 0;
+  background:color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter:saturate(1.5) blur(14px); -webkit-backdrop-filter:saturate(1.5) blur(14px);
+  scrollbar-width:none; mask-image:linear-gradient(90deg, #000 88%, transparent); -webkit-mask-image:linear-gradient(90deg, #000 88%, transparent); }
+.nav::-webkit-scrollbar { display:none; }
+.nav a { flex:none; scroll-snap-align:start; display:flex; align-items:center; gap:6px; font:600 13.5px/1 var(--sans); padding:10px 13px; border-radius:99px; border:1px solid var(--rule);
+  text-decoration:none; color:var(--soft); background:var(--card); }
+.nav a span { color:var(--a); }
+.nav a em { font-style:normal; font-weight:500; color:var(--mute); font-size:12px; }
+.nav a.on { border-color:var(--a); color:var(--a); background:color-mix(in srgb, var(--a) 9%, var(--card)); }
+
+.sec { margin-top:30px; scroll-margin-top:70px; }
+.sec h2 { display:flex; align-items:center; gap:9px; font:700 13px/1 var(--sans); letter-spacing:.13em;
+  text-transform:uppercase; color:var(--a); margin:0 0 12px 4px; }
+.ic { font-size:15px; }
+.item { background:var(--card); border:1px solid var(--rule); border-radius:var(--r); padding:16px 18px 10px; margin-bottom:12px;
+  box-shadow:var(--shadow); scroll-margin-top:70px; border-top:3px solid var(--a); }
+.item .src { font:650 12px/1.3 var(--sans); color:var(--a); margin:0 0 8px; letter-spacing:.01em; }
+.item .src a { color:var(--mute); font-weight:500; }
+.item h3 { font-size:21.5px; line-height:1.27; margin:0 0 9px; font-weight:650; letter-spacing:-.012em; }
+.item h3 a { text-decoration:none; }
+.item .sum { margin:0 0 10px; color:var(--soft); }
+.thumb { float:right; position:relative; width:112px; margin:2px 0 8px 14px; border-radius:10px; overflow:hidden; aspect-ratio:16/9; background:var(--rule); }
+.thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+.thumb .play { position:absolute; inset:0; display:grid; place-items:center; color:#fff; font-size:15px; text-shadow:0 1px 6px rgba(0,0,0,.6); }
+.item:target { box-shadow:0 0 0 2px var(--a), var(--shadow); }
+.take { clear:both; margin:4px 0 12px; padding:12px 14px 12px 30px; background:color-mix(in srgb, var(--a) 7%, var(--card)); border-radius:12px; color:var(--soft); font-size:16px; line-height:1.52; }
+.take li { margin:4px 0; } .take li::marker { color:var(--a); }
+.orig { clear:both; margin:0 0 6px; font:italic 13px/1.45 var(--sans); color:var(--mute); }
+.row { clear:both; display:flex; align-items:center; justify-content:space-between; gap:10px; border-top:1px solid var(--rule); margin:6px -4px 0; padding-top:6px; }
+.open { font:650 14px/1 var(--sans); color:var(--a); text-decoration:none; padding:10px 4px; }
+
+.vote { display:inline-flex; gap:4px; flex:none; }
+.vote button { width:40px; height:36px; border-radius:10px; border:1px solid transparent; background:transparent; font-size:17px; line-height:1;
+  cursor:pointer; filter:grayscale(1); opacity:.5; transition:transform .12s, opacity .12s, filter .12s, background .12s; }
+.vote button:active { transform:scale(.9); }
+.vote button.on { filter:none; opacity:1; background:var(--acc-soft); border-color:var(--rule); }
+
+.also { margin-top:30px; background:var(--card); border:1px solid var(--rule); border-radius:var(--r); padding:0 16px 0 18px; box-shadow:var(--shadow); }
+.also summary { cursor:pointer; padding:18px 0; font:700 13px/1 var(--sans); letter-spacing:.13em; text-transform:uppercase; color:var(--acc); list-style:none; }
+.also summary::-webkit-details-marker { display:none; }
+.also summary::after { content:"＋"; float:right; color:var(--mute); }
+.also[open] summary::after { content:"－"; }
+.also summary span { color:var(--mute); margin-left:6px; }
+.also ul { margin:0 0 10px; padding:0; list-style:none; }
+.also li { display:flex; align-items:center; gap:6px; border-top:1px solid var(--rule); }
+.also li > a { flex:1; padding:12px 0; font-size:16px; line-height:1.48; color:var(--soft); text-decoration:none; }
+.also li b { display:block; font:650 12px/1.3 var(--sans); color:var(--ink); margin-bottom:2px; }
+.also .vote button { width:34px; }
+
+.passage { margin-top:36px; padding:24px 22px 22px; border-radius:var(--r); background:linear-gradient(160deg, color-mix(in srgb, #6b4b8a 10%, var(--card)), var(--card) 60%);
+  border:1px solid var(--rule); box-shadow:var(--shadow); }
+.ptext { margin:0; font-size:19px; line-height:1.6; }
+.ptext::first-letter { float:left; font:650 52px/.86 var(--serif); margin:6px 8px 0 0; color:var(--warm); }
+.anchor { display:grid; grid-template-columns:1fr 1fr; gap:26px; margin-top:12px; padding:22px; border-radius:var(--r); background:var(--card); border:1px solid var(--rule); box-shadow:var(--shadow); }
+blockquote { margin:0; font-size:20px; line-height:1.45; font-style:italic; }
+blockquote::before { content:"“"; display:block; font:650 44px/0.6 var(--serif); color:var(--warm); margin:10px 0 4px; }
+.by { margin:10px 0 8px; font:650 13px var(--sans); color:var(--soft); }
+.mm { font-size:20px; font-weight:650; margin:0 0 6px; line-height:1.3; }
+.ctx { margin:0; font-size:15.5px; line-height:1.58; color:var(--soft); }
+.spot { margin-top:12px; padding:20px 22px; border-radius:var(--r); border:1px dashed var(--rule); }
+.snip { display:flex; gap:8px; align-items:center; margin-top:12px; }
+.snip code { flex:1; min-width:0; overflow-x:auto; white-space:pre; font:12.5px/1.5 ui-monospace, Consolas, monospace; background:var(--acc-soft); padding:9px 10px; border-radius:8px; }
+.snip .add { display:inline-block; font:650 14px var(--sans); text-decoration:none; border-radius:8px; padding:11px 16px; background:var(--acc); color:var(--bg); }
+.hint { font:12px var(--sans); color:var(--mute); margin:8px 0 0; }
+.quiet { font-style:italic; color:var(--mute); margin-top:30px; }
+
+.send { position:fixed; left:50%; bottom:calc(16px + env(safe-area-inset-bottom)); z-index:30; transform:translate(-50%, 140%);
+  display:flex; align-items:center; gap:10px; padding:13px 20px; border-radius:99px; border:0; background:var(--ink); color:var(--bg);
+  font:650 15px/1 var(--sans); box-shadow:0 10px 30px -8px rgba(0,0,0,.45); cursor:pointer; transition:transform .25s cubic-bezier(.2,.9,.3,1.2); white-space:nowrap; }
+.send.show { transform:translate(-50%, 0); }
+.send b { background:var(--warm); color:#fff; border-radius:99px; min-width:22px; padding:4px 7px; font-size:12px; text-align:center; }
+
+.foot { margin-top:40px; padding-top:16px; border-top:1px solid var(--rule); font:13px/1.5 var(--sans); color:var(--mute); }
+.arch { display:flex; gap:10px; margin-bottom:14px; }
+.arch a { color:var(--acc); text-decoration:none; font-weight:650; padding:10px 14px; border:1px solid var(--rule); border-radius:99px; background:var(--card); }
+.foot details summary { cursor:pointer; list-style:none; }
+.foot details summary::-webkit-details-marker { display:none; }
+.foot ul { margin:6px 0; padding-left:18px; }
+.foot li.fail b { color:var(--down); } .foot li.warn b { color:var(--warm); }
+.hl { margin:0; font-weight:650; } .hl.ok { color:var(--up); } .hl.warn { color:var(--warm); }
+.stats { margin:6px 0 0; }
+@media (max-width:560px) {
+  :root { --pad:14px; --r:16px; }
+  body { font-size:17px; line-height:1.58; }
+  header h1 { font-size:36px; }
+  .greet { font-size:17px; }
+  .item { padding:15px 15px 8px; }
+  .item h3 { font-size:19.5px; }
+  .thumb { width:96px; margin-left:12px; }
+  .take { font-size:15.5px; }
+  .anchor { grid-template-columns:1fr; gap:22px; }
+  .card .big { font-size:24px; }
+  .ptext { font-size:18px; }
+}
+@media (max-width:360px) { .cards.n2 { grid-template-columns:1fr; } }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .send { transition:none; } }
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<div class="wrap">
+<header>
+  <p class="brand">Morning Brief</p>
+  <h1>Saturday, January 2</h1>
+  <p class="greet">The US and Israel resumed major strikes on Iran on New Year&#x27;s Day, and markets reacted; elsewhere, Saylor&#x27;s Bitcoin position, a 2026 AI review and coffee and protein science.</p>
+  <div class="bar"><span>5 min read</span><span>6 stories</span><span>5 quick hits</span></div>
+</header>
+<section class="cards n1">
+  <div class="card btc">
+    <p class="kicker">Bitcoin</p>
+    <div class="big" id="btc-p">$47,161</div>
+    <p class="cap"><span id="btc-c"><span class="down">▼ 4.6%</span></span> 24h · <span class="down">▼ 3.4%</span> 7d</p>
+    <svg class="spark down" viewBox="0 0 132 36" width="132" height="36" preserveAspectRatio="none" aria-hidden="true"><polygon points="2,36 2.0,19.9 5.0,16.0 8.1,16.4 11.1,17.4 14.2,17.1 17.2,17.2 20.3,14.3 23.3,14.9 26.4,11.0 29.4,14.5 32.5,20.1 35.5,22.8 38.6,23.3 41.6,21.5 44.7,21.4 47.7,21.2 50.8,19.2 53.8,18.7 56.9,21.2 59.9,23.8 63.0,25.2 66.0,24.7 69.0,24.3 72.1,21.1 75.1,21.2 78.2,20.3 81.2,22.8 84.3,19.9 87.3,6.7 90.4,3.0 93.4,6.5 96.5,6.0 99.5,18.1 102.6,16.2 105.6,17.8 108.7,17.9 111.7,15.7 114.8,15.4 117.8,17.6 120.9,26.7 123.9,30.9 127.0,33.0 130.0,32.5 130,36" class="fill"/><polyline points="2.0,19.9 5.0,16.0 8.1,16.4 11.1,17.4 14.2,17.1 17.2,17.2 20.3,14.3 23.3,14.9 26.4,11.0 29.4,14.5 32.5,20.1 35.5,22.8 38.6,23.3 41.6,21.5 44.7,21.4 47.7,21.2 50.8,19.2 53.8,18.7 56.9,21.2 59.9,23.8 63.0,25.2 66.0,24.7 69.0,24.3 72.1,21.1 75.1,21.2 78.2,20.3 81.2,22.8 84.3,19.9 87.3,6.7 90.4,3.0 93.4,6.5 96.5,6.0 99.5,18.1 102.6,16.2 105.6,17.8 108.7,17.9 111.7,15.7 114.8,15.4 117.8,17.6 120.9,26.7 123.9,30.9 127.0,33.0 130.0,32.5" class="ln"/><circle cx="130.0" cy="32.5" r="2.6" class="dot"/></svg>
+  </div></section>
+<section class="top"><p class="kicker">If you read nothing else</p><ol><li><a href="#r16">The Iran war has restarted with strikes and Iranian retaliation across the region, just before Democrats take control of Congress.</a></li><li><a href="#v0">It shows what Strategy actually did with its money in 2026 and why Saylor can&#x27;t change Bitcoin&#x27;s rules.</a></li><li><a href="#v9">How you brew coffee can move your LDL, and the source gives figures.</a></li></ol></section>
+<nav class="nav" aria-label="Sections"><a href="#s-news" style="--a:#38506b;--ad:#a3b9d3"><span>◉</span>World &amp; Markets<em>2</em></a><a href="#s-health" style="--a:#a33c3c;--ad:#ec8f84"><span>✚</span>Health &amp; Sleep<em>2</em></a><a href="#s-bitcoin" style="--a:#b4691a;--ad:#e7a865"><span>₿</span>Bitcoin &amp; Macro<em>1</em></a><a href="#s-ai" style="--a:#4a4f9c;--ad:#a9adf0"><span>◆</span>AI Capability<em>1</em></a></nav>
+<section class="sec" id="s-news" style="--a:#38506b;--ad:#a3b9d3"><h2><span class="ic">◉</span>World &amp; Markets</h2>
+<article class="item" id="r16">
+  <p class="src">BBC World</p>
+  <h3><a href="https://www.bbc.co.uk/news/articles/ck9ddqxx042do?at_medium=RSS&amp;at_campaign=rss">US and Israel resume large-scale strikes on Iran; Iran hits targets across the region</a></h3>
+  <p class="sum">The US and Israel struck Tehran, Mashhad, Isfahan and other cities, restarting a war that began in February 2026 and had been in a months-long lull. Iranian state media reported Saeed Jalili killed. Trump said there is a &quot;50-50, maybe 70-30&quot; chance that Supreme Leader Mojtaba Khamenei and the IRGC head were killed, though the BBC could not verify whether Khamenei was targeted. Iran answered with missiles at Israel and at US-hosting states. Sirens sounded in Kuwait, Saudi Arabia reported intercepting five missiles, and one person was killed by debris in Dubai. Airspace closed in Iran, Israel and Iraq, and Iran is in a near-total internet blackout. Trump said he is &quot;not looking for a deal&quot;. Democrats take control of Congress within days and say they will push binding legislation to end the war. Trump is expected to veto it.</p><ul class="take"><li>Iran&#x27;s retaliation targeted bases in Kuwait, Saudi Arabia, Qatar and the UAE</li><li>Trump warned of the &quot;obliteration&quot; of Iran&#x27;s economy if it hits regional energy facilities</li></ul>
+  <div class="row"><a class="open" href="https://www.bbc.co.uk/news/articles/ck9ddqxx042do?at_medium=RSS&amp;at_campaign=rss">Read →</a><span class="vote" data-src="BBC World" data-title="What we know about US and Israel&#x27;s latest strikes on Iran"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article>
+<article class="item" id="r13">
+  <p class="src">Bitcoin Magazine</p>
+  <h3><a href="https://bitcoinmagazine.com/markets/bitcoin-price-falls-below-47000-iran">Oil jumps and the 10-year yield hits 5.2% as Iran strikes land on a tightening Fed</a></h3>
+  <p class="sum">Brent settled at $90.33 on Thursday (up 7.1%) on reports of new strikes, and had gained 48.5% over 2026. December saw more attacks on commercial ships in the Gulf region than any other month of the war. The 10-year Treasury yield rose 13 basis points to 5.2%, and the S&amp;P 500 fell 0.9% on the last trading day of the year. The Fed raised rates by a quarter point in December, and most officials expected more tightening. Bitcoin fell below $47,000 after the strikes and ended 2026 down 43.6%. US stock markets were closed for the holiday.</p><ul class="take"><li>Higher oil feeds inflation worries, which keeps yields and rate expectations up</li></ul>
+  <div class="row"><a class="open" href="https://bitcoinmagazine.com/markets/bitcoin-price-falls-below-47000-iran">Read →</a><span class="vote" data-src="Bitcoin Magazine" data-title="Bitcoin Price Falls to $47,000 After U.S. and Israel Strike Iran"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article></section><section class="sec" id="s-health" style="--a:#a33c3c;--ad:#ec8f84"><h2><span class="ic">✚</span>Health &amp; Sleep</h2>
+<article class="item" id="v9">
+  <p class="src">▶ Nutrition Made Simple (Gil Carvalho)</p>
+  <a class="thumb" href="https://www.youtube.com/watch?v=LbuDWpDMNMU" aria-hidden="true" tabindex="-1"><img src="https://i.ytimg.com/vi/LbuDWpDMNMU/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="play">▶</span></a><h3><a href="https://www.youtube.com/watch?v=LbuDWpDMNMU">Coffee and LDL: paper-filtered or instant is safer than boiled, French press or heavy espresso</a></h3>
+  <p class="sum">Coffee&#x27;s diterpenes (cafestol, kahweol) raise cholesterol. Unfiltered boiled coffee raised LDL by 16 points and apoB also rose. Purified cafestol raised LDL by 22 and triglycerides by nearly 60 in four weeks. Paper filters trap almost all of them. French press lets them through, and instant coffee has almost none. A Norwegian study found several espressos a day linked to LDL about 6 points higher. Light roasts have about three times the chlorogenic acids of dark roasts. Cinnamon (a 49-trial review) lowered fasting glucose and A1C, but common cassia cinnamon is high in coumarin, which can harm the liver daily, so Ceylon is preferred. Unsweetened non-dutched cocoa lowers blood pressure, but sugar blunted the effect. He rates butter and coconut oil as poor additions and mushroom and collagen coffee as mostly hype.</p><ul class="take"><li>If your LDL runs high, try filtered or instant coffee for a couple of weeks and retest</li><li>Choose non-dutched cocoa, since dutching removes 60-90% of flavanols</li></ul><p class="orig">“The Healthiest Way to Drink Coffee (Doctor Explains)”</p>
+  <div class="row"><a class="open" href="https://www.youtube.com/watch?v=LbuDWpDMNMU">Watch →</a><span class="vote" data-src="Nutrition Made Simple (Gil Carvalho)" data-title="The Healthiest Way to Drink Coffee (Doctor Explains)"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article>
+<article class="item" id="v4">
+  <p class="src">▶ Thomas DeLauer</p>
+  <a class="thumb" href="https://www.youtube.com/watch?v=RTWJFcbAVwI" aria-hidden="true" tabindex="-1"><img src="https://i.ytimg.com/vi/RTWJFcbAVwI/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="play">▶</span></a><h3><a href="https://www.youtube.com/watch?v=RTWJFcbAVwI">Once protein is adequate, creatine, omega-3s and whey plus collagen may matter more than extra protein</a></h3>
+  <p class="sum">The video sets a floor of 1.6-2.2 g/kg per day and about 3-4 g of leucine (30-40 g protein) per meal, and says more protein beyond that adds little. It cites a meta-analysis in older adults where creatine plus training added about 1.4 kg more lean mass. It suggests creatine works partly by slowing muscle breakdown. It cites a study where 4 g/day of omega-3 for 8 weeks raised mTOR and p70S6K signaling about 50% after amino acids and insulin. It also cites a study where 25 g whey with 5 g collagen raised muscle building about 35% and connective tissue building over 20%. It says isometric holds at long muscle lengths, like a wall sit, build muscle. The video includes a supplement sponsor.</p><ul class="take"><li>Creatine monohydrate 3-10 g a day, no loading phase</li><li>At least 2 g a day of EPA/DHA</li><li>Post-workout: 25-30 g whey plus 5 g collagen</li></ul><p class="orig">“The High Protein Craze is Ending (based on this science)”</p>
+  <div class="row"><a class="open" href="https://www.youtube.com/watch?v=RTWJFcbAVwI">Watch →</a><span class="vote" data-src="Thomas DeLauer" data-title="The High Protein Craze is Ending (based on this science)"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article></section><section class="sec" id="s-bitcoin" style="--a:#b4691a;--ad:#e7a865"><h2><span class="ic">₿</span>Bitcoin &amp; Macro</h2>
+<article class="item" id="v0">
+  <p class="src">▶ Michael Saylor · Simply Bitcoin</p>
+  <a class="thumb" href="https://www.youtube.com/watch?v=W0uMWEbTdF0" aria-hidden="true" tabindex="-1"><img src="https://i.ytimg.com/vi/W0uMWEbTdF0/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"><span class="play">▶</span></a><h3><a href="https://www.youtube.com/watch?v=W0uMWEbTdF0">Strategy spent 2026 defending its preferred stock rather than buying Bitcoin, and Saylor still can&#x27;t change Bitcoin&#x27;s rules</a></h3>
+  <p class="sum">The video puts numbers on Strategy&#x27;s year. It holds over 850,000 BTC at a cost basis near $75,000 per coin, so it was about $25B underwater with Bitcoin near $45,000. It bought over $13B of Bitcoin in H1 2026. After its STRC preferred stock fell from about $100 to the 70s in June, it raised over $7B selling common stock in H2 and spent over $4B buying back STRC. Only about $1B went into Bitcoin. It also sold about 7,000 BTC, its first sales since 2022. A cash reserve covers more than three years of dividends and interest, so it isn&#x27;t forced to sell. On Saylor&#x27;s claim that &quot;we intend to actually be the central bank&quot; and &quot;buy it all&quot;, the video argues he can&#x27;t create coins, reverse payments or outvote node operators. Even in the December quantum-freeze debate he could only argue on X, not decree.</p><ul class="take"><li>Risk is less protocol control than Strategy stress or a bad headline moving price</li><li>Saylor said he doesn&#x27;t endorse any freeze of anyone&#x27;s coins</li></ul><p class="orig">“LEAKED: Bitcoin Has a Michael Saylor Problem Nobody Wants to Talk About....”</p>
+  <div class="row"><a class="open" href="https://www.youtube.com/watch?v=W0uMWEbTdF0">Watch →</a><span class="vote" data-src="Michael Saylor · Simply Bitcoin" data-title="LEAKED: Bitcoin Has a Michael Saylor Problem Nobody Wants to Talk About...."><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article></section><section class="sec" id="s-ai" style="--a:#4a4f9c;--ad:#a9adf0"><h2><span class="ic">◆</span>AI Capability</h2>
+<article class="item" id="r15">
+  <p class="src">Simon Willison</p>
+  <h3><a href="https://simonwillison.net/2027/Jan/1/2026-in-llms/">Simon Willison&#x27;s 2026 review: agents that run tools in a loop now build almost any software you can describe</a></h3>
+  <p class="sum">Willison says the key capability of 2026 was driving tools in a loop toward a goal over many rounds, which made agents reliable rather than error-prone. He describes three model tiers: agent-class (Nov 2025), goal-class (mid-2026), and now &quot;imagination-class&quot; models, where &quot;if you can imagine software, and it&#x27;s possible to build, they can build it for you.&quot; His example is a 3D GIS tool made from one loose prompt, asking whether the Brecon Beacons would fit in the Grand Canyon. The model made creative design choices that beat what he had imagined. He also says these models can derive their own goals from under-specified requests. Coding agents went from unreliable to dependable around December 2025, per Karpathy. Whether code that nobody reads can be verified remains the open problem.</p><ul class="take"><li>He names Claude Opus 5.6, GPT-6.3 Astra and Gemini 4 Neon as the current frontier</li><li>Open-weight models are about 3-6 months behind</li></ul>
+  <div class="row"><a class="open" href="https://simonwillison.net/2027/Jan/1/2026-in-llms/">Read →</a><span class="vote" data-src="Simon Willison" data-title="2026 in LLMs: The year of tools in a loop"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></div>
+</article></section>
+<details class="also"><summary>Quick hits <span>5</span></summary><ul><li><a href="https://www.youtube.com/watch?v=qA1wX2EUCyQ"><b>Daily Stoic</b>Daily Stoic: Epictetus said philosophy exists so that whatever happens you can say &quot;this is what I trained for&quot;, so the Stoics sought out hardship deliberately.</a><span class="vote" data-src="Daily Stoic" data-title="Train Yourself for Whatever Life Throws Your Way"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></li><li><a href="https://www.youtube.com/watch?v=T1HMxEhueMc"><b>ModernWisdom</b>ModernWisdom: people experience your behavior, not your intentions, so reliable relationships rest on predictable behavior rather than promises.</a><span class="vote" data-src="ModernWisdom" data-title="Why Good Intentions Don’t Really Matter"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></li><li><a href="https://www.youtube.com/watch?v=E5QO3OwgXBc"><b>Sam Harris (Making Sense)</b>Sam Harris opens the year asking what is changing and what isn&#x27;t in a world where institutions seem fragile.</a><span class="vote" data-src="Sam Harris (Making Sense)" data-title="The Most Important Thing I’ve Ever Learned | Sam Harris"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></li><li><a href="https://marginalrevolution.com/marginalrevolution/2027/01/john-burn-murdoch-on-mental-health.html?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=john-burn-murdoch-on-mental-health"><b>Marginal Revolution</b>Marginal Revolution: John Burn-Murdoch sees signs that youth mental health is improving after a decade of decline.</a><span class="vote" data-src="Marginal Revolution" data-title="John Burn-Murdoch on mental health"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></li><li><a href="https://www.npr.org/sections/the-picture-show/2027/01/01/nx-s1-6098709/cuba-drones-strikes-havana"><b>NPR News</b>NPR: Havana showed journalists damage from US strikes, and US intelligence says Cuba could quickly expand its drone capability but that its insight into the program is limited.</a><span class="vote" data-src="NPR News" data-title="Cuba shows strike damage as U.S. intelligence offers cautious assessment"><button type="button" class="up" aria-label="More like this">👍</button><button type="button" class="dn" aria-label="Less like this">👎</button></span></li></ul></details>
+
+<section class="passage">
+  <p class="kicker">Daily Stoic reading · Grasp events by the bearable handle</p>
+  <p class="ptext">Everything has two handles: one by which it may be borne, another by which it cannot. If your brother acts unjustly, do not lay hold on the affair by the handle of his injustice, for by that it cannot be borne, but rather by the opposite—that he is your brother, that he was brought up with you; and thus you will lay hold on it as it is to be borne.</p>
+  <p class="by">— Epictetus, Enchiridion</p>
+  <p class="ctx">Every event can be picked up in more than one way, and some ways make it far harder to carry than others. When someone wrongs you, framing the event around their wrong keeps you locked in anger, while framing it around your relationship to them lets you respond without being overwhelmed. At the table, a bad beat or a hostile opponent can be held as an injustice that demands revenge or as a variance swing you can absorb and play on from the same position; the facts are identical, but the handle you choose determines whether your next decisions are clear or tilted.</p>
+</section>
+<section class="anchor">
+  <div>
+    <p class="kicker">Quote</p>
+    <blockquote>Waste no more time arguing what a good man should be. Be one.</blockquote>
+    <p class="by">— Marcus Aurelius</p>
+    <p class="ctx">Meditations, Book 10. The shortest summary of Stoic ethics ever written.</p>
+  </div>
+  <div>
+    <p class="kicker">Mental model · Psychology</p>
+    <p class="mm">Social Proof</p>
+    <p class="ctx">When uncertain, humans copy others. Munger cites the Jonestown massacre: once a few people drank the poison, social proof cascaded through 900. Less horrifically: laugh tracks work because we&#x27;re wired to follow the crowd. The implication: in ambiguous situations, don&#x27;t check what others are doing — check the underlying reality.</p>
+  </div>
+</section>
+
+<section class="spot">
+  <p class="kicker">Channel spotlight · 3 days left</p>
+  <p class="mm"><a href="https://www.youtube.com/channel/UCawZsQWqfGSbCI5yjkdVkTA">Matthew Berman</a></p>
+  <p class="ctx">You already have AI Explained and Two Minute Papers for analysis and research. Berman fills a different gap: he runs new models and tools himself and shows what a power user can now do with them. Typical videos are 10-25 minute solo walkthroughs with live tests, and he also covers major lab interviews. Skip the agent-framework and dev-tooling videos and stick to the model-release and capability demos.</p>
+  <div class="snip"><a class="add" href="https://github.com/msusyr24/morning-brief/issues/new?title=Add+channel%3A+Matthew+Berman&amp;body=Tap+Submit+and+this+channel+is+added+to+your+brief.%0A%0Aid%3A+UCawZsQWqfGSbCI5yjkdVkTA" target="_blank" rel="noopener">+ Add to my channels</a></div>
+  <p class="hint">Opens a pre-filled GitHub issue. Tap Submit and it's added automatically.</p>
+</section>
+
+<footer class="foot">
+  <nav class="arch"><a href="2027-01-01.html">← Yesterday</a><a href="./">All briefs</a></nav>
+  <details><summary class="hl warn">● 2 source issues · 60 OK</summary><ul><li class="warn"><b>YouTube transcripts</b> — 13/18 fetched — will retry: Daily Stoic, Ken Berry MD, Paul Saladino MD, Renaissance Periodization, Upswing Poker</li><li class="fail"><b>r/poker (top today)</b> — proxy HTTP 404, direct HTTP 404</li></ul></details>
+  <p class="stats">57 new items scanned · 10 read in full · 45k in / 5k out tokens · 5m06s</p>
+</footer>
+</div>
+<button type="button" class="send" id="send">Send feedback <b id="send-n">0</b></button>
+<script>
+(function () {
+  var REPO = "msusyr24/morning-brief", DAY = "2027-01-02", KEY = 'brief-votes';
+
+  // live BTC price
+  var p = document.getElementById('btc-p');
+  if (p) fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd&include_24hr_change=true')
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var v = d.bitcoin.usd, c = d.bitcoin.usd_24h_change;
+      p.textContent = '$' + Math.round(v).toLocaleString('en-US');
+      document.getElementById('btc-c').innerHTML = '<span class="' + (c >= 0 ? 'up' : 'down') + '">' + (c >= 0 ? '▲ ' : '▼ ') + Math.abs(c).toFixed(1) + '%</span>';
+    }).catch(function () {});
+
+  // reading progress + active section pill
+  var prog = document.getElementById('prog'), pills = document.querySelectorAll('.nav a'), secs = document.querySelectorAll('.sec');
+  function onScroll() {
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    prog.style.transform = 'scaleX(' + (max > 0 ? h.scrollTop / max : 0) + ')';
+    var cur = null;
+    secs.forEach(function (s) { if (s.getBoundingClientRect().top < 120) cur = s.id; });
+    pills.forEach(function (a) {
+      var on = a.getAttribute('href') === '#' + cur;
+      if (on && !a.classList.contains('on')) a.scrollIntoView({inline: 'nearest', block: 'nearest'});
+      a.classList.toggle('on', on);
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive: true}); onScroll();
+
+  // thumbs up / down -> GitHub issue
+  var votes = {};
+  try { votes = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(votes)); } catch (e) {} }
+  function id(el) { return el.dataset.src + '|' + el.dataset.title; }
+  var send = document.getElementById('send'), sendN = document.getElementById('send-n');
+  function refresh() {
+    var n = Object.keys(votes).length;
+    sendN.textContent = n; send.classList.toggle('show', n > 0 && !!REPO);
+    document.querySelectorAll('.vote').forEach(function (el) {
+      var v = votes[id(el)];
+      el.querySelector('.up').classList.toggle('on', !!v && v.v > 0);
+      el.querySelector('.dn').classList.toggle('on', !!v && v.v < 0);
+    });
+  }
+  document.querySelectorAll('.vote button').forEach(function (btn) {
+    btn.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      var el = btn.parentNode, k = id(el), v = btn.classList.contains('up') ? 1 : -1;
+      if (votes[k] && votes[k].v === v) delete votes[k];
+      else votes[k] = {v: v, s: el.dataset.src, t: el.dataset.title};
+      if (navigator.vibrate) navigator.vibrate(8);
+      save(); refresh();
+    });
+  });
+  send.addEventListener('click', function () {
+    var lines = Object.keys(votes).map(function (k) {
+      var v = votes[k]; return (v.v > 0 ? '+' : '-') + ' | ' + v.s.replace(/\|/g, '/') + ' | ' + v.t.replace(/\|/g, '/');
+    });
+    var url = 'https://github.com/' + REPO + '/issues/new?title=' + encodeURIComponent('Brief feedback ' + DAY) +
+      '&body=' + encodeURIComponent(lines.join('\n') + '\n\n(Tap Submit. The next brief learns from these.)');
+    votes = {}; save(); refresh();
+    window.open(url, '_blank');
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
